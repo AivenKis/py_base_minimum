@@ -1,3 +1,15 @@
 {
-  "promptDelete": false
+  "allowedFileExtensions": [
+    "md",
+    "markdown",
+    "txt",
+    "py",
+    "js",
+    "json",
+    "yaml",
+    "yml",
+    "toml",
+    "sql",
+    "csv"
+  ]
 }

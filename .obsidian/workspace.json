@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "notes/02_Python_Theory/Без названия.md",
+                "file": "notes/02_Python_Theory/02 - Зачем мы передаём prompt str в функцию.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Без названия"
+              "title": "02 - Зачем мы передаём prompt str в функцию"
             }
           }
         ]
@@ -198,8 +198,9 @@
   },
   "active": "3525a2f087e2aa2b",
   "lastOpenFiles": [
+    "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
+    "notes/02_Python_Theory/02 - Зачем мы передаём prompt str в функцию.md",
     "Books/А_Бхаргава_Грокаем_алгоритмы_II_изд_.pdf",
-    "notes/02_Python_Theory/Без названия.md",
     "QA.md"
   ]
 }

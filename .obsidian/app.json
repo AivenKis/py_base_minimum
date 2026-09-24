@@ -8,8 +8,8 @@
     "json",
     "yaml",
     "yml",
-    "toml",
     "sql",
-    "csv"
+    "csv",
+    "gitignore"
   ]
 }

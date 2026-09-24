@@ -11,12 +11,14 @@
             "id": "3525a2f087e2aa2b",
             "type": "leaf",
             "state": {
-              "type": "pdf",
+              "type": "markdown",
               "state": {
-                "file": "Books/А_Бхаргава_Грокаем_алгоритмы_II_изд_.pdf"
+                "file": "notes/02_Python_Theory/Без названия.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-file-text",
-              "title": "А_Бхаргава_Грокаем_алгоритмы_II_изд_"
+              "icon": "lucide-file",
+              "title": "Без названия"
             }
           }
         ]
@@ -194,8 +196,10 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "7bb71e349c2daaa2",
+  "active": "3525a2f087e2aa2b",
   "lastOpenFiles": [
+    "Books/А_Бхаргава_Грокаем_алгоритмы_II_изд_.pdf",
+    "notes/02_Python_Theory/Без названия.md",
     "QA.md"
   ]
 }

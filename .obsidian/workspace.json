@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "notes/02_Python_Theory/Без названия.md",
+                "file": "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Без названия"
+              "title": "03 - Зачем мы вызываем функцию через name = greet_user(...)"
             }
           }
         ]
@@ -200,7 +200,7 @@
   "lastOpenFiles": [
     "Pasted image 20260924132305.png",
     "notes/02_Python_Theory/02 - Зачем мы передаём prompt str в функцию.md",
-    "notes/02_Python_Theory/Без названия.md",
+    "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
     "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
     "Books/А_Бхаргава_Грокаем_алгоритмы_II_изд_.pdf",
     "QA.md"

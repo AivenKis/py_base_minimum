@@ -11,14 +11,12 @@
             "id": "3525a2f087e2aa2b",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "image",
               "state": {
-                "file": "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
-                "mode": "source",
-                "source": false
+                "file": "Pasted image 20260924132305.png"
               },
-              "icon": "lucide-file",
-              "title": "03 - Зачем мы вызываем функцию через name = greet_user(...)"
+              "icon": "lucide-image",
+              "title": "Pasted image 20260924132305"
             }
           }
         ]
@@ -198,9 +196,9 @@
   },
   "active": "3525a2f087e2aa2b",
   "lastOpenFiles": [
+    "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
     "Pasted image 20260924132305.png",
     "notes/02_Python_Theory/02 - Зачем мы передаём prompt str в функцию.md",
-    "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
     "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
     "Books/А_Бхаргава_Грокаем_алгоритмы_II_изд_.pdf",
     "QA.md"

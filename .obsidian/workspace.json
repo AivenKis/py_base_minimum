@@ -11,14 +11,12 @@
             "id": "3525a2f087e2aa2b",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "pdf",
               "state": {
-                "file": "QA.md",
-                "mode": "source",
-                "source": false
+                "file": "Books/А_Бхаргава_Грокаем_алгоритмы_II_изд_.pdf"
               },
-              "icon": "lucide-file",
-              "title": "QA"
+              "icon": "lucide-file-text",
+              "title": "А_Бхаргава_Грокаем_алгоритмы_II_изд_"
             }
           }
         ]

@@ -201,6 +201,8 @@
   },
   "active": "457a31071ced273f",
   "lastOpenFiles": [
+    "notes/03_ERROR_Analysis",
+    "notes/03_Error_Analysis",
     "notes/03_SQL/SQL — Часть 2 Сортировка и ограничение результатов.md",
     "notes/03_SQL/SQL — Часть 1 Базовый синтаксис (SELECT, FROM, WHERE).md",
     "notes/01_Python_Basics/Цикл for/✍️ Задача F1 Напечатать квадраты чисел.py",
@@ -213,7 +215,6 @@
     "notes/01_Python_Basics/Задачи/Номер купе 🚉🌶️(«распределение по группам»).py",
     "notes/01_Python_Basics/Алгоритмы/Бинарный поиск/✍️ C1 Задача - написать функцию binary_search.py",
     "notes/01_Python_Basics/Задачи/1.py",
-    "Books/А_Бхаргава_Грокаем_алгоритмы_II_изд_.pdf",
     "Pasted image 20260924132305.png",
     "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
     "notes/02_Python_Theory/02 - Зачем мы передаём prompt str в функцию.md",

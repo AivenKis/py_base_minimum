@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.md",
+                "file": "notes/03_SQL/SQL — Часть 1 Базовый синтаксис (SELECT, FROM, WHERE).md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "📖 Разбор всех ошибок"
+              "title": "SQL — Часть 1 Базовый синтаксис (SELECT, FROM, WHERE)"
             }
           }
         ]
@@ -202,9 +202,10 @@
   },
   "active": "52aa0bfef4a50190",
   "lastOpenFiles": [
+    "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.md",
+    "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.js",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.md~",
     "notes/03_SQL/SQL — Часть 1 Базовый синтаксис (SELECT, FROM, WHERE).md",
-    "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.md",
     "notes/02_Python_Theory/04 - Уникальные элементы и дубликаты.md",
     "notes/03_ERROR_Analysis",
     "notes/03_Error_Analysis",
@@ -216,8 +217,6 @@
     "notes/01_Python_Basics/Алгоритмы/Бинарный поиск/Поиск значений string/✍️ Задача 1 - найти пользователя.py",
     "notes/01_Python_Basics/Задачи/Обработка цифр числа.py",
     "notes/01_Python_Basics/Задачи/Геометрическая прогрессия.py",
-    "notes/01_Python_Basics/Задачи/Номер купе 🚉🌶️(«распределение по группам»).py",
-    "notes/01_Python_Basics/Алгоритмы/Бинарный поиск/✍️ C1 Задача - написать функцию binary_search.py",
     "Pasted image 20260924132305.png",
     "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
     "notes/02_Python_Theory/02 - Зачем мы передаём prompt str в функцию.md",

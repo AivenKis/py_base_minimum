@@ -11,14 +11,12 @@
             "id": "52aa0bfef4a50190",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "vscode-editor",
               "state": {
-                "file": "notes/03_SQL/SQL — Часть 1 Базовый синтаксис (SELECT, FROM, WHERE).md",
-                "mode": "source",
-                "source": false
+                "file": "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.py"
               },
               "icon": "lucide-file",
-              "title": "SQL — Часть 1 Базовый синтаксис (SELECT, FROM, WHERE)"
+              "title": "📖 Разбор всех ошибок"
             }
           }
         ]
@@ -202,9 +200,12 @@
   },
   "active": "52aa0bfef4a50190",
   "lastOpenFiles": [
+    "notes/03_SQL/SQL — Часть 1 Базовый синтаксис (SELECT, FROM, WHERE).md",
+    "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.py",
+    "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.java",
+    "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.sh",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.js",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.json",
-    "notes/03_SQL/SQL — Часть 1 Базовый синтаксис (SELECT, FROM, WHERE).md",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.md",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.md~",
     "notes/02_Python_Theory/04 - Уникальные элементы и дубликаты.md",
@@ -214,10 +215,6 @@
     "notes/01_Python_Basics/Цикл for/✍️ Задача F1 Напечатать квадраты чисел.py",
     "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
     "notes/01_Python_Basics/Инструкции if-else/✍️ Расчёт заработной платы.py",
-    "notes/01_Python_Basics/Алгоритмы/Рекурсия/Рекурсия_пример.py",
-    "notes/01_Python_Basics/Алгоритмы/Бинарный поиск/Поиск значений string/✍️ Задача 1 - найти пользователя.py",
-    "notes/01_Python_Basics/Задачи/Обработка цифр числа.py",
-    "notes/01_Python_Basics/Задачи/Геометрическая прогрессия.py",
     "Pasted image 20260924132305.png",
     "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
     "notes/02_Python_Theory/02 - Зачем мы передаём prompt str в функцию.md",

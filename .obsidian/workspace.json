@@ -11,14 +11,14 @@
             "id": "52aa0bfef4a50190",
             "type": "leaf",
             "state": {
-              "type": "split-diff-view",
+              "type": "markdown",
               "state": {
-                "aFile": "notes/02_Python_Theory/04 - Уникальные элементы и дубликаты.md",
-                "bFile": "notes/02_Python_Theory/04 - Уникальные элементы и дубликаты.md",
-                "aRef": ""
+                "file": "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "diff",
-              "title": "Diff: 04 - Уникальные элементы и дубликаты  (Working Tree)"
+              "icon": "lucide-file",
+              "title": "📖 Разбор всех ошибок"
             }
           }
         ]
@@ -83,7 +83,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 698.5
+    "width": 698.5,
+    "collapsed": true
   },
   "right": {
     "id": "dadf2f586d27a670",
@@ -201,12 +202,13 @@
   },
   "active": "52aa0bfef4a50190",
   "lastOpenFiles": [
+    "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.md~",
+    "notes/03_SQL/SQL — Часть 1 Базовый синтаксис (SELECT, FROM, WHERE).md",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.md",
     "notes/02_Python_Theory/04 - Уникальные элементы и дубликаты.md",
     "notes/03_ERROR_Analysis",
     "notes/03_Error_Analysis",
     "notes/03_SQL/SQL — Часть 2 Сортировка и ограничение результатов.md",
-    "notes/03_SQL/SQL — Часть 1 Базовый синтаксис (SELECT, FROM, WHERE).md",
     "notes/01_Python_Basics/Цикл for/✍️ Задача F1 Напечатать квадраты чисел.py",
     "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
     "notes/01_Python_Basics/Инструкции if-else/✍️ Расчёт заработной платы.py",

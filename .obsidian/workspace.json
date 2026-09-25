@@ -11,12 +11,14 @@
             "id": "52aa0bfef4a50190",
             "type": "leaf",
             "state": {
-              "type": "vscode-editor",
+              "type": "markdown",
               "state": {
-                "file": "notes/01_Python_Basics/Цикл for/✍️ Задача F1 Напечатать квадраты чисел.py"
+                "file": "notes/02_Python_Theory/04 - Уникальные элементы и дубликаты.md",
+                "mode": "source",
+                "source": false
               },
               "icon": "lucide-file",
-              "title": "✍️ Задача F1 Напечатать квадраты чисел"
+              "title": "04 - Уникальные элементы и дубликаты"
             }
           }
         ]
@@ -197,8 +199,10 @@
       "opencode:Opencode conversations": false
     }
   },
-  "active": "52aa0bfef4a50190",
+  "active": "457a31071ced273f",
   "lastOpenFiles": [
+    "notes/03_SQL/SQL — Часть 2 Сортировка и ограничение результатов.md",
+    "notes/03_SQL/SQL — Часть 1 Базовый синтаксис (SELECT, FROM, WHERE).md",
     "notes/01_Python_Basics/Цикл for/✍️ Задача F1 Напечатать квадраты чисел.py",
     "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
     "notes/01_Python_Basics/Инструкции if-else/✍️ Расчёт заработной платы.py",

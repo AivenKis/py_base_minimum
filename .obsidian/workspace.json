@@ -4,21 +4,19 @@
     "type": "split",
     "children": [
       {
-        "id": "9526ca958a913f55",
+        "id": "8c2e4dd097cfed85",
         "type": "tabs",
         "children": [
           {
-            "id": "18eee16ca7d92950",
+            "id": "52aa0bfef4a50190",
             "type": "leaf",
             "state": {
-              "type": "split-diff-view",
+              "type": "vscode-editor",
               "state": {
-                "aFile": "notes/01_Python_Basics/Цикл for/✍️ Задача F1 Напечатать квадраты чисел.py",
-                "bFile": "notes/01_Python_Basics/Цикл for/✍️ Задача F1 Напечатать квадраты чисел.py",
-                "aRef": ""
+                "file": "notes/01_Python_Basics/Цикл for/✍️ Задача F1 Напечатать квадраты чисел.py"
               },
-              "icon": "diff",
-              "title": "Diff: ✍️ Задача F1 Напечатать квадраты чисел.py  (Working Tree)"
+              "icon": "lucide-file",
+              "title": "✍️ Задача F1 Напечатать квадраты чисел"
             }
           }
         ]
@@ -200,7 +198,7 @@
       "opencode:Opencode conversations": false
     }
   },
-  "active": "18eee16ca7d92950",
+  "active": "52aa0bfef4a50190",
   "lastOpenFiles": [
     "notes/01_Python_Basics/Цикл for/✍️ Задача F1 Напечатать квадраты чисел.py",
     "notes/02_Python_Theory/01 - Объявление и вызов функции.md",

@@ -11,12 +11,14 @@
             "id": "18eee16ca7d92950",
             "type": "leaf",
             "state": {
-              "type": "vscode-editor",
+              "type": "split-diff-view",
               "state": {
-                "file": "notes/01_Python_Basics/Цикл for/✍️ Задача F1 Напечатать квадраты чисел.py"
+                "aFile": "notes/01_Python_Basics/Цикл for/✍️ Задача F1 Напечатать квадраты чисел.py",
+                "bFile": "notes/01_Python_Basics/Цикл for/✍️ Задача F1 Напечатать квадраты чисел.py",
+                "aRef": ""
               },
-              "icon": "lucide-file",
-              "title": "✍️ Задача F1 Напечатать квадраты чисел"
+              "icon": "diff",
+              "title": "Diff: ✍️ Задача F1 Напечатать квадраты чисел.py  (Working Tree)"
             }
           }
         ]
@@ -200,6 +202,7 @@
   },
   "active": "18eee16ca7d92950",
   "lastOpenFiles": [
+    "notes/01_Python_Basics/Цикл for/✍️ Задача F1 Напечатать квадраты чисел.py",
     "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
     "notes/01_Python_Basics/Инструкции if-else/✍️ Расчёт заработной платы.py",
     "notes/01_Python_Basics/Алгоритмы/Рекурсия/Рекурсия_пример.py",
@@ -208,7 +211,6 @@
     "notes/01_Python_Basics/Задачи/Геометрическая прогрессия.py",
     "notes/01_Python_Basics/Задачи/Номер купе 🚉🌶️(«распределение по группам»).py",
     "notes/01_Python_Basics/Алгоритмы/Бинарный поиск/✍️ C1 Задача - написать функцию binary_search.py",
-    "notes/01_Python_Basics/Цикл for/✍️ Задача F1 Напечатать квадраты чисел.py",
     "notes/01_Python_Basics/Задачи/1.py",
     "Books/А_Бхаргава_Грокаем_алгоритмы_II_изд_.pdf",
     "Pasted image 20260924132305.png",

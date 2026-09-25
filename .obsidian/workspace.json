@@ -4,19 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "32c42aade692036e",
+        "id": "9526ca958a913f55",
         "type": "tabs",
         "children": [
           {
-            "id": "e0471bf2ca885c65",
+            "id": "18eee16ca7d92950",
             "type": "leaf",
             "state": {
-              "type": "vscode-editor",
+              "type": "markdown",
               "state": {
-                "file": "notes/01_Python_Basics/Задачи/Обработка цифр числа.py"
+                "file": "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
+                "mode": "source",
+                "source": false
               },
               "icon": "lucide-file",
-              "title": "Обработка цифр числа"
+              "title": "01 - Объявление и вызов функции"
             }
           }
         ]
@@ -81,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 698.5
   },
   "right": {
     "id": "dadf2f586d27a670",
@@ -192,15 +194,20 @@
       "command-palette:Открыть палитру команд": false,
       "bases:Создать новую базу": false,
       "obsidian-git:Open Git source control": false,
-      "vscode-editor:Create Code File": false
+      "vscode-editor:Create Code File": false,
+      "opencode:Opencode terminal": false,
+      "opencode:Opencode conversations": false
     }
   },
-  "active": "e0471bf2ca885c65",
+  "active": "18eee16ca7d92950",
   "lastOpenFiles": [
+    "notes/01_Python_Basics/Инструкции if-else/✍️ Расчёт заработной платы.py",
+    "notes/01_Python_Basics/Алгоритмы/Рекурсия/Рекурсия_пример.py",
+    "notes/01_Python_Basics/Алгоритмы/Бинарный поиск/Поиск значений string/✍️ Задача 1 - найти пользователя.py",
+    "notes/01_Python_Basics/Задачи/Обработка цифр числа.py",
     "notes/01_Python_Basics/Задачи/Геометрическая прогрессия.py",
     "notes/01_Python_Basics/Задачи/Номер купе 🚉🌶️(«распределение по группам»).py",
     "notes/01_Python_Basics/Алгоритмы/Бинарный поиск/✍️ C1 Задача - написать функцию binary_search.py",
-    "notes/01_Python_Basics/Алгоритмы/Бинарный поиск/Поиск значений string/✍️ Задача 1 - найти пользователя.py",
     "notes/01_Python_Basics/Цикл for/✍️ Задача F1 Напечатать квадраты чисел.py",
     "notes/01_Python_Basics/Задачи/1.py",
     "notes/02_Python_Theory/01 - Объявление и вызов функции.md",

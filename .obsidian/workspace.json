@@ -4,19 +4,19 @@
     "type": "split",
     "children": [
       {
-        "id": "25d13957c4b05acf",
+        "id": "32c42aade692036e",
         "type": "tabs",
         "children": [
           {
-            "id": "3525a2f087e2aa2b",
+            "id": "e0471bf2ca885c65",
             "type": "leaf",
             "state": {
               "type": "vscode-editor",
               "state": {
-                "file": "notes/01_Python_Basics/Цикл for/✍️ Задача F1 Напечатать квадраты чисел.py"
+                "file": "notes/01_Python_Basics/Задачи/Обработка цифр числа.py"
               },
               "icon": "lucide-file",
-              "title": "✍️ Задача F1 Напечатать квадраты чисел"
+              "title": "Обработка цифр числа"
             }
           }
         ]
@@ -195,11 +195,14 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "3525a2f087e2aa2b",
+  "active": "e0471bf2ca885c65",
   "lastOpenFiles": [
-    "notes/01_Python_Basics/Задачи/1.py",
-    "notes/01_Python_Basics/Алгоритмы/Бинарный поиск/Поиск значений string/✍️ Задача 1 - найти пользователя.py",
+    "notes/01_Python_Basics/Задачи/Геометрическая прогрессия.py",
+    "notes/01_Python_Basics/Задачи/Номер купе 🚉🌶️(«распределение по группам»).py",
     "notes/01_Python_Basics/Алгоритмы/Бинарный поиск/✍️ C1 Задача - написать функцию binary_search.py",
+    "notes/01_Python_Basics/Алгоритмы/Бинарный поиск/Поиск значений string/✍️ Задача 1 - найти пользователя.py",
+    "notes/01_Python_Basics/Цикл for/✍️ Задача F1 Напечатать квадраты чисел.py",
+    "notes/01_Python_Basics/Задачи/1.py",
     "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
     "Books/А_Бхаргава_Грокаем_алгоритмы_II_изд_.pdf",
     "Pasted image 20260924132305.png",

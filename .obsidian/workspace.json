@@ -81,8 +81,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 698.5,
-    "collapsed": true
+    "width": 698.5
   },
   "right": {
     "id": "dadf2f586d27a670",
@@ -198,7 +197,7 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "52aa0bfef4a50190",
+  "active": "457a31071ced273f",
   "lastOpenFiles": [
     "notes/02_Python_Theory/~$ aqa подготовка.docx",
     "notes/02_Python_Theory/~WRD0000.tmp",

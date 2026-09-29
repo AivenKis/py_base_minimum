@@ -4,19 +4,19 @@
     "type": "split",
     "children": [
       {
-        "id": "8c2e4dd097cfed85",
+        "id": "ecd438c79423a90d",
         "type": "tabs",
         "children": [
           {
-            "id": "52aa0bfef4a50190",
+            "id": "a22ce90bc8d2ef71",
             "type": "leaf",
             "state": {
-              "type": "vscode-editor",
+              "type": "docx-editor-view",
               "state": {
-                "file": "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.py"
+                "file": "notes/02_Python_Theory/📝 aqa подготовка.docx"
               },
-              "icon": "lucide-file",
-              "title": "📖 Разбор всех ошибок"
+              "icon": "file-text",
+              "title": "📝 aqa подготовка"
             }
           }
         ]
@@ -81,7 +81,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 698.5
+    "width": 698.5,
+    "collapsed": true
   },
   "right": {
     "id": "dadf2f586d27a670",
@@ -197,13 +198,14 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "457a31071ced273f",
+  "active": "a22ce90bc8d2ef71",
   "lastOpenFiles": [
+    "notes/02_Python_Theory/Теория - Анализатор имени.md",
+    "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.py",
     "notes/02_Python_Theory/~$ aqa подготовка.docx",
     "notes/02_Python_Theory/~WRD0000.tmp",
     "notes/02_Python_Theory/📝 aqa подготовка.docx",
     "notes/03_SQL/SQL — Часть 1 Базовый синтаксис (SELECT, FROM, WHERE).md",
-    "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.py",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.java",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.sh",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.js",
@@ -212,7 +214,6 @@
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.md~",
     "notes/02_Python_Theory/04 - Уникальные элементы и дубликаты.md",
     "notes/03_ERROR_Analysis",
-    "notes/03_Error_Analysis",
     "notes/03_SQL/SQL — Часть 2 Сортировка и ограничение результатов.md",
     "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
     "Pasted image 20260924132305.png",

@@ -11,12 +11,14 @@
             "id": "a22ce90bc8d2ef71",
             "type": "leaf",
             "state": {
-              "type": "docx-editor-view",
+              "type": "markdown",
               "state": {
-                "file": "notes/02_Python_Theory/📝 aqa подготовка.docx"
+                "file": "notes/02_Python_Theory/Без названия.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "file-text",
-              "title": "📝 aqa подготовка"
+              "icon": "lucide-file",
+              "title": "Без названия"
             }
           }
         ]
@@ -81,8 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 698.5,
-    "collapsed": true
+    "width": 698.5
   },
   "right": {
     "id": "dadf2f586d27a670",
@@ -201,10 +202,12 @@
   "active": "a22ce90bc8d2ef71",
   "lastOpenFiles": [
     "notes/02_Python_Theory/Теория - Анализатор имени.md",
+    "notes/02_Python_Theory/Без названия.md",
+    "notes/02_Python_Theory/05 - Почему параметр лучше глобальной переменной.md",
+    "notes/02_Python_Theory/📝 aqa подготовка.docx",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.py",
     "notes/02_Python_Theory/~$ aqa подготовка.docx",
     "notes/02_Python_Theory/~WRD0000.tmp",
-    "notes/02_Python_Theory/📝 aqa подготовка.docx",
     "notes/03_SQL/SQL — Часть 1 Базовый синтаксис (SELECT, FROM, WHERE).md",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.java",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.sh",

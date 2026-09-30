@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "ecd438c79423a90d",
+        "id": "36692e5338a28298",
         "type": "tabs",
         "children": [
           {
-            "id": "a22ce90bc8d2ef71",
+            "id": "ebf7b191f63a643c",
             "type": "leaf",
             "state": {
-              "type": "split-diff-view",
+              "type": "markdown",
               "state": {
-                "aFile": "notes/02_Python_Theory/Почему `True` — это bool, а не int.md",
-                "bFile": "notes/02_Python_Theory/Почему `True` — это bool, а не int.md",
-                "aRef": ""
+                "file": "notes/04_SQL/SQL — Часть 4 JOIN'ы (самая важная тема для собеседований!) 🔗.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "diff",
-              "title": "Diff: Почему `True` — это bool, а не int  (Working Tree)"
+              "icon": "lucide-file",
+              "title": "SQL — Часть 4 JOIN'ы (самая важная тема для собеседований!) 🔗"
             }
           }
         ]
@@ -199,8 +199,10 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "457a31071ced273f",
+  "active": "ebf7b191f63a643c",
   "lastOpenFiles": [
+    "notes/04_SQL/SQL — Часть 3 Агрегатные функции и GROUP BY 📊.md",
+    "notes/04_SQL/SQL — Часть 4 JOIN'ы (самая важная тема для собеседований!) 🔗.md",
     "notes/02_Python_Theory/~$ aqa подготовка.docx",
     "notes/02_Python_Theory/Почему `True` — это bool, а не int.md",
     "notes/02_Python_Theory/Теория - Анализатор имени.md",

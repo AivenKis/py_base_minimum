@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
+                "file": "notes/04_SQL/SQL — Часть 3 Агрегатные функции и GROUP BY 📊.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "01 - Объявление и вызов функции"
+              "title": "SQL — Часть 3 Агрегатные функции и GROUP BY 📊"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
+                "file": "notes/04_SQL/SQL — Часть 3 Агрегатные функции и GROUP BY 📊.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -202,6 +202,9 @@
   },
   "active": "0c777393c6a33dad",
   "lastOpenFiles": [
+    "notes/04_SQL/SQL — Часть 2 Сортировка и ограничение результатов.md",
+    "notes/04_SQL/SQL — Часть 1 Базовый синтаксис (SELECT, FROM, WHERE).md",
+    "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
     "notes/02_Python_Theory/📝 aqa подготовка.docx",
     "notes/02_Python_Theory/Теория — Уникальные элементы и дубликаты.md",
     "notes/02_Python_Theory/~$ aqa подготовка.docx",
@@ -209,7 +212,6 @@
     "notes/02_Python_Theory/04 - Почему параметр лучше глобальной переменной.md",
     "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
     "notes/02_Python_Theory/02 - Зачем мы передаём prompt str в функцию.md",
-    "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
     "notes/02_Python_Theory/Теория — Анализатор имени.md",
     "notes/02_Python_Theory/Теория — Кортежи (tuples) в Python.md",
     "notes/02_Python_Theory/Теория — Множества (set) в Python.md",

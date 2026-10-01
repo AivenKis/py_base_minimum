@@ -4,19 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "36692e5338a28298",
+        "id": "77308dbfcdf645ae",
         "type": "tabs",
         "children": [
           {
-            "id": "ebf7b191f63a643c",
+            "id": "0c777393c6a33dad",
             "type": "leaf",
             "state": {
-              "type": "pdf",
+              "type": "markdown",
               "state": {
-                "file": "Books/П.Анни - Приключения в стиле Python.pdf"
+                "file": "notes/02_Python_Theory/Теория — Преобразование типов (Type Conversion).md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-file-text",
-              "title": "П.Анни - Приключения в стиле Python"
+              "icon": "lucide-file",
+              "title": "Теория — Преобразование типов (Type Conversion)"
             }
           }
         ]
@@ -81,8 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 698.5,
-    "collapsed": true
+    "width": 698.5
   },
   "right": {
     "id": "dadf2f586d27a670",
@@ -98,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Books/П.Анни - Приключения в стиле Python.pdf",
+                "file": "notes/02_Python_Theory/Теория — Преобразование типов (Type Conversion).md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -199,13 +200,15 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "ebf7b191f63a643c",
+  "active": "0c777393c6a33dad",
   "lastOpenFiles": [
+    "notes/02_Python_Theory/Теория - Проверка типов данных (type check).md",
+    "notes/02_Python_Theory/Теория — Преобразование типов (Type Conversion).md",
+    "Books/П.Анни - Приключения в стиле Python.pdf",
     "notes/02_Python_Theory/Теория - Кортежи (tuples) в Python.md",
     "notes/02_Python_Theory/Теория - Множества (set) в Python.md",
     "notes/02_Python_Theory/Теория - Словари (dict) в Python.md",
     "notes/02_Python_Theory/Теория - Почему True — это bool, а не int.md",
-    "notes/02_Python_Theory/Теория — Преобразование типов (Type Conversion).md",
     "notes/02_Python_Theory/~WRL0003.tmp",
     "notes/02_Python_Theory/~WRD0002.tmp",
     "notes/02_Python_Theory/~WRL0001.tmp",
@@ -221,7 +224,6 @@
     "notes/03_SQL/SQL — Часть 1 Базовый синтаксис (SELECT, FROM, WHERE).md",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.java",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.sh",
-    "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.js",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.md",
     "notes/02_Python_Theory/04 - Уникальные элементы и дубликаты.md",
     "notes/03_SQL/SQL — Часть 2 Сортировка и ограничение результатов.md",

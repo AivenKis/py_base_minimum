@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "notes/02_Python_Theory/Теория — Преобразование типов (Type Conversion).md",
+                "file": "notes/02_Python_Theory/Теория - Словари (dict) в Python.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Теория — Преобразование типов (Type Conversion)"
+              "title": "Теория - Словари (dict) в Python"
             }
           }
         ]
@@ -199,15 +199,16 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "457a31071ced273f",
+  "active": "ebf7b191f63a643c",
   "lastOpenFiles": [
+    "notes/02_Python_Theory/Теория - Почему True — это bool, а не int.md",
+    "notes/02_Python_Theory/Теория - Словари (dict) в Python.md",
+    "notes/02_Python_Theory/Теория — Преобразование типов (Type Conversion).md",
     "notes/02_Python_Theory/~WRL0003.tmp",
     "notes/02_Python_Theory/~WRD0002.tmp",
     "notes/02_Python_Theory/~WRL0001.tmp",
     "notes/02_Python_Theory/~WRD0000.tmp",
     "notes/02_Python_Theory/~$ aqa подготовка.docx",
-    "notes/02_Python_Theory/Почему True — это bool, а не int.md",
-    "notes/02_Python_Theory/Теория — Преобразование типов (Type Conversion).md",
     "notes/02_Python_Theory/Теория - Анализатор имени.md",
     "notes/04_SQL/SQL — Часть 5 Финальная практика — комплексные задачи 🎓.md",
     "notes/04_SQL/SQL — Часть 4 JOIN'ы (самая важная тема для собеседований!) 🔗.md",
@@ -219,7 +220,6 @@
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.java",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.sh",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.js",
-    "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.json",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.md",
     "notes/02_Python_Theory/04 - Уникальные элементы и дубликаты.md",
     "notes/03_SQL/SQL — Часть 2 Сортировка и ограничение результатов.md",

@@ -11,14 +11,12 @@
             "id": "ebf7b191f63a643c",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "pdf",
               "state": {
-                "file": "notes/02_Python_Theory/Теория - Кортежи (tuples) в Python.md",
-                "mode": "source",
-                "source": false
+                "file": "Books/П.Анни - Приключения в стиле Python.pdf"
               },
-              "icon": "lucide-file",
-              "title": "Теория - Кортежи (tuples) в Python"
+              "icon": "lucide-file-text",
+              "title": "П.Анни - Приключения в стиле Python"
             }
           }
         ]
@@ -83,7 +81,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 698.5
+    "width": 698.5,
+    "collapsed": true
   },
   "right": {
     "id": "dadf2f586d27a670",
@@ -99,7 +98,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "notes/02_Python_Theory/Теория - Кортежи (tuples) в Python.md",
+                "file": "Books/П.Анни - Приключения в стиле Python.pdf",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -202,8 +201,8 @@
   },
   "active": "ebf7b191f63a643c",
   "lastOpenFiles": [
-    "notes/02_Python_Theory/Теория - Множества (set) в Python.md",
     "notes/02_Python_Theory/Теория - Кортежи (tuples) в Python.md",
+    "notes/02_Python_Theory/Теория - Множества (set) в Python.md",
     "notes/02_Python_Theory/Теория - Словари (dict) в Python.md",
     "notes/02_Python_Theory/Теория - Почему True — это bool, а не int.md",
     "notes/02_Python_Theory/Теория — Преобразование типов (Type Conversion).md",

@@ -330,3 +330,45 @@ Missing non-numeric value: {'Ivan': '89132227789', 'city': 'Tomsk'} (type: dict)
 Внеси изменение в свою функцию `accepts_strings()` любым из способов (с `type(item).__name__` или с `!r`), запусти код и пришли, что получилось в консоли.
 
 Если вывод будет таким, как ты хотел, закроем эту задачу и решим, куда двигаться дальше 💪
+
+
+#                                                               Budget calculation:
+#                                           Create variables for income and expenses. Calculate the remainder using float types.
+
+import math
+
+def get_income():
+    while True:
+        try:
+            value = float(input("Please enter a income: ").replace(",", "."))
+            if value < 0:
+                print("Income should be non-negative. Please try again.\n")
+                continue
+            return value
+        except ValueError:
+            print("ERROR: Please enter a numeric value.\n")
+
+
+
+def get_expense():
+    while True:
+        try:
+            value = float(input("Please enter a expense: ").replace(",", "."))
+            if value < 0:
+                print("Expense should be non-negative. Please try again.\n")
+                continue
+            return value
+        except ValueError:
+            print("ERROR: Please enter a numeric value.\n")
+
+
+
+def calculate_budget(income, expense):
+    return income - expense
+
+
+income = get_income()
+expense = get_expense()
+budget = calculate_budget(income, expense)
+print(f"Your budget is: {budget:.2f}$")
+Так выглядит текущий код, Насчёт количества функций, спорный вопрос, с одной стороны да, они практически идентичны, с другой - нет переизбытка действий в одной функции. Давайте пока оставим так. Но с nan тема интересная, давайте попробуем улучшить нас код и повысить отказаустойчивость программы

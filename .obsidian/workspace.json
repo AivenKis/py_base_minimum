@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "77308dbfcdf645ae",
+        "id": "187d2728fd66022d",
         "type": "tabs",
         "children": [
           {
-            "id": "0c777393c6a33dad",
+            "id": "70e788d4426856b6",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "notes/02_Python_Theory/Теория - Budget calculation.md",
+                "file": "notes/02_Python_Theory/Теория — Budget calculation.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Теория - Budget calculation"
+              "title": "Теория — Budget calculation"
             }
           }
         ]
@@ -83,8 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 698.5,
-    "collapsed": true
+    "width": 698.5
   },
   "right": {
     "id": "dadf2f586d27a670",
@@ -201,13 +200,13 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "0c777393c6a33dad",
+  "active": "70e788d4426856b6",
   "lastOpenFiles": [
+    "notes/02_Python_Theory/Теория — Budget calculation.md",
+    "notes/02_Python_Theory/Теория — Анализатор имени.md",
     "notes/02_Python_Theory/Теория — Преобразование типов (Type Conversion).md",
-    "notes/02_Python_Theory/Теория - Budget calculation.md",
     "notes/02_Python_Theory/Теория — Множества (set) в Python.md",
     "notes/02_Python_Theory/Теория — Кортежи (tuples) в Python.md",
-    "notes/02_Python_Theory/Теория — Анализатор имени.md",
     "notes/02_Python_Theory/05 - Почему True — это bool, а не int.md",
     "notes/02_Python_Theory/04 - Почему параметр лучше глобальной переменной.md",
     "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",

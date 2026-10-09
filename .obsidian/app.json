@@ -11,5 +11,6 @@
     "sql",
     "csv",
     "gitignore"
-  ]
+  ],
+  "promptDelete": false
 }

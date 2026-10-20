@@ -447,6 +447,36 @@ from phone_book import add_contact, update_contact, delete_contact
 3. Подтверди: правильно ли я понял структуру — что `AQA/Practice/...` и `AQA/Tests/Pytest/...` это две параллельные ветки, и файл `phone_book.py` сейчас лежит в `AQA/Practice/4 - Dictionaries/phone_book.py`?
 
 Как только увижу содержимое файлов — допишем конкретный, рабочий `conftest.py` под твою реальную структуру, а не абстрактный пример.
+
+
+Скажу честно, эти файлы добавлял я, не Pycharm. 
+
+Общался с нейронкой (другой) пробовал обвязку тестами для файла temperature_converter. Но общение было без теории, просто готовые решения, так что я по-прежнему ни хуя не понимаю, прости, и мне важно чтобы вы меня именно учили. 
+
+Итак, 
+
+1. **файл pytest.ini** 
+
+`[pytest]`  
+`disable_test_id_escaping_and_forfeit_all_rights_to_community_support = true`
+
+2. **файл conftest.py** 
+
+`import os`  
+`import sys`  
+  
+#`Вычисляем корень относительно расположения файла conftest.py`  
+`current_dir = os.path.dirname(os.path.abspath(__file__))  # Pytest`  
+`aqa_dir = os.path.abspath(os.path.join(current_dir, "../.."))  # AQA`  
+  
+#`Формируем путь к практике`  
+`source_dir = os.path.join(aqa_dir, "Practice", "1 - Numeric Types (int, float)")`  
+  
+`if source_dir not in sys.path:`  
+    `sys.path.insert(0, source_dir)`
+
+3. Да, ты всё понял правильно.
+
 ______________________________________________________________________
 
 

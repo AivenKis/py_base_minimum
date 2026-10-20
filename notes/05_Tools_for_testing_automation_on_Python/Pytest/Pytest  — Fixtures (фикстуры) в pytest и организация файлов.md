@@ -574,3 +574,85 @@ if source_dir not in sys.path:
 Если я хочу, чтобы `sys.path` включал **ещё и** папку `"4 - Dictionaries"`, как по аналогии с строкой 9 должна выглядеть новая строка, определяющая путь к этой папке?
 
 Попробуй написать её самостоятельно, по образцу строки 9. Потом покажу, как добавить обе папки в `sys.path` через цикл — это будет curves естественным продолжением твоей же логики, просто чуть обобщённой.
+
+
+___________________________________
+
+## Разбор твоего варианта
+
+```python
+source_dir = os.path.join(aqa_dir)
+```
+
+Что делает `os.path.join()`, когда ему передан только ОДИН аргумent? Он просто возвращает этот аргумент как есть. То есть:
+
+```python
+source_dir = os.path.join(aqa_dir)
+# это равносильно
+source_dir = aqa_dir
+```
+
+А `aqa_dir` у нас — это путь к папке **AQA** целиком (помнишь, мы поднимались на 2 уровня вверх от conftest.py?). Если мы добавим в `sys.path` саму папку `AQA`, Python будет искать модули прямо в ней — а там лежат только папки `Practice` и `Tests`, а не сами файлы с кодом (budget_calculation.py, phone_book.py и т.д.). Так что импорт всё равно не заработает — Python не умеет "просачиваться" на несколько уровней вглубь автоматически.
+
+## Что нужно было сделать
+
+Задача была: взять вот эту рабочую строку
+
+```python
+source_dir = os.path.join(aqa_dir, "Practice", "1 - Numeric Types (int, float)")
+```
+
+и написать **такую же**, но с другим названием папки в конце — то есть просто заменить `"1 - Numeric Types (int, float)"` на `"4 - Dictionaries"`:
+
+```python
+dictionaries_dir = os.path.join(aqa_dir, "Practice", "4 - Dictionaries")
+
+if dictionaries_dir not in sys.path:
+    sys.path.insert(0, dictionaries_dir)
+```
+
+То есть у нас получилось бы **два отдельных блока** — для каждой папки свой. Это уже рабочий вариант, но представь, что у нас таких папок — 6 штук (Numeric Types, Strings, Lists, Dictionaries, Tuples, Work Complex). Копировать одни и те же 3 строки 6 раз — не очень красиво и легко ошибиться.
+
+## Решение получше — через цикл
+
+Вот как это делается аккуратно, одним блоком:
+
+```python
+import os
+import sys
+
+current_dir = os.path.dirname(os.path.abspath(__file__))
+aqa_dir = os.path.abspath(os.path.join(current_dir, "../.."))
+
+practice_dir = os.path.join(aqa_dir, "Practice")
+
+folders = [
+    "1 - Numeric Types (int, float)",
+    "2 - Strings",
+    "3 - Lists",
+    "4 - Dictionaries",
+    "5 - Tuples",
+    "6 - Work Complex",
+]
+
+for folder in folders:
+    full_path = os.path.join(practice_dir, folder)
+    if full_path not in sys.path:
+        sys.path.insert(0, full_path)
+```
+
+Разберём, что тут происходит:
+
+1. `practice_dir` — мы один раз собрали путь до папки `Practice`, чтобы не повторять `aqa_dir, "Practice"` в каждой строке.
+2. `folders` — обычный список строк с названиями папок (ты их уже видел в своей структуре).
+3. `for folder in folders:` — цикл проходит по каждому названию папки по очереди.
+4. На каждой итерации `folder` принимает значение одной строки из списка (сначала `"1 - Numeric Types (int, float)"`, потом `"2 - Strings"` и так далее).
+5. `full_path = os.path.join(practice_dir, folder)` — собираем полный путь, подставляя текущее имя папки.
+6. `if full_path not in sys.path:` — проверяем, что мы ещё не добавляли этот путь (защита от дублей).
+7. `sys.path.insert(0, full_path)` — добавляем путь в начало списка поиска модулей.
+
+В итоге после выполнения цикла **все 6 папок** окажутся в `sys.path`, и Python сможет найти и импортировать любой файл из любой из них — хоть `budget_calculation.py`, хоть `phone_book.py`.
+
+---
+
+**Вопрос на закрепление:** как ты думаешь, что будет, если в списке `folders` ты укажешь название папки с опечаткой (например, `"4 - Dictionarys"` вместо `"4 - Dictionaries"`) — Python выдаст ошибку сразу на этапе выполнения conftest.py, или ошибка появится позже, когда мы попробуем импортировать `phone_book`?

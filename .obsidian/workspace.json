@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "notes/05_Tools_for_testing_automation_on_Python/Pytest/Pytest  — Fixtures (фикстуры) в pytest и организация файлов.md",
+                "file": "notes/05_Tools_for_testing_automation_on_Python/Pytest/2. Организация файлов в проекте.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Pytest  — Fixtures (фикстуры) в pytest и организация файлов"
+              "title": "2. Организация файлов в проекте"
             }
           }
         ]
@@ -200,13 +200,14 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "70e788d4426856b6",
+  "active": "7bb71e349c2daaa2",
   "lastOpenFiles": [
-    "notes/05_Tools_for_testing_automation_on_Python/Pytest/Ed25519.md",
+    "notes/05_Tools_for_testing_automation_on_Python/Pytest/1. Введение.md",
+    "notes/05_Tools_for_testing_automation_on_Python/Pytest/2. Организация файлов в проекте.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/Pytest  — Fixtures (фикстуры) в pytest и организация файлов.md",
+    "notes/05_Tools_for_testing_automation_on_Python/Pytest/Ed25519.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/Pytest.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/Как Python строит пути к файлам (с нуля).md",
-    "notes/05_Tools_for_testing_automation_on_Python/Pytest/Введение.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest",
     "notes/02_Python_Theory/Plan learn/Без названия.md",
     "notes/02_Python_Theory/Теория — Budget calculation.md",
@@ -237,7 +238,6 @@
     "notes/02_Python_Theory/~WRD0000.tmp",
     "notes/04_SQL/SQL — Часть 5 Финальная практика — комплексные задачи 🎓.md",
     "notes/04_SQL/SQL — Часть 4 JOIN'ы (самая важная тема для собеседований!) 🔗.md",
-    "notes/03_SQL/SQL — Часть 1 Базовый синтаксис (SELECT, FROM, WHERE).md",
-    "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.md"
+    "notes/03_SQL/SQL — Часть 1 Базовый синтаксис (SELECT, FROM, WHERE).md"
   ]
 }

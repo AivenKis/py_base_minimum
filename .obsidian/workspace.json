@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "notes/05_Tools_for_testing_automation_on_Python/Pytest/5.1 Pytest - параметризация в тестах.md",
+                "file": "notes/05_Tools_for_testing_automation_on_Python/Pytest/6. Pytest - monkeypatch, как обмануть input().md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "5.1 Pytest - параметризация в тестах"
+              "title": "6. Pytest - monkeypatch, как обмануть input()"
             }
           }
         ]
@@ -202,9 +202,10 @@
   },
   "active": "c1472480fa46c0ea",
   "lastOpenFiles": [
+    "notes/05_Tools_for_testing_automation_on_Python/Pytest/5.1 Pytest - параметризация в тестах.md",
+    "notes/05_Tools_for_testing_automation_on_Python/Pytest/6. Pytest - monkeypatch, как обмануть input().md",
     "Pasted image 20261102192831.png",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/5. Pytest  — Fixtures (фикстуры) в pytest и организация файлов.md",
-    "notes/05_Tools_for_testing_automation_on_Python/Pytest/5.1 Pytest - параметризация в тестах.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/2.3. Разбор conftest.py построчно.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/3.2 Трассировка цикла (с пояснениями).md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/3. Как Python строит пути к файлам (с нуля).md",

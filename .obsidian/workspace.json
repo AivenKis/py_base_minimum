@@ -35,8 +35,7 @@
               "title": "2.3. Разбор conftest.py построчно"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -215,10 +214,10 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "c1472480fa46c0ea",
+  "active": "70e788d4426856b6",
   "lastOpenFiles": [
-    "notes/05_Tools_for_testing_automation_on_Python/Pytest/3. Как Python строит пути к файлам (с нуля).md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/2.3. Разбор conftest.py построчно.md",
+    "notes/05_Tools_for_testing_automation_on_Python/Pytest/3. Как Python строит пути к файлам (с нуля).md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/5. Pytest  — Fixtures (фикстуры) в pytest и организация файлов.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/2.2 - Как pytest находит и импортирует код в реальных проектах.md",
     "Pasted image 20261102115008.png",

@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "187d2728fd66022d",
+        "id": "1f504849c7b2b221",
         "type": "tabs",
         "children": [
           {
-            "id": "c1472480fa46c0ea",
+            "id": "85fde6e83b372f0b",
             "type": "leaf",
             "state": {
-              "type": "split-diff-view",
+              "type": "markdown",
               "state": {
-                "aFile": "notes/05_Tools_for_testing_automation_on_Python/Pytest/6. Pytest - monkeypatch, как обмануть input().md",
-                "bFile": "notes/05_Tools_for_testing_automation_on_Python/Pytest/6. Pytest - monkeypatch, как обмануть input().md",
-                "aRef": ""
+                "file": "notes/05_Tools_for_testing_automation_on_Python/Pytest/6. Pytest - monkeypatch, как обмануть input().md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "diff",
-              "title": "Diff: 6. Pytest - monkeypatch, как обмануть input()  (Working Tree)"
+              "icon": "lucide-file",
+              "title": "6. Pytest - monkeypatch, как обмануть input()"
             }
           }
         ]
@@ -200,7 +200,7 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "c1472480fa46c0ea",
+  "active": "85fde6e83b372f0b",
   "lastOpenFiles": [
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/6. Pytest - monkeypatch, как обмануть input().md",
     "Pasted image 20261102215129.png",

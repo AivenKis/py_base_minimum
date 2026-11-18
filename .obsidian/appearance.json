@@ -1,5 +1,6 @@
 {
   "theme": "moonstone",
   "cssTheme": "LYT Mode",
-  "accentColor": "#44b125"
+  "accentColor": "#44b125",
+  "showRibbon": true
 }

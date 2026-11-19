@@ -11,6 +11,18 @@
             "id": "54c1e39270750709",
             "type": "leaf",
             "state": {
+              "type": "image",
+              "state": {
+                "file": "Вложения/03 - Зачем мы вызываем функцию через name = greet_user(...).png"
+              },
+              "icon": "lucide-image",
+              "title": "03 - Зачем мы вызываем функцию через name = greet_user(...)"
+            }
+          },
+          {
+            "id": "a8919400d1498067",
+            "type": "leaf",
+            "state": {
               "type": "markdown",
               "state": {
                 "file": "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
@@ -21,7 +33,8 @@
               "title": "03 - Зачем мы вызываем функцию через name = greet_user(...)"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -200,12 +213,14 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "54c1e39270750709",
+  "active": "a8919400d1498067",
   "lastOpenFiles": [
+    "Вложения/03 - Зачем мы вызываем функцию через name = greet_user(...).png",
+    "Вложения/Pytest - программа курса.png",
+    "Вложения",
+    "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
     "notes/02_Python_Theory/02 - Зачем мы передаём prompt str в функцию.md",
-    "Pasted image 20260924132305.png",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/1. Введение.md",
-    "Pytest - программа курса.png",
     "Pasted image 20261102215129.png",
     "Pasted image 20261102192831.png",
     "Pasted image 20261102115008.png",
@@ -232,7 +247,6 @@
     "notes/02_Python_Theory/Теория — Кортежи (tuples) в Python.md",
     "notes/02_Python_Theory/05 - Почему True — это bool, а не int.md",
     "notes/02_Python_Theory/04 - Почему параметр лучше глобальной переменной.md",
-    "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
     "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.py",
     "notes/02_Python_Theory/Теория — Словари (dict) в Python.md",
@@ -240,7 +254,6 @@
     "Books/П.Анни - Приключения в стиле Python.pdf",
     "notes/02_Python_Theory/~WRL0003.tmp",
     "notes/02_Python_Theory/~WRD0002.tmp",
-    "notes/02_Python_Theory/~WRL0001.tmp",
-    "notes/02_Python_Theory/~WRD0000.tmp"
+    "notes/02_Python_Theory/~WRL0001.tmp"
   ]
 }

@@ -198,6 +198,12 @@
   },
   "active": "457a31071ced273f",
   "lastOpenFiles": [
+    "Books/А.Салонен - Программирование для непрограммистов в изложении на человеческом языке.pdf",
+    "Books/У.Штольц - Командная строка Полное руководство.pdf",
+    "Books/У.Штольц Командная строка Полное руководство.pdf",
+    "Books/У.Штольц Командная_строка Полное руководство.pdf",
+    "Books/Т.Гэддис - Начинаем программировать на Python IV изд.pdf",
+    "Books/А.Бхаргава Грокаем алгоритмы II изд.pdf",
     "Books/А.Салонен - Программирование для_непрограммистов в изложении на человеческом языке.pdf",
     "Books/А. Салонен - Программирование для_непрограммистов в изложении на человеческом языке.pdf",
     "Books/Антти Салонен - Программирование для_непрограммистов в изложении на человеческом языке.pdf",
@@ -226,18 +232,12 @@
     "notes/02_Python_Theory/02 - Зачем мы передаём prompt str в функцию.md",
     "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
     "Вложения/03 - Зачем мы вызываем функцию через name = greet_user(...).png",
-    "Вложения",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/1. Введение.md",
     "ссылка.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/5. Pytest  — Fixtures (фикстуры) в pytest и организация файлов.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/3.2 Трассировка цикла (с пояснениями).md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/3. Как Python строит пути к файлам (с нуля).md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/4. Pytest.md",
-    "notes/05_Tools_for_testing_automation_on_Python/Pytest/Ed25519.md",
-    "notes/05_Tools_for_testing_automation_on_Python/Pytest",
-    "notes/05_Tools_for_testing_automation_on_Python",
-    "notes/02_Python_Theory/~$ aqa подготовка.docx",
-    "notes/02_Python_Theory/📝 aqa подготовка.docx",
-    "Books/П.Анни - Приключения в стиле Python.pdf"
+    "notes/05_Tools_for_testing_automation_on_Python/Pytest/Ed25519.md"
   ]
 }

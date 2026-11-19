@@ -4,35 +4,20 @@
     "type": "split",
     "children": [
       {
-        "id": "bfd560bd23dc4b71",
+        "id": "bcee32054eee572d",
         "type": "tabs",
         "children": [
           {
-            "id": "54c1e39270750709",
+            "id": "793c3ee11255f068",
             "type": "leaf",
             "state": {
-              "type": "image",
-              "state": {
-                "file": "Вложения/03 - Зачем мы вызываем функцию через name = greet_user(...).png"
-              },
-              "icon": "lucide-image",
-              "title": "03 - Зачем мы вызываем функцию через name = greet_user(...)"
-            }
-          },
-          {
-            "id": "a8919400d1498067",
-            "type": "leaf",
-            "state": {
-              "type": "image",
-              "state": {
-                "file": "Вложения/6. Pytest - monkeypatch, как обмануть input().png"
-              },
-              "icon": "lucide-image",
-              "title": "6. Pytest - monkeypatch, как обмануть input()"
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "Новая вкладка"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -211,7 +196,7 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "7bb71e349c2daaa2",
+  "active": "457a31071ced273f",
   "lastOpenFiles": [
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/6. Pytest - monkeypatch, как обмануть input().md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/5.1 Pytest - параметризация в тестах.md",

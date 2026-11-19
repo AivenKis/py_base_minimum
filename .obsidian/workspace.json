@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "notes/05_Tools_for_testing_automation_on_Python/Pytest/1. Введение.md",
+                "file": "notes/05_Tools_for_testing_automation_on_Python/Pytest/2. Организация файлов в проекте.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "1. Введение"
+              "title": "2. Организация файлов в проекте"
             }
           }
         ]
@@ -202,8 +202,8 @@
   },
   "active": "54c1e39270750709",
   "lastOpenFiles": [
-    "ссылка.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/1. Введение.md",
+    "ссылка.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/6. Pytest - monkeypatch, как обмануть input().md",
     "Снимок экрана 2026-11-03 212356.png",
     "Pasted image 20261102215129.png",

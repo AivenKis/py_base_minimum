@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "notes/05_Tools_for_testing_automation_on_Python/Pytest/1. Введение.md",
+                "file": "notes/05_Tools_for_testing_automation_on_Python/Pytest/4. Pytest.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "1. Введение"
+              "title": "4. Pytest"
             }
           }
         ]
@@ -202,6 +202,7 @@
   },
   "active": "793c3ee11255f068",
   "lastOpenFiles": [
+    "notes/05_Tools_for_testing_automation_on_Python/Pytest/1. Введение.md",
     "Вложения/6. Pytest - monkeypatch, как обмануть input().png",
     "Books/А.Салонен - Программирование для непрограммистов в изложении на человеческом языке.pdf",
     "Books/У.Штольц - Командная строка Полное руководство.pdf",
@@ -235,7 +236,6 @@
     "notes/02_Python_Theory/02 - Зачем мы передаём prompt str в функцию.md",
     "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
     "Вложения/03 - Зачем мы вызываем функцию через name = greet_user(...).png",
-    "notes/05_Tools_for_testing_automation_on_Python/Pytest/1. Введение.md",
     "ссылка.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/5. Pytest  — Fixtures (фикстуры) в pytest и организация файлов.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/3.2 Трассировка цикла (с пояснениями).md",

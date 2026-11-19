@@ -23,14 +23,12 @@
             "id": "a8919400d1498067",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "image",
               "state": {
-                "file": "notes/05_Tools_for_testing_automation_on_Python/Pytest/2.2 - Как pytest находит и импортирует код в реальных проектах.md",
-                "mode": "source",
-                "source": false
+                "file": "Вложения/6. Pytest - monkeypatch, как обмануть input().png"
               },
-              "icon": "lucide-file",
-              "title": "2.2 - Как pytest находит и импортирует код в реальных проектах"
+              "icon": "lucide-image",
+              "title": "6. Pytest - monkeypatch, как обмануть input()"
             }
           }
         ],
@@ -215,12 +213,13 @@
   },
   "active": "7bb71e349c2daaa2",
   "lastOpenFiles": [
-    "Вложения/2.2 - Как pytest находит и импортирует код в реальных проектах.png",
-    "Pasted image 20261102215129.png",
-    "Вложения/5.1 Pytest - параметризация в тестах.png",
+    "notes/05_Tools_for_testing_automation_on_Python/Pytest/6. Pytest - monkeypatch, как обмануть input().md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/5.1 Pytest - параметризация в тестах.md",
-    "Вложения/Pytest - программа курса.png",
+    "Вложения/6. Pytest - monkeypatch, как обмануть input().png",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/2.2 - Как pytest находит и импортирует код в реальных проектах.md",
+    "Вложения/2.2 - Как pytest находит и импортирует код в реальных проектах.png",
+    "Вложения/5.1 Pytest - параметризация в тестах.png",
+    "Вложения/Pytest - программа курса.png",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/2. Организация файлов в проекте.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/2.3. Разбор conftest.py построчно.md",
     "notes/03_ERROR_Analysis/ERRORS_Python/📖 Разбор всех ошибок.py",
@@ -241,7 +240,6 @@
     "Вложения",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/1. Введение.md",
     "ссылка.md",
-    "notes/05_Tools_for_testing_automation_on_Python/Pytest/6. Pytest - monkeypatch, как обмануть input().md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/5. Pytest  — Fixtures (фикстуры) в pytest и организация файлов.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/3.2 Трассировка цикла (с пояснениями).md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/3. Как Python строит пути к файлам (с нуля).md",

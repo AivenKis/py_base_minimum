@@ -25,9 +25,16 @@ print(id(second_var))
 
 
 
-# Счётчик ссылок показывает, сколько ссылок удерживают объект в памяти.
+# 3. Счётчик ссылок показывает, сколько ссылок удерживают объект в памяти.
+# Например:
+
+import sys
+
+my_list = [1,2,3]
+your_list = my_list
+qa_list = my_list
 
 
+# Узнать количество ссылок можно следующим образом:
+print(sys.getrefcount(my_list))
 
-# print(sys.getrefcount(x))
-# print(sys.getrefcount(y))

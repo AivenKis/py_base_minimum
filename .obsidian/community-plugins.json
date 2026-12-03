@@ -3,5 +3,6 @@
   "code-emitter",
   "opencode",
   "vscode-editor",
-  "office-suite"
+  "office-suite",
+  "code-styler"
 ]

@@ -131,19 +131,41 @@ print(check_type(check_type(42)))   # выведет: str
 
 ### Визуальная схема всего процесса:
 
-```
-check_type(42)
-     ↓
-type(42).__name__
-     ↓
-"int"   ← это СТРОКА со словом "int", а не число!
 
-check_type("int")
-     ↓
-type("int").__name__
-     ↓
-"str"   ← финальный результат
+
+```mermaid
+flowchart TD
+    subgraph Call1 ["<b>Шаг 1</b>"]
+        direction TB
+        A1["<code>check_type(42)</code>"]
+        A2["<code>type(42).__name__</code>"]
+        A3["<b><code>#quot;int#quot;</code></b><br/><small>это СТРОКА со словом #quot;int#quot;, а не число!</small>"]
+        A1 --> A2 --> A3
+    end
+
+    subgraph Call2 ["<b>Шаг 2</b>"]
+        direction TB
+        B1["<code>check_type(#quot;int#quot;)</code>"]
+        B2["<code>type(#quot;int#quot;).__name__</code>"]
+        B3["<b><code>#quot;str#quot;</code></b><br/><small>финальный результат</small>"]
+        B1 --> B2 --> B3
+    end
+
+    style Call1 fill:transparent,stroke:#dee2e6,stroke-dasharray: 5 5,color:#666666
+    style Call2 fill:transparent,stroke:#dee2e6,stroke-dasharray: 5 5,color:#666666
+
+    style A1 fill:#e3ecfa,stroke:#b8cef2,color:#1a1a1a
+    style A2 fill:#e3ecfa,stroke:#b8cef2,color:#1a1a1a
+    style A3 fill:#fbf3df,stroke:#ebd9ab,color:#1a1a1a
+
+    style B1 fill:#e1f3ee,stroke:#b3dfd3,color:#1a1a1a
+    style B2 fill:#e1f3ee,stroke:#b3dfd3,color:#1a1a1a
+    style B3 fill:#d4edda,stroke:#a3cfbb,stroke-width:2px,color:#1a1a1a
 ```
+
+
+
+
 
 ---
 

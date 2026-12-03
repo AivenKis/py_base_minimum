@@ -11,14 +11,14 @@
             "id": "793c3ee11255f068",
             "type": "leaf",
             "state": {
-              "type": "split-diff-view",
+              "type": "markdown",
               "state": {
-                "aFile": "notes/02_Python_Theory/Конспект/Как устроена память в Python.md",
-                "bFile": "notes/02_Python_Theory/Конспект/Как устроена память в Python.md",
-                "aRef": ""
+                "file": "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "diff",
-              "title": "Diff: Как устроена память в Python  (Working Tree)"
+              "icon": "lucide-file",
+              "title": "03 - Зачем мы вызываем функцию через name = greet_user(...)"
             }
           }
         ]
@@ -202,14 +202,18 @@
   },
   "active": "793c3ee11255f068",
   "lastOpenFiles": [
+    "notes/02_Python_Theory/02 - Зачем мы передаём prompt str в функцию.md",
+    "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
+    "notes/01_Python_Basics/qa.png",
     "notes/02_Python_Theory/Конспект/Как устроена память в Python.md",
+    "notes/02_Python_Theory/05 - Почему True — это bool, а не int.md",
+    "notes/02_Python_Theory/04 - Почему параметр лучше глобальной переменной.md",
     "Pasted image 20261203161452.png",
     "Pasted image 20261203162330.png",
     "Pasted image 20261203161916.png",
     "notes/02_Python_Theory/Конспект/Как_устроена_память_в_Python.py",
     "notes/02_Python_Theory/Конспект/Как_устроена_память_в_Python.py~",
     "notes/02_Python_Theory/Конспект/img.png",
-    "notes/01_Python_Basics/qa.png",
     "notes/02_Python_Theory/Как_устроена_память_в_Python.py",
     "notes/02_Python_Theory/Конспект/Тема 1. Типы данных в Python - изменяемые и неизменяемые объекты, ссылки в памяти названия.md",
     "notes/02_Python_Theory/Конспект",
@@ -238,10 +242,6 @@
     "notes/02_Python_Theory/Теория — Множества (set) в Python.md",
     "notes/02_Python_Theory/Теория — Кортежи (tuples) в Python.md",
     "notes/02_Python_Theory/Теория — Анализатор имени.md",
-    "notes/02_Python_Theory/05 - Почему True — это bool, а не int.md",
-    "notes/02_Python_Theory/04 - Почему параметр лучше глобальной переменной.md",
-    "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
-    "notes/02_Python_Theory/02 - Зачем мы передаём prompt str в функцию.md",
     "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
     "Вложения/03 - Зачем мы вызываем функцию через name = greet_user(...).png",
     "ссылка.md",

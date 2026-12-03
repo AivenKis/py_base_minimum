@@ -31,8 +31,29 @@ Python автоматически управляет оперативной па
 
 Схематически:
 
+```mermaid
+flowchart TD
+    Prog["<b>Программа</b>"]
+    Proc["<b>Процесс</b><br/><small>Выделенная память и ресурсы</small>"]
+    T1["<b>Поток 1</b>"]
+    T2["<b>Поток 2</b>"]
+    T3["<b>Поток 3</b>"]
 
-![[Pasted image 20261203161452.png]]
+    Prog --> Proc
+    Proc --> T1
+    Proc --> T2
+    Proc --> T3
+
+    style Prog fill:#e3ecfa,stroke:#b8cef2,stroke-width:1px,color:#1a1a1a
+    style Proc fill:#e1f3ee,stroke:#b3dfd3,stroke-width:1px,color:#1a1a1a
+    style T1 fill:#eef8f7,stroke:#cce7e4,stroke-width:1px,color:#1a1a1a
+    style T2 fill:#eef8f7,stroke:#cce7e4,stroke-width:1px,color:#1a1a1a
+    style T3 fill:#eef8f7,stroke:#cce7e4,stroke-width:1px,color:#1a1a1a
+```
+*Потоки работают в рамках одного процесса и используют его память.*
+
+
+
 
 
 ### **2\. Переменная — это ссылка на объект**

@@ -390,7 +390,7 @@ Python 3.13.18 documentation+2
 </div>
 
 ______________________________________________________________________
-
+## Вопрос 1
 <div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
 
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
@@ -437,7 +437,7 @@ ______________________________________________________________________
 
 </div>
 
-
+# Вопрос 2
 <div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
 
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">

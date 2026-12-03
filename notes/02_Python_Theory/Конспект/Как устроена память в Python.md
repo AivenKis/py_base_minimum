@@ -327,4 +327,110 @@ Python 3.13.18 documentation+2
 
 
 
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
 
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+    <span style="background-color: #e0f2fe; color: #0369a1; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 500;">
+      Уровень: начальный → средний
+    </span>
+    <span style="color: #6b7280; font-size: 14px;">
+      Python QA
+    </span>
+  </div>
+
+  <div style="font-size: 20px; font-weight: 700; margin-bottom: 16px; color: #111827;">
+    Программа контрольной
+  </div>
+
+  <table style="width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 18px;">
+    <thead>
+      <tr style="border-bottom: 1px solid #e5e7eb; color: #111827;">
+        <th style="text-align: left; padding: 10px 4px; font-weight: 600;">Часть</th>
+        <th style="text-align: right; padding: 10px 4px; font-weight: 600;">Задания</th>
+        <th style="text-align: right; padding: 10px 4px; font-weight: 600; width: 90px;">Баллы</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom: 1px solid #f3f4f6;">
+        <td style="text-align: left; padding: 10px 4px;">Теория</td>
+        <td style="text-align: right; padding: 10px 4px;">10 вопросов</td>
+        <td style="text-align: right; padding: 10px 4px;">10</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #f3f4f6;">
+        <td style="text-align: left; padding: 10px 4px;">Практика № 1</td>
+        <td style="text-align: right; padding: 10px 4px;">Ссылки и копирование</td>
+        <td style="text-align: right; padding: 10px 4px;">3</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #f3f4f6;">
+        <td style="text-align: left; padding: 10px 4px;">Практика № 2</td>
+        <td style="text-align: right; padding: 10px 4px;">Циклические ссылки и GC</td>
+        <td style="text-align: right; padding: 10px 4px;">3</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #e5e7eb;">
+        <td style="text-align: left; padding: 10px 4px;">Практика № 3</td>
+        <td style="text-align: right; padding: 10px 4px;">Подсчёт ссылок</td>
+        <td style="text-align: right; padding: 10px 4px;">3</td>
+      </tr>
+      <tr style="font-weight: 700; color: #111827;">
+        <td style="text-align: left; padding: 12px 4px;">Всего</td>
+        <td style="text-align: right; padding: 12px 4px;">13 заданий</td>
+        <td style="text-align: right; padding: 12px 4px;">19</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="font-size: 15px; margin-bottom: 12px; color: #1f2937;">
+    Рекомендуемое время: 35–45 минут.
+  </div>
+
+  <div style="font-size: 15px; line-height: 1.5; color: #1f2937;">
+    <b>Правила:</b> сначала самостоятельно отвечаешь, затем мы разбираем ошибки. Готовые решения практических заданий заранее не показываю.
+  </div>
+
+</div>
+
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+    <span style="font-size: 16px; font-weight: 500; color: #111827;">Рассмотрим код:</span>
+    <span style="font-size: 13px; color: #6b7280; background-color: #f3f4f6; padding: 3px 10px; border-radius: 999px;">1 из 10</span>
+  </div>
+
+  <div style="background-color: #f8fafc; border-left: 3px solid #3b82f6; padding: 12px 16px; border-radius: 6px; font-family: monospace; font-size: 15px; line-height: 1.7; margin-bottom: 20px; color: #0f172a;">
+    first = [1, 2, 3]<br/>
+    second = first<br/>
+    second.append(4)
+  </div>
+
+  <div style="font-size: 16px; font-weight: 500; margin-bottom: 16px; color: #111827;">
+    Что будет содержать переменная <code>first</code> после выполнения кода?
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; font-size: 15px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">A</span>
+      <span><code>[1, 2, 3]</code></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">B</span>
+      <span><code>[4]</code></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">C</span>
+      <span><code>[1, 2, 3, 4]</code></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">D</span>
+      <span>Ошибка TypeError</span>
+    </div>
+  </div>
+
+  <details style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 14px; cursor: pointer;">
+    <summary style="font-weight: 600; color: #166534; font-size: 14px;">Показать правильный ответ</summary>
+    <div style="margin-top: 8px; font-size: 14px; color: #1e293b; line-height: 1.5;">
+      <b>Правильный ответ: C — <code>[1, 2, 3, 4]</code></b><br/>
+      Присваивание <code>second = first</code> не копирует список, а создаёт вторую ссылку на тот же самый объект в памяти.
+    </div>
+  </details>
+
+</div>

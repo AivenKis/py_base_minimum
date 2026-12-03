@@ -48,7 +48,23 @@ Python автоматически управляет оперативной па
 
 Но в данном случае создаётся один объект, на который ссылаются два имени.
 
-![[Pasted image 20261203161916.png]]
+```mermaid
+flowchart TD
+    Obj["<b>Объект в памяти: 10</b>"]
+    V1["first_var"]
+    V2["second_var"]
+
+    Obj --> V1
+    Obj --> V2
+
+    style Obj fill:#e3ecfa,stroke:#b8cef2,stroke-width:1px,color:#1a1a1a
+    style V1 fill:transparent,stroke:none
+    style V2 fill:transparent,stroke:none
+    linkStyle 0,1 stroke:#249e77,stroke-width:2px
+```
+*Два имени указывают на один объект.*
+
+
 
 Проверим:
 ```python
@@ -168,7 +184,24 @@ Python не просто выделяет память для каждого о�
 **Структура pymalloc**
 ----------------------
 
-![[Pasted image 20261203162330.png]]
+```mermaid
+flowchart TD
+    subgraph Title ["<b>Структура pymalloc</b>"]
+        direction TB
+        Arena["<b>Арена (Arena)</b><br/><small>Крупный участок памяти</small>"]
+        Pool["<b>Пул (Pool)</b><br/><small>Группа блоков одинакового размера</small>"]
+        Block["<b>Блок (Block)</b><br/><small>Непосредственная единица выделения памяти</small>"]
+
+        Arena --> Pool --> Block
+    end
+
+    style Title fill:transparent,stroke:none,color:#666666
+    style Arena fill:#e3ecfa,stroke:#b8cef2,stroke-width:1px,color:#1a1a1a
+    style Pool fill:#e1f3ee,stroke:#b3dfd3,stroke-width:1px,color:#1a1a1a
+    style Block fill:#fbf3df,stroke:#ebd9ab,stroke-width:1px,color:#1a1a1a
+```
+
+
 
 Запоминать внутреннюю архитектуру полезно, но для начинающего тестировщика гораздо важнее понимать назначение `pymalloc`.
 

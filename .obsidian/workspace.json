@@ -11,14 +11,14 @@
             "id": "793c3ee11255f068",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "split-diff-view",
               "state": {
-                "file": "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
-                "mode": "source",
-                "source": false
+                "aFile": "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
+                "bFile": "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
+                "aRef": ""
               },
-              "icon": "lucide-file",
-              "title": "03 - Зачем мы вызываем функцию через name = greet_user(...)"
+              "icon": "diff",
+              "title": "Diff: 03 - Зачем мы вызываем функцию через name = greet_user(...)  (Working Tree)"
             }
           }
         ]
@@ -202,6 +202,7 @@
   },
   "active": "793c3ee11255f068",
   "lastOpenFiles": [
+    "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
     "notes/02_Python_Theory/02 - Зачем мы передаём prompt str в функцию.md",
     "notes/02_Python_Theory/01 - Объявление и вызов функции.md",
     "notes/01_Python_Basics/qa.png",
@@ -242,7 +243,6 @@
     "notes/02_Python_Theory/Теория — Множества (set) в Python.md",
     "notes/02_Python_Theory/Теория — Кортежи (tuples) в Python.md",
     "notes/02_Python_Theory/Теория — Анализатор имени.md",
-    "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
     "Вложения/03 - Зачем мы вызываем функцию через name = greet_user(...).png",
     "ссылка.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/5. Pytest  — Fixtures (фикстуры) в pytest и организация файлов.md",

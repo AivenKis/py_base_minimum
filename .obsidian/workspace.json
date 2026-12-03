@@ -202,8 +202,8 @@
   },
   "active": "793c3ee11255f068",
   "lastOpenFiles": [
-    "notes/02_Python_Theory/Конспект/Как устроена память в Python.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/1. Введение.md",
+    "notes/02_Python_Theory/Конспект/Как устроена память в Python.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/6. Pytest - monkeypatch, как обмануть input().md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/5.1 Pytest - параметризация в тестах.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/5. Pytest  — Fixtures (фикстуры) в pytest и организация файлов.md",

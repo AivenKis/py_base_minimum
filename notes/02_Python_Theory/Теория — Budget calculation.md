@@ -1,7 +1,7 @@
 
 **Вопрос: почему написав вот так:**
 
-```
+```python
 def get_income():
     while True:
         try:
@@ -32,7 +32,7 @@ def get_expense():
  
 
  на выходе я сталкиваюсь с ошибкой валидации:
-```
+```python
 
  D:\Projects\qa-auto-course\.venv\Scripts\python.exe "D:\Projects\qa-auto-course\AQA\Практика\1 - Numeric Types (int, float)\✍️ 2 - budget_calculation.py" 
 Please enter a income: 1 500,99

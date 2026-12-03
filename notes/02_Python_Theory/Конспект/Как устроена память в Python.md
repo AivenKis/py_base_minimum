@@ -248,22 +248,83 @@ Python 3.13.18 documentation+2
 **3\. Важные термины**
 ----------------------
 
-| Термин                 | Простое объяснение                      |
-| ---------------------- | --------------------------------------- |
-| Object                 | Объект, хранящий данные                 |
-| Reference              | Ссылка на объект                        |
-| Reference Counting     | Подсчёт ссылок на объект                |
-| Garbage Collector (GC) | Механизм поиска и удаления мусора       |
-| Circular Reference     | Циклическая ссылка между объектами      |
-| Memory Leak            | Утечка памяти                           |
-| Memory Manager         | Менеджер управления памятью             |
-| Allocation             | Выделение памяти                        |
-| `malloc`               | Системный аллокатор памяти              |
-| `pymalloc`             | Аллокатор Python для небольших объектов |
-| Arena                  | Крупная область памяти                  |
-| Pool                   | Группа блоков памяти                    |
-| Block                  | Блок выделенной памяти                  |
-| GIL                    | Глобальная блокировка интерпретатора    |
-| Process                | Процесс программы                       |
-| Thread                 | Поток выполнения                        |
+<table style="width: 100%; border-collapse: collapse; font-family: sans-serif;">
+  <thead>
+    <tr style="background-color: #1e3a8a; color: #facc15; text-align: left;">
+      <th style="padding: 10px 14px; border: 1px solid #1d4ed8;">Термин</th>
+      <th style="padding: 10px 14px; border: 1px solid #1d4ed8;">Простое объяснение</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 8px 14px; border: 1px solid #bfdbfe; background-color: #dbeafe; color: #1e3a8a; font-weight: bold;">Object</td>
+      <td style="padding: 8px 14px; border: 1px solid #fde68a; background-color: #fef9c3; color: #1e293b;">Объект, хранящий данные</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 14px; border: 1px solid #bfdbfe; background-color: #eff6ff; color: #1e3a8a; font-weight: bold;">Reference</td>
+      <td style="padding: 8px 14px; border: 1px solid #fde68a; background-color: #fefce8; color: #1e293b;">Ссылка на объект</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 14px; border: 1px solid #bfdbfe; background-color: #dbeafe; color: #1e3a8a; font-weight: bold;">Reference Counting</td>
+      <td style="padding: 8px 14px; border: 1px solid #fde68a; background-color: #fef9c3; color: #1e293b;">Подсчёт ссылок на объект</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 14px; border: 1px solid #bfdbfe; background-color: #eff6ff; color: #1e3a8a; font-weight: bold;">Garbage Collector (GC)</td>
+      <td style="padding: 8px 14px; border: 1px solid #fde68a; background-color: #fefce8; color: #1e293b;">Механизм поиска и удаления мусора</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 14px; border: 1px solid #bfdbfe; background-color: #dbeafe; color: #1e3a8a; font-weight: bold;">Circular Reference</td>
+      <td style="padding: 8px 14px; border: 1px solid #fde68a; background-color: #fef9c3; color: #1e293b;">Циклическая ссылка между объектами</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 14px; border: 1px solid #bfdbfe; background-color: #eff6ff; color: #1e3a8a; font-weight: bold;">Memory Leak</td>
+      <td style="padding: 8px 14px; border: 1px solid #fde68a; background-color: #fefce8; color: #1e293b;">Утечка памяти</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 14px; border: 1px solid #bfdbfe; background-color: #dbeafe; color: #1e3a8a; font-weight: bold;">Memory Manager</td>
+      <td style="padding: 8px 14px; border: 1px solid #fde68a; background-color: #fef9c3; color: #1e293b;">Менеджер управления памятью</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 14px; border: 1px solid #bfdbfe; background-color: #eff6ff; color: #1e3a8a; font-weight: bold;">Allocation</td>
+      <td style="padding: 8px 14px; border: 1px solid #fde68a; background-color: #fefce8; color: #1e293b;">Выделение памяти</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 14px; border: 1px solid #bfdbfe; background-color: #dbeafe; color: #1e3a8a; font-weight: bold;"><code>malloc</code></td>
+      <td style="padding: 8px 14px; border: 1px solid #fde68a; background-color: #fef9c3; color: #1e293b;">Системный аллокатор памяти</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 14px; border: 1px solid #bfdbfe; background-color: #eff6ff; color: #1e3a8a; font-weight: bold;"><code>pymalloc</code></td>
+      <td style="padding: 8px 14px; border: 1px solid #fde68a; background-color: #fefce8; color: #1e293b;">Аллокатор Python для небольших объектов</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 14px; border: 1px solid #bfdbfe; background-color: #dbeafe; color: #1e3a8a; font-weight: bold;">Arena</td>
+      <td style="padding: 8px 14px; border: 1px solid #fde68a; background-color: #fef9c3; color: #1e293b;">Крупная область памяти</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 14px; border: 1px solid #bfdbfe; background-color: #eff6ff; color: #1e3a8a; font-weight: bold;">Pool</td>
+      <td style="padding: 8px 14px; border: 1px solid #fde68a; background-color: #fefce8; color: #1e293b;">Группа блоков памяти</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 14px; border: 1px solid #bfdbfe; background-color: #dbeafe; color: #1e3a8a; font-weight: bold;">Block</td>
+      <td style="padding: 8px 14px; border: 1px solid #fde68a; background-color: #fef9c3; color: #1e293b;">Блок выделенной памяти</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 14px; border: 1px solid #bfdbfe; background-color: #eff6ff; color: #1e3a8a; font-weight: bold;">GIL</td>
+      <td style="padding: 8px 14px; border: 1px solid #fde68a; background-color: #fefce8; color: #1e293b;">Глобальная блокировка интерпретатора</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 14px; border: 1px solid #bfdbfe; background-color: #dbeafe; color: #1e3a8a; font-weight: bold;">Process</td>
+      <td style="padding: 8px 14px; border: 1px solid #fde68a; background-color: #fef9c3; color: #1e293b;">Процесс программы</td>
+    </tr>
+    <tr>
+      <td style="padding: 8px 14px; border: 1px solid #bfdbfe; background-color: #eff6ff; color: #1e3a8a; font-weight: bold;">Thread</td>
+      <td style="padding: 8px 14px; border: 1px solid #fde68a; background-color: #fefce8; color: #1e293b;">Поток выполнения</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
+
 

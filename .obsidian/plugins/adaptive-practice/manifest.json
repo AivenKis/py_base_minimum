@@ -1,0 +1,10 @@
+{
+	"id": "adaptive-practice",
+	"name": "Adaptive Practice",
+	"minAppVersion": "1.11.4",
+	"description": "Adaptive spaced practice from your notes, PDFs, and media using your own model provider.",
+	"author": "Anup Chavan",
+	"authorUrl": "https://anupchavan.com",
+	"isDesktopOnly": false,
+	"version": "0.7.2"
+}

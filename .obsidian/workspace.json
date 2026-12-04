@@ -187,6 +187,8 @@
   },
   "left-ribbon": {
     "hiddenItems": {
+      "adaptive-practice:Start practice session": false,
+      "adaptive-practice:Open dashboard": false,
       "switcher:Меню быстрого перехода": false,
       "graph:Граф": false,
       "canvas:Создать новый холст": false,

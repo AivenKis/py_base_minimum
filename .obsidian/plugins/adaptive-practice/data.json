@@ -473,7 +473,7 @@
         "title": "Как устроена память в Python",
         "skill": 50,
         "createdAt": 1796287803006,
-        "updatedAt": 1796357695705,
+        "updatedAt": 1796357987265,
         "lastPracticedAt": 0,
         "dueAt": 1796297830883,
         "attempts": 0,
@@ -691,7 +691,7 @@
       "lastReminderAttemptAt": 0,
       "lastPracticeDate": "",
       "streak": 0,
-      "lastScanAt": 1796357773587
+      "lastScanAt": 1796358017270
     },
     "questionFeedback": []
   },

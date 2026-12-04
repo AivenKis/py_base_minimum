@@ -577,48 +577,48 @@ ______________________________________________________________________
 
 </div>
 
+## Вопрос 5
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
 
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+    <span style="font-size: 16px; font-weight: 500; color: #111827; line-height: 1.4;">
+      Согласно описанию аллокаторов в статье, какой механизм используется для запроса памяти под объекты размером более 512 байт, а какой — для небольших объектов до 512 байт включительно?
+    </span>
+    <span style="font-size: 13px; color: #6b7280; background-color: #f3f4f6; padding: 3px 10px; border-radius: 999px; white-space: nowrap; margin-left: 12px;">5 из 10</span>
+  </div>
 
-```mermaid
-flowchart TD
-    Q["<b>Вопрос 3 из 10: Выполни мысленно код</b><br/>─────────────────────────<br/><code>data = [10, 20]</code><br/><code>alias = data</code><br/><code>del data</code><br/><code>print(alias)</code><br/>─────────────────────────<br/><b>Что произойдёт?</b><br/><br/><b>A.</b> Будет выведен пустой список<br/><b>B.</b> Объект гарантированно уничтожится<br/><b>C.</b> Будет выведен список [10, 20]<br/><b>D.</b> Возникнет NameError"]
+  <details style="background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 14px; margin-bottom: 18px; cursor: pointer;">
+    <summary style="font-weight: 500; color: #92400e; font-size: 14px;">💡 Подсказка</summary>
+    <div style="margin-top: 6px; font-size: 14px; color: #4b5563; line-height: 1.5;">
+      Один механизм универсальный системный, а другой оптимизирован для многочисленных небольших объектов.
+    </div>
+  </details>
 
-    style Q fill:#ffffff,stroke:#cbd5e1,stroke-width:2px,color:#1e293b
-```
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; font-size: 15px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">A</span>
+      <span>Более 512 — <code>malloc</code>; до 512 — <code>pymalloc</code></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">B</span>
+      <span>Более 512 — <code>pymalloc</code>; до 512 — <code>malloc</code></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">C</span>
+      <span>Оба размера обслуживает только <code>pymalloc</code></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">D</span>
+      <span>Оба размера обслуживает только <code>malloc</code></span>
+    </div>
+  </div>
 
-<details>
-<summary>💡 Подсказка</summary>
+  <details style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 14px; cursor: pointer;">
+    <summary style="font-weight: 600; color: #166534; font-size: 14px;">Показать правильный ответ</summary>
+    <div style="margin-top: 8px; font-size: 14px; color: #1e293b; line-height: 1.5;">
+      <b>Правильный ответ: A — Более 512 — <code>malloc</code>; до 512 — <code>pymalloc</code></b><br/>
+      Для крупных объектов (больше 512 байт) Python обращается напрямую к стандартному системному аллокатору <code>malloc</code>, а для мелких объектов (до 512 байт включительно) использует быстрый внутренний аллокатор <code>pymalloc</code>, работающий через арены, пулы и блоки.
+    </div>
+  </details>
 
-Различай удаление имени переменной и уничтожение объекта, на который ссылается другое имя.
-</details>
-
-<details>
-<summary>✅ Показать правильный ответ</summary>
-
-**Правильный ответ: C — Будет выведен список `[10, 20]`**  
-Оператор `del data` удаляет только имя `data` и уменьшает счётчик ссылок с `2` до `1`. Сам объект остаётся в памяти, потому что на него ссылается `alias`.
-</details>
-
-
-> **Вопрос 3 из 10.** Выполни мысленно код:
-> ```python
-> data = [10, 20]
-> alias = data
-> del data
-> print(alias)
-> ```
-> **Что произойдёт?**
-> - **A)** Будет выведен пустой список
-> - **B)** Объект гарантированно уничтожится
-> - **C)** Будет выведен список `[10, 20]`
-> - **D)** Возникнет `NameError`
-
-<details>
-<summary>💡 Подсказка</summary>
-Различай удаление имени переменной и уничтожение объекта, на который ссылается другое имя.
-</details>
-
-<details>
-<summary>✅ Показать правильный ответ</summary>
-**Правильный ответ: C — Будет выведен список `[10, 20]`**
-</details>
+</div>

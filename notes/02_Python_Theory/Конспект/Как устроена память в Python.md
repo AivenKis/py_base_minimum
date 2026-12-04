@@ -1027,3 +1027,101 @@ ______________________________________________________________________
   </details>
 
 </div>
+
+
+# Вопрос 5
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+    <span style="font-size: 16px; font-weight: 500; color: #111827; line-height: 1.4;">
+      Когда Python освобождает объект, занятая им память всегда немедленно возвращается операционной системе.
+    </span>
+    <span style="font-size: 13px; color: #6b7280; background-color: #f3f4f6; padding: 3px 10px; border-radius: 999px; white-space: nowrap; margin-left: 12px;">5 из 5</span>
+  </div>
+
+  <details style="background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 14px; margin-bottom: 18px; cursor: pointer;">
+    <summary style="font-weight: 500; color: #92400e; font-size: 14px;">💡 Подсказка</summary>
+    <div style="margin-top: 6px; font-size: 14px; color: #4b5563; line-height: 1.5;">
+      Вспомни вопрос № 2 про удаление большого списка и диспетчер задач Windows: что делает <code>pymalloc</code> с освобождёнными блоками и аренами.
+    </div>
+  </details>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; font-size: 15px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-block; min-width: 22px; height: 22px; border: 1.5px solid #d1d5db; border-radius: 50%;"></span>
+      <span>Верно</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-block; min-width: 22px; height: 22px; border: 1.5px solid #d1d5db; border-radius: 50%;"></span>
+      <span>Неверно</span>
+    </div>
+  </div>
+
+  <details style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 14px; cursor: pointer;">
+    <summary style="font-weight: 600; color: #166534; font-size: 14px;">Показать правильный ответ</summary>
+    <div style="margin-top: 8px; font-size: 14px; color: #1e293b; line-height: 1.5;">
+      <b>Правильный ответ: Неверно</b><br/>
+      При удалении объекта его блок памяти возвращается во внутренний пул менеджера памяти Python (<code>pymalloc</code>) для быстрого переиспользования под будущие объекты. Операционной системе память возвращается далеко не всегда (например, только если полностью освободилась вся арена размером 256 КБ и системный аллокатор решил отдать её ОС).
+    </div>
+  </details>
+
+</div>
+
+
+
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+    <span style="font-size: 18px; font-weight: 700; color: #111827;">
+      Практика № 1. Ссылки и копирование объектов
+    </span>
+    <span style="background-color: #dcfce7; color: #15803d; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; white-space: nowrap; margin-left: 12px;">
+      Сложность: начальная
+    </span>
+  </div>
+
+  <div style="font-size: 15px; margin-bottom: 12px; color: #374151;">
+    Посмотри на код:
+  </div>
+
+  <div style="background-color: #f8fafc; border-left: 3px solid #10b981; padding: 14px 16px; border-radius: 6px; font-family: monospace; font-size: 14px; line-height: 1.65; margin-bottom: 18px; color: #0f172a;">
+    original = ["QA", "Python"]<br/><br/>
+    alias = original<br/>
+    copy_list = original.copy()<br/><br/>
+    alias.append("Selenium")<br/>
+    copy_list.append("Pytest")<br/><br/>
+    print(original)<br/>
+    print(alias)<br/>
+    print(copy_list)
+  </div>
+
+  <div style="font-size: 15px; font-weight: 600; margin-bottom: 10px; color: #111827;">
+    Твои задания:
+  </div>
+
+  <ol style="margin: 0 0 20px 0; padding-left: 20px; font-size: 15px; line-height: 1.6; color: #1f2937;">
+    <li style="margin-bottom: 6px;">Напиши, что выведет каждая команда <code>print()</code>.</li>
+    <li style="margin-bottom: 6px;">Объясни, почему изменение <code>alias</code> влияет или не влияет на <code>original</code>.</li>
+    <li style="margin-bottom: 6px;">Почему изменение <code>copy_list</code> не изменяет <code>original</code>?</li>
+    <li>Какой механизм работы с объектами здесь демонстрируется?</li>
+  </ol>
+
+  <details style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px 16px; cursor: pointer;">
+    <summary style="font-weight: 600; color: #166534; font-size: 14px;">Показать эталонный разбор и ответы</summary>
+    <div style="margin-top: 10px; font-size: 14px; color: #1e293b; line-height: 1.6;">
+      <p style="margin: 0 0 8px 0;"><b>1. Вывод команд <code>print()</code>:</b></p>
+      <div style="background-color: #ffffff; border: 1px solid #dcfce7; padding: 8px 12px; border-radius: 6px; font-family: monospace; font-size: 13px; margin-bottom: 12px;">
+        ['QA', 'Python', 'Selenium']<br/>
+        ['QA', 'Python', 'Selenium']<br/>
+        ['QA', 'Python', 'Pytest']
+      </div>
+      <p style="margin: 0 0 8px 0;"><b>2. Влияние <code>alias</code> на <code>original</code>:</b><br/>
+      Присваивание <code>alias = original</code> не создаёт новый список — обе переменные ссылаются на <b>один и тот же объект</b> в памяти (у них одинаковый <code>id()</code>). Так как список — изменяемый (mutable) тип данных, добавление элемента через <code>alias.append()</code> меняет сам объект, поэтому изменения видны и через <code>original</code>.</p>
+      <p style="margin: 0 0 8px 0;"><b>3. Независимость <code>copy_list</code>:</b><br/>
+      Метод <code>.copy()</code> создаёт в памяти <b>новый независимый объект</b> списка (поверхностную копию) со своим собственным адресом. Изменение этого нового списка никак не затрагивает исходный объект <code>original</code>.</p>
+      <p style="margin: 0;"><b>4. Демонстрируемый механизм:</b><br/>
+      Ссылочная модель данных Python (разница между созданием второй ссылки на существующий изменяемый объект и созданием его поверхностной копии в памяти).</p>
+    </div>
+  </details>
+
+</div>

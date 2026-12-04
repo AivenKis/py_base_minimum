@@ -475,3 +475,104 @@ ______________________________________________________________________
   </details>
 
 </div>
+
+## Вопрос 3
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+    <span style="font-size: 16px; font-weight: 500; color: #111827;">Выполни мысленно код:</span>
+    <span style="font-size: 13px; color: #6b7280; background-color: #f3f4f6; padding: 3px 10px; border-radius: 999px;">3 из 10</span>
+  </div>
+
+  <div style="background-color: #f8fafc; border-left: 3px solid #3b82f6; padding: 12px 16px; border-radius: 6px; font-family: monospace; font-size: 15px; line-height: 1.7; margin-bottom: 20px; color: #0f172a;">
+    data = [10, 20]<br/>
+    alias = data<br/>
+    del data<br/>
+    print(alias)
+  </div>
+
+  <div style="font-size: 16px; font-weight: 500; margin-bottom: 12px; color: #111827;">
+    Что произойдёт?
+  </div>
+
+  <details style="background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 14px; margin-bottom: 18px; cursor: pointer;">
+    <summary style="font-weight: 500; color: #92400e; font-size: 14px;">💡 Подсказка</summary>
+    <div style="margin-top: 6px; font-size: 14px; color: #4b5563; line-height: 1.5;">
+      Различай удаление имени переменной и уничтожение объекта, на который ссылается другое имя.
+    </div>
+  </details>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; font-size: 15px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">A</span>
+      <span>Будет выведен пустой список</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">B</span>
+      <span>Объект гарантированно уничтожится</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">C</span>
+      <span>Будет выведен список <code>[10, 20]</code></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">D</span>
+      <span>Возникнет NameError</span>
+    </div>
+  </div>
+
+  <details style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 14px; cursor: pointer;">
+    <summary style="font-weight: 600; color: #166534; font-size: 14px;">Показать правильный ответ</summary>
+    <div style="margin-top: 8px; font-size: 14px; color: #1e293b; line-height: 1.5;">
+      <b>Правильный ответ: C — Будет выведен список <code>[10, 20]</code></b><br/>
+      Оператор <code>del data</code> удаляет только имя <code>data</code> и уменьшает счётчик ссылок на список с <code>2</code> до <code>1</code>. Сам объект остаётся в памяти, потому что на него продолжает ссылаться переменная <code>alias</code>.
+    </div>
+  </details>
+
+</div>
+
+## Вопрос 4
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+    <span style="font-size: 16px; font-weight: 500; color: #111827; line-height: 1.4;">
+      Для чего в первую очередь нужен Garbage Collector в CPython?
+    </span>
+    <span style="font-size: 13px; color: #6b7280; background-color: #f3f4f6; padding: 3px 10px; border-radius: 999px; white-space: nowrap; margin-left: 12px;">4 из 10</span>
+  </div>
+
+  <details style="background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 14px; margin-bottom: 18px; cursor: pointer;">
+    <summary style="font-weight: 500; color: #92400e; font-size: 14px;">💡 Подсказка</summary>
+    <div style="margin-top: 6px; font-size: 14px; color: #4b5563; line-height: 1.5;">
+      Вспомни пример, в котором два объекта удерживали ссылки друг на друга.
+    </div>
+  </details>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; font-size: 15px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">A</span>
+      <span>Для автоматического изменения типов данных</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">B</span>
+      <span>Для удаления всех строковых переменных после завершения функции</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">C</span>
+      <span>Для обнаружения и очистки недоступных циклических ссылок</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">D</span>
+      <span>Для ускорения выполнения арифметических операций</span>
+    </div>
+  </div>
+
+  <details style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 14px; cursor: pointer;">
+    <summary style="font-weight: 600; color: #166534; font-size: 14px;">Показать правильный ответ</summary>
+    <div style="margin-top: 8px; font-size: 14px; color: #1e293b; line-height: 1.5;">
+      <b>Правильный ответ: C — Для обнаружения и очистки недоступных циклических ссылок</b><br/>
+      Обычный подсчёт ссылок (Reference Counting) не может удалить объекты, которые ссылаются друг на друга (их счётчик никогда не падает до <code>0</code>, даже если внешние переменные уже удалены). Сборщик мусора (GC) периодически находит такие изолированные циклы и освобождает память.
+    </div>
+  </details>
+
+</div>

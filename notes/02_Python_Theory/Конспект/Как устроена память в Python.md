@@ -1210,3 +1210,82 @@ ______________________________________________________________________
   </details>
 
 </div>
+
+
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+    <span style="font-size: 18px; font-weight: 700; color: #111827;">
+      Практика № 3. Исследуем Reference Counting
+    </span>
+    <span style="background-color: #ffedd5; color: #c2410c; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; white-space: nowrap; margin-left: 12px;">
+      Сложность: средняя
+    </span>
+  </div>
+
+  <div style="font-size: 15px; margin-bottom: 10px; color: #374151;">
+    Напиши программу самостоятельно, используя <code>sys.getrefcount()</code>.<br/>
+    <b>Необходимо:</b>
+  </div>
+
+  <ol style="margin: 0 0 18px 0; padding-left: 20px; font-size: 15px; line-height: 1.65; color: #1f2937;">
+    <li style="margin-bottom: 4px;">Создать список <code>my_list</code>.</li>
+    <li style="margin-bottom: 4px;">Вывести количество ссылок на него.</li>
+    <li style="margin-bottom: 4px;">Создать вторую переменную <code>second_list</code>, которая будет ссылаться на <code>my_list</code>.</li>
+    <li style="margin-bottom: 4px;">Снова вывести количество ссылок.</li>
+    <li style="margin-bottom: 4px;">Удалить <code>second_list</code>.</li>
+    <li>Ещё раз вывести количество ссылок.</li>
+  </ol>
+
+  <div style="font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #4b5563;">
+    Начало программы:
+  </div>
+
+  <div style="background-color: #f8fafc; border-left: 3px solid #f59e0b; padding: 12px 16px; border-radius: 6px; font-family: monospace; font-size: 14px; line-height: 1.65; margin-bottom: 16px; color: #0f172a;">
+    import sys<br/><br/>
+    my_list = [10, 20, 30]<br/><br/>
+    # Продолжи самостоятельно...
+  </div>
+
+  <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #374151;">
+    Ответь на вопросы:
+  </div>
+
+  <ul style="margin: 0 0 14px 0; padding-left: 20px; font-size: 14px; line-height: 1.6; color: #374151;">
+    <li style="margin-bottom: 4px;">Как изменилось количество ссылок?</li>
+    <li style="margin-bottom: 4px;">Почему оно изменилось?</li>
+    <li>Почему результат <code>sys.getrefcount()</code> может оказаться больше ожидаемого на единицу?</li>
+  </ul>
+
+  <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; font-size: 13px; line-height: 1.5; margin-bottom: 20px; color: #475569;">
+    <b>Внимание:</b> не пытайся угадать конкретное абсолютное значение счётчика. Нас интересует изменение количества ссылок и причина этого изменения.
+  </div>
+
+  <details style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px 16px; cursor: pointer;">
+    <summary style="font-weight: 600; color: #166534; font-size: 14px;">Показать эталонное решение и разбор</summary>
+    <div style="margin-top: 10px; font-size: 14px; color: #1e293b; line-height: 1.6;">
+      <div style="background-color: #ffffff; border: 1px solid #dcfce7; padding: 12px 14px; border-radius: 6px; font-family: monospace; font-size: 13px; line-height: 1.6; margin-bottom: 12px; color: #0f172a;">
+        import sys<br/><br/>
+        # 1. Создаём список<br/>
+        my_list = [10, 20, 30]<br/><br/>
+        # 2. Выводим начальное количество ссылок (например, 2)<br/>
+        print("Шаг 1 (создан my_list):", sys.getrefcount(my_list))<br/><br/>
+        # 3. Создаём вторую ссылку на тот же объект<br/>
+        second_list = my_list<br/><br/>
+        # 4. Счётчик увеличился на 1 (например, 3)<br/>
+        print("Шаг 2 (создан second_list):", sys.getrefcount(my_list))<br/><br/>
+        # 5. Удаляем вторую переменную<br/>
+        del second_list<br/><br/>
+        # 6. Счётчик уменьшился на 1 и вернулся к исходному (например, 2)<br/>
+        print("Шаг 3 (удалён second_list):", sys.getrefcount(my_list))
+      </div>
+      <p style="margin: 0 0 8px 0;"><b>1. Как изменилось количество ссылок:</b><br/>
+      После создания <code>second_list</code> счётчик <b>увеличился на 1</b>, а после выполнения <code>del second_list</code> — <b>уменьшился на 1</b> и вернулся к первоначальному значению.</p>
+      <p style="margin: 0 0 8px 0;"><b>2. Почему оно изменилось:</b><br/>
+      Операция <code>second_list = my_list</code> не копирует список, а привязывает ещё одно имя к тому же самому объекту в памяти (+1 ссылка). Оператор <code>del second_list</code> удаляет только это имя и отвязывает его от объекта (−1 ссылка), сам список при этом остаётся в памяти.</p>
+      <p style="margin: 0;"><b>3. Почему результат <code>sys.getrefcount()</code> больше ожидаемого на единицу:</b><br/>
+      При передаче объекта в функцию <code>sys.getrefcount(my_list)</code> внутри неё создаётся <b>временная локальная ссылка</b> (параметр функции), которая существует на время выполнения вызова и учитывается при подсчёте.</p>
+    </div>
+  </details>
+
+</div>

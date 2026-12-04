@@ -1116,16 +1116,43 @@ ______________________________________________________________________
         ['QA', 'Python', 'Selenium']<br/>
         ['QA', 'Python', 'Pytest']
       </div>
+
       <p style="margin: 0 0 8px 0;"><b>2. Влияние <code>alias</code> на <code>original</code>:</b><br/>
       Присваивание <code>alias = original</code> не создаёт новый список — обе переменные ссылаются на <b>один и тот же объект</b> в памяти (у них одинаковый <code>id()</code>). Так как список — изменяемый (mutable) тип данных, добавление элемента через <code>alias.append()</code> меняет сам объект, поэтому изменения видны и через <code>original</code>.</p>
+
       <p style="margin: 0 0 8px 0;"><b>3. Независимость <code>copy_list</code>:</b><br/>
       Метод <code>.copy()</code> создаёт в памяти <b>новый независимый объект</b> списка (поверхностную копию) со своим собственным адресом. Изменение этого нового списка никак не затрагивает исходный объект <code>original</code>.</p>
-      <p style="margin: 0;"><b>4. Демонстрируемый механизм:</b><br/>
-      Ссылочная модель данных Python (разница между созданием второй ссылки на существующий изменяемый объект и созданием его поверхностной копии в памяти).</p>
+
+      <p style="margin: 0 0 8px 0;"><b>4. Демонстрируемый механизм:</b><br/>
+      Основная концепция задания — <b>ссылочная модель объектов (Object References / Aliasing)</b> и <b>поверхностное копирование (Shallow Copy)</b>. Подсчёт ссылок (<code>Reference Counting</code>) здесь фоново работает при управлении временем жизни объектов, но непосредственно в этом коде мы его не измеряем и не наблюдаем.</p>
+
+      <table style="width: 100%; border-collapse: collapse; font-size: 13px; background-color: #ffffff; border: 1px solid #dcfce7; margin-top: 8px;">
+        <thead>
+          <tr style="background-color: #dcfce7; color: #166534; text-align: left;">
+            <th style="padding: 8px 10px; border-bottom: 1px solid #bbf7d0;">Механизм</th>
+            <th style="padding: 8px 10px; border-bottom: 1px solid #bbf7d0;">Что демонстрирует</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #f0fdf4; font-weight: 600;">Reference Counting</td>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #f0fdf4;">Подсчёт ссылок на объект</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #f0fdf4; font-weight: 600;">Aliasing</td>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #f0fdf4;">Несколько имён ссылаются на один объект</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 10px; font-weight: 600;">Shallow Copy</td>
+            <td style="padding: 8px 10px;">Создание нового внешнего контейнера с сохранением ссылок на вложенные элементы</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </details>
 
 </div>
+
 
 
 <div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">

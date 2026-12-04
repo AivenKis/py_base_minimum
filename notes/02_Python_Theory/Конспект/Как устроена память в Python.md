@@ -989,3 +989,41 @@ ______________________________________________________________________
   </details>
 
 </div>
+
+# Вопрос 4
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+    <span style="font-size: 16px; font-weight: 500; color: #111827; line-height: 1.4;">
+      В CPython сборщик циклического мусора может запускаться автоматически, поэтому программисту необязательно вызывать <code>gc.collect()</code> после каждого создания циклической ссылки.
+    </span>
+    <span style="font-size: 13px; color: #6b7280; background-color: #f3f4f6; padding: 3px 10px; border-radius: 999px; white-space: nowrap; margin-left: 12px;">4 из 5</span>
+  </div>
+
+  <details style="background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 14px; margin-bottom: 18px; cursor: pointer;">
+    <summary style="font-weight: 500; color: #92400e; font-size: 14px;">💡 Подсказка</summary>
+    <div style="margin-top: 6px; font-size: 14px; color: #4b5563; line-height: 1.5;">
+      Вспомни про пороговые значения (thresholds) поколений объектов: как CPython решает, что пора запустить сборку мусора без ручного вмешательства.
+    </div>
+  </details>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; font-size: 15px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-block; min-width: 22px; height: 22px; border: 1.5px solid #d1d5db; border-radius: 50%;"></span>
+      <span>Верно</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-block; min-width: 22px; height: 22px; border: 1.5px solid #d1d5db; border-radius: 50%;"></span>
+      <span>Неверно</span>
+    </div>
+  </div>
+
+  <details style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 14px; cursor: pointer;">
+    <summary style="font-weight: 600; color: #166534; font-size: 14px;">Показать правильный ответ</summary>
+    <div style="margin-top: 8px; font-size: 14px; color: #1e293b; line-height: 1.5;">
+      <b>Правильный ответ: Верно</b><br/>
+      Циклический сборщик мусора (GC) в CPython работает в фоновом режиме по системе поколений (0, 1 и 2). Как только разница между количеством созданных и удалённых объектов превышает заданный порог (<code>gc.get_threshold()</code>), GC запускается автоматически. Ручной вызов <code>gc.collect()</code> требуется только в редких специфических случаях.
+    </div>
+  </details>
+
+</div>

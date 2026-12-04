@@ -846,6 +846,7 @@ ______________________________________________________________________
 
 ### Проверка понимания практического применения механизмов управления памятью.
 
+# Вопрос 1
 <div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
 
   <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
@@ -886,6 +887,104 @@ ______________________________________________________________________
     <div style="margin-top: 8px; font-size: 14px; color: #1e293b; line-height: 1.5;">
       <b>Правильный ответ: D — Использовать несколько процессов <code>multiprocessing</code></b><br/>
       Каждый процесс запускает собственный экземпляр интерпретатора Python со своей памятью и собственным GIL. Благодаря этому процессы не блокируют друг друга и могут по-настоящему параллельно нагружать разные ядра процессора (в отличие от <code>threading</code> и <code>asyncio</code>, которые подходят только для задач ожидания ввода-вывода — I/O-bound).
+    </div>
+  </details>
+
+</div>
+
+# Вопрос 2
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+    <span style="font-size: 16px; font-weight: 500; color: #111827; line-height: 1.4;">
+      В программе Python удалили очень большой список, но показатель занятой процессом оперативной памяти в диспетчере задач Windows практически не изменился. Какое объяснение наиболее корректно для CPython?
+    </span>
+    <span style="font-size: 13px; color: #6b7280; background-color: #f3f4f6; padding: 3px 10px; border-radius: 999px; white-space: nowrap; margin-left: 12px;">2 из 5</span>
+  </div>
+
+  <details style="background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 14px; margin-bottom: 18px; cursor: pointer;">
+    <summary style="font-weight: 500; color: #92400e; font-size: 14px;">💡 Подсказка</summary>
+    <div style="margin-top: 6px; font-size: 14px; color: #4b5563; line-height: 1.5;">
+      Подумай, что выгоднее менеджеру памяти Python: каждый раз запрашивать память у ОС заново или придержать уже выделенные участки для будущих объектов.
+    </div>
+  </details>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; font-size: 15px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">A</span>
+      <span>Garbage Collector всегда запрещает освобождение больших списков</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">B</span>
+      <span>После удаления списка его содержимое обязательно переносится в постоянную память</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">C</span>
+      <span>Операция <code>del</code> не освобождает ссылки на объекты</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">D</span>
+      <span>Python может сохранить освобождённую память для повторного использования вместо немедленного возврата операционной системе</span>
+    </div>
+  </div>
+
+  <details style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 14px; cursor: pointer;">
+    <summary style="font-weight: 600; color: #166534; font-size: 14px;">Показать правильный ответ</summary>
+    <div style="margin-top: 8px; font-size: 14px; color: #1e293b; line-height: 1.5;">
+      <b>Правильный ответ: D — Python может сохранить освобождённую память для повторного использования вместо немедленного возврата операционной системе</b><br/>
+      Менеджер памяти CPython (и системный аллокатор) удерживает освобождённые блоки/арены в своём внутреннем пуле, чтобы при создании новых объектов не тратить время на дорогие системные вызовы выделения памяти у ОС. Поэтому в диспетчере задач объём памяти процесса часто не падает сразу.
+    </div>
+  </details>
+
+</div>
+
+# Вопрос 3
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+    <span style="font-size: 16px; font-weight: 500; color: #111827; line-height: 1.4;">
+      Выбери ВСЕ верные утверждения о слабых ссылках (weak references) в Python.
+    </span>
+    <span style="font-size: 13px; color: #6b7280; background-color: #f3f4f6; padding: 3px 10px; border-radius: 999px; white-space: nowrap; margin-left: 12px;">3 из 5</span>
+  </div>
+
+  <details style="background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 14px; margin-bottom: 18px; cursor: pointer;">
+    <summary style="font-weight: 500; color: #92400e; font-size: 14px;">💡 Подсказка</summary>
+    <div style="margin-top: 6px; font-size: 14px; color: #4b5563; line-height: 1.5;">
+      Вспомни, увеличивает ли <code>weakref.ref()</code> счётчик ссылок объекта и все ли встроенные типы данных (например, <code>int</code> или <code>list</code>) поддерживают слабые ссылки.
+    </div>
+  </details>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; font-size: 15px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-block; min-width: 22px; height: 22px; border: 1.5px solid #d1d5db; border-radius: 50%;"></span>
+      <span>Слабая ссылка всегда ведёт себя как обычная переменная со сильной ссылкой</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-block; min-width: 22px; height: 22px; border: 1.5px solid #d1d5db; border-radius: 50%;"></span>
+      <span>Любой объект Python обязательно поддерживает создание слабых ссылок</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-block; min-width: 22px; height: 22px; border: 1.5px solid #d1d5db; border-radius: 50%;"></span>
+      <span>Слабая ссылка сама по себе не удерживает объект от удаления</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-block; min-width: 22px; height: 22px; border: 1.5px solid #d1d5db; border-radius: 50%;"></span>
+      <span>Когда объект уничтожен, вызов слабой ссылки может вернуть <code>None</code></span>
+    </div>
+  </div>
+
+  <div style="font-size: 13px; color: #6b7280; margin-bottom: 18px;">
+    Выберите все подходящие варианты.
+  </div>
+
+  <details style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 14px; cursor: pointer;">
+    <summary style="font-weight: 600; color: #166534; font-size: 14px;">Показать правильный ответ</summary>
+    <div style="margin-top: 8px; font-size: 14px; color: #1e293b; line-height: 1.6;">
+      <b>Верные утверждения (3-й и 4-й варианты):</b><br/>
+      ✅ Слабая ссылка сама по себе не удерживает объект от удаления<br/>
+      ✅ Когда объект уничтожен, вызов слабой ссылки может вернуть <code>None</code><br/><br/>
+      <i>Почему первые два неверны:</i> слабая ссылка не увеличивает счётчик ссылок (для получения объекта её нужно вызывать как функцию <code>ref()</code>), а встроенные типы вроде <code>int</code>, <code>str</code>, <code>list</code> или <code>dict</code> не поддерживают слабые ссылки без наследования.
     </div>
   </details>
 

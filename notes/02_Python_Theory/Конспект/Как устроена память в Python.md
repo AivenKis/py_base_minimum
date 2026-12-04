@@ -1126,3 +1126,87 @@ ______________________________________________________________________
   </details>
 
 </div>
+
+
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+    <span style="font-size: 18px; font-weight: 700; color: #111827;">
+      Практика № 2. Циклические ссылки и Garbage Collector
+    </span>
+    <span style="background-color: #ffedd5; color: #c2410c; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 500; white-space: nowrap; margin-left: 12px;">
+      Сложность: средняя
+    </span>
+  </div>
+
+  <div style="font-size: 15px; margin-bottom: 10px; color: #374151;">
+    Тебе необходимо самостоятельно написать программу, в которой:
+  </div>
+
+  <ol style="margin: 0 0 18px 0; padding-left: 20px; font-size: 15px; line-height: 1.65; color: #1f2937;">
+    <li style="margin-bottom: 4px;">Создаются два объекта.</li>
+    <li style="margin-bottom: 4px;">Первый объект хранит ссылку на второй.</li>
+    <li style="margin-bottom: 4px;">Второй объект хранит ссылку на первый.</li>
+    <li style="margin-bottom: 4px;">Удаляются внешние ссылки на оба объекта.</li>
+    <li style="margin-bottom: 4px;">С помощью модуля <code>gc</code> запускается сборщик мусора.</li>
+    <li>С помощью <code>weakref</code> проверяется, остались ли объекты доступны.</li>
+  </ol>
+
+  <div style="font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #4b5563;">
+    Подсказки по инструментам:
+  </div>
+
+  <div style="background-color: #f8fafc; border-left: 3px solid #f59e0b; padding: 12px 16px; border-radius: 6px; font-family: monospace; font-size: 14px; line-height: 1.65; margin-bottom: 16px; color: #0f172a;">
+    import gc<br/>
+    import weakref
+  </div>
+
+  <div style="font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #374151;">
+    Полезные инструменты:
+  </div>
+
+  <ul style="margin: 0 0 16px 0; padding-left: 20px; font-size: 14px; line-height: 1.6; color: #374151;">
+    <li style="margin-bottom: 4px;"><code>gc.collect()</code> — инициирует сборку мусора.</li>
+    <li style="margin-bottom: 4px;"><code>weakref.ref()</code> — создаёт слабую ссылку на объект, которая сама по себе не удерживает его от удаления.</li>
+    <li><code>del</code> — удаляет имя или другую указанную ссылку.</li>
+  </ul>
+
+  <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; font-size: 14px; line-height: 1.5; margin-bottom: 20px; color: #1e293b;">
+    <b>Вопрос на понимание:</b> почему объекты могут продолжать ссылаться друг на друга после того, как мы удалили внешние переменные?
+  </div>
+
+  <details style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px 16px; cursor: pointer;">
+    <summary style="font-weight: 600; color: #166534; font-size: 14px;">Показать эталонное решение и разбор</summary>
+    <div style="margin-top: 10px; font-size: 14px; color: #1e293b; line-height: 1.6;">
+      <div style="background-color: #ffffff; border: 1px solid #dcfce7; padding: 12px 14px; border-radius: 6px; font-family: monospace; font-size: 13px; line-height: 1.6; margin-bottom: 12px; color: #0f172a;">
+        import gc<br/>
+        import weakref<br/><br/>
+        class Node:<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;def __init__(self, name):<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.name = name<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.partner = None<br/><br/>
+        # 1. Создаём два объекта (пользовательский класс поддерживает weakref)<br/>
+        obj_a = Node("A")<br/>
+        obj_b = Node("B")<br/><br/>
+        # Создаём слабые ссылки для наблюдения за объектами<br/>
+        weak_a = weakref.ref(obj_a)<br/>
+        weak_b = weakref.ref(obj_b)<br/><br/>
+        # 2–3. Создаём циклическую ссылку друг на друга<br/>
+        obj_a.partner = obj_b<br/>
+        obj_b.partner = obj_a<br/><br/>
+        # 4. Удаляем внешние сильные ссылки<br/>
+        del obj_a<br/>
+        del obj_b<br/><br/>
+        print("До gc.collect():", weak_a(), weak_b())  # Объекты ещё живы из-за цикла!<br/><br/>
+        # 5. Запускаем сборщик циклического мусора<br/>
+        collected = gc.collect()<br/>
+        print(f"Собрано объектов: {collected}")<br/><br/>
+        # 6. Проверяем доступность через слабые ссылки<br/>
+        print("После gc.collect():", weak_a(), weak_b())  # Выведет: None None
+      </div>
+      <p style="margin: 0 0 8px 0;"><b>Ответ на вопрос на понимание:</b><br/>
+      Оператор <code>del</code> удаляет только внешние имена (<code>obj_a</code> и <code>obj_b</code>) из области видимости, уменьшая счётчик ссылок каждого объекта с <code>2</code> до <code>1</code>. Однако сами объекты в куче (heap) хранят ссылки друг на друга внутри своих атрибутов (<code>self.partner</code>). Из-за этого их счётчик ссылок не падает до <code>0</code>, и обычный механизм подсчёта ссылок не может их удалить без помощи циклического сборщика мусора (<code>gc</code>).</p>
+    </div>
+  </details>
+
+</div>

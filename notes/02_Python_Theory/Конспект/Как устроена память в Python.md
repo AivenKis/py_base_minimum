@@ -245,8 +245,7 @@ GIL **не запрещает многопоточность**. Потоки м�
 
 Python 3.13.18 documentation+2
 
-**3\. Важные термины**
-----------------------
+# Важные термины
 
 <table style="width: 100%; border-collapse: collapse; font-family: sans-serif;">
   <thead>

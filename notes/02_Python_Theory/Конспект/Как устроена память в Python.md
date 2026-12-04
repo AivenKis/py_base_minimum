@@ -805,3 +805,88 @@ ______________________________________________________________________
   </details>
 
 </div>
+
+# Вопрос 10
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+    <span style="font-size: 16px; font-weight: 500; color: #111827; line-height: 1.4;">
+      В Python функция <code>id()</code> гарантированно возвращает физический адрес объекта в оперативной памяти во всех реализациях Python.
+    </span>
+    <span style="font-size: 13px; color: #6b7280; background-color: #f3f4f6; padding: 3px 10px; border-radius: 999px; white-space: nowrap; margin-left: 12px;">10 из 10</span>
+  </div>
+
+  <details style="background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 14px; margin-bottom: 18px; cursor: pointer;">
+    <summary style="font-weight: 500; color: #92400e; font-size: 14px;">💡 Подсказка</summary>
+    <div style="margin-top: 6px; font-size: 14px; color: #4b5563; line-height: 1.5;">
+      Различай гарантии языка Python и особенности конкретного интерпретатора, например CPython.
+    </div>
+  </details>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; font-size: 15px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-block; min-width: 22px; height: 22px; border: 1.5px solid #d1d5db; border-radius: 50%;"></span>
+      <span>Верно</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-block; min-width: 22px; height: 22px; border: 1.5px solid #d1d5db; border-radius: 50%;"></span>
+      <span>Неверно</span>
+    </div>
+  </div>
+
+  <details style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 14px; cursor: pointer;">
+    <summary style="font-weight: 600; color: #166534; font-size: 14px;">Показать правильный ответ</summary>
+    <div style="margin-top: 8px; font-size: 14px; color: #1e293b; line-height: 1.5;">
+      <b>Правильный ответ: Неверно</b><br/>
+      Стандарт языка Python гарантирует лишь то, что <code>id()</code> возвращает <b>уникальный идентификатор</b> объекта на время его жизни. Возврат адреса в памяти — это особенность реализации конкретно <b>CPython</b>, а в других реализациях (например, PyPy или Jython) <code>id()</code> может работать иначе (например, как порядковый счётчик или хэш).
+    </div>
+  </details>
+
+</div>
+
+### Проверка понимания практического применения механизмов управления памятью.
+
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+    <span style="font-size: 16px; font-weight: 500; color: #111827; line-height: 1.4;">
+      Представим, что нужно параллельно обрабатывать несколько ресурсоёмких задач, активно выполняющих Python bytecode, в стандартной GIL-сборке CPython. Какой подход обычно позволяет задействовать несколько ядер процессора для такого вычисления?
+    </span>
+    <span style="font-size: 13px; color: #6b7280; background-color: #f3f4f6; padding: 3px 10px; border-radius: 999px; white-space: nowrap; margin-left: 12px;">1 из 5</span>
+  </div>
+
+  <details style="background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 14px; margin-bottom: 18px; cursor: pointer;">
+    <summary style="font-weight: 500; color: #92400e; font-size: 14px;">💡 Подсказка</summary>
+    <div style="margin-top: 6px; font-size: 14px; color: #4b5563; line-height: 1.5;">
+      Подумай, что происходит с GIL, когда у каждой выполняемой задачи есть собственный процесс.
+    </div>
+  </details>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; font-size: 15px;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">A</span>
+      <span>Использовать несколько потоков <code>threading</code></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">B</span>
+      <span>Использовать модуль <code>gc</code></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">C</span>
+      <span>Использовать только асинхронный <code>asyncio</code></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border: 1px solid #d1d5db; border-radius: 50%; font-size: 13px; font-weight: 600; color: #374151;">D</span>
+      <span>Использовать несколько процессов <code>multiprocessing</code></span>
+    </div>
+  </div>
+
+  <details style="background-color: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 14px; cursor: pointer;">
+    <summary style="font-weight: 600; color: #166534; font-size: 14px;">Показать правильный ответ</summary>
+    <div style="margin-top: 8px; font-size: 14px; color: #1e293b; line-height: 1.5;">
+      <b>Правильный ответ: D — Использовать несколько процессов <code>multiprocessing</code></b><br/>
+      Каждый процесс запускает собственный экземпляр интерпретатора Python со своей памятью и собственным GIL. Благодаря этому процессы не блокируют друг друга и могут по-настоящему параллельно нагружать разные ядра процессора (в отличие от <code>threading</code> и <code>asyncio</code>, которые подходят только для задач ожидания ввода-вывода — I/O-bound).
+    </div>
+  </details>
+
+</div>

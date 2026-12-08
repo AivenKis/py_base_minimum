@@ -1482,3 +1482,131 @@ second.other = first
 > `False` означает, что `first` и `second` — два разных объекта.
 
 хотя first и second не объекты, а ссылки на объекты если я правильно понял
+
+
+Вот это очень хорошее замечание! И ты совершенно правильно заметил неточность в моём объяснении. 
+
+Спасибо, что обратил на неё внимание. Давай наведём порядок в терминологии.
+
+**Ты прав:** `first` **и** `second` **— это не сами объекты, а имена переменных, которые ссылаются на объекты.**
+
+### **1\. Разделим три понятия**
+
+|   Понятие   |   Что означает   |
+| --- | --- |
+|   Объект (Object)   |   Сущность, созданная в памяти Python   |
+|   Переменная / имя (Name)   |   Имя, с помощью которого мы обращаемся к объекту   |
+|   Ссылка (Reference)   |   Связь между именем или атрибутом и объектом   |
+
+Рассмотрим:
+```python
+class Node:  
+    pass  
+  
+first = Node()  
+second = Node()
+```
+
+Здесь:
+
+*   `Node()` — создаёт первый объект.
+    
+*   `first` — имя, связанное с первым объектом.
+    
+*   Второй вызов `Node()` создаёт второй объект.
+    
+*   `second` — имя, связанное со вторым объектом.
+    
+
+Схематически:
+
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+
+  <div style="font-size: 16px; font-weight: 600; color: #111827; margin-bottom: 16px;">
+    Имена и объекты
+  </div>
+
+  <div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; text-align: center;">
+    <div style="font-size: 15px; font-weight: 600; color: #111827; margin-bottom: 4px;">Имя first</div>
+    <div style="font-size: 13px; color: #64748b;">Связано с первым объектом</div>
+  </div>
+
+  <div style="padding: 6px 0 6px 4px; color: #475569; font-size: 15px; font-weight: 600;">
+    &darr;
+  </div>
+
+  <div style="background-color: #e8effc; border-radius: 10px; padding: 14px 16px; text-align: center; margin-bottom: 18px;">
+    <div style="font-size: 15px; font-weight: 600; color: #111827; margin-bottom: 4px;">Объект № 1</div>
+    <div style="font-size: 13px; color: #64748b;">Экземпляр класса Node</div>
+  </div>
+
+  <div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; text-align: center;">
+    <div style="font-size: 15px; font-weight: 600; color: #111827; margin-bottom: 4px;">Имя second</div>
+    <div style="font-size: 13px; color: #64748b;">Связано со вторым объектом</div>
+  </div>
+
+  <div style="padding: 6px 0 6px 4px; color: #475569; font-size: 15px; font-weight: 600;">
+    &darr;
+  </div>
+
+  <div style="background-color: #e5f5f2; border-radius: 10px; padding: 14px 16px; text-align: center;">
+    <div style="font-size: 15px; font-weight: 600; color: #111827; margin-bottom: 4px;">Объект № 2</div>
+    <div style="font-size: 13px; color: #64748b;">Другой экземпляр класса Node</div>
+  </div>
+
+</div>
+
+
+### **2\. Теперь вернёмся к твоему заданию**
+
+Ты правильно написал:
+
+    first.other = second
+    second.other = first
+
+Здесь происходит следующее:
+
+*   У первого объекта создаётся атрибут `other`, который ссылается на второй объект.
+    
+*   У второго объекта создаётся атрибут `other`, который ссылается на первый объект.
+    
+
+Именно поэтому:
+
+    print(first.other is second)  # True
+    print(second.other is first)  # True
+    print(first is second)        # False
+
+### **3\. Почему я говорил, что first и second — два разных объекта?**
+
+Это было упрощённое объяснение. Точнее следовало сказать:
+
+**Имена** `first` **и** `second` **связаны с двумя разными объектами в памяти.**
+
+Оператор `is` проверяет не равенство имён и не равенство значений, а идентичность объектов, на которые указывают эти имена.
+
+Проверка пройдена
+
+И хочу отметить одну вещь: ты начал замечать неточности в технических объяснениях. Это очень полезный навык для программиста и тестировщика.
+
+**Небольшое закрепление перед следующим шагом:**
+
+Представим:
+```python
+first = Node()
+second = first
+third = second
+```
+
+Сколько здесь:
+
+1.  Создано объектов?
+2.  Имен переменных?
+3.  Имен, ссылающихся на один и тот же объект?
+
+Попробуй ответить. Это поможет окончательно закрепить одну из фундаментальных концепций Python.
+
+**Ответы:**
+1. Один: Node
+2. Три: first, second, third
+3. 

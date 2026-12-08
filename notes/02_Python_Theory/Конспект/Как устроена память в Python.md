@@ -325,111 +325,9 @@ Python 3.13.18 documentation+2
 
 
 
-# **Практическое задание № 2. Шаг 2 — создаём ссылки между объектами**
-
-Помнишь, мы создали два самостоятельных объекта?
-
-```
-class Node:    passfirst = Node()second = Node()
-```
-
-Теперь попробуем заставить эти объекты ссылаться друг на друга.
-
-## **1. Знакомимся с атрибутами объектов**
-
-Посмотри на эту строку:
-
-```
-first.other = second
-```
-
-Что здесь происходит?
-
-- `first` — обращаемся к первому объекту.
-- `.other` — создаём у него атрибут с именем `other`.
-- `= second` — записываем в этот атрибут ссылку на второй объект.
-
-То есть первый объект теперь хранит ссылку на второй.
-
-А теперь делаем обратное:
-
-```
-second.other = first
-```
-
-Второй объект получает атрибут `other`, который ссылается на первый.
-
-## **2. Посмотрим на весь код**
-
-```python
-class Node:
-    pass
-
-
-# Создаём два самостоятельных объекта
-first = Node()
-second = Node()
-
-
-# Создаём ссылки между объектами
-first.other = second
-second.other = first
-
-
-# Проверяем ссылки
-print(first.other is second)
-print(second.other is first)
 
 
 
-Результат:
-
-```
-True
-True
-```
-
-Почему оба результата `True`?
-
-Потому что мы действительно записали ссылки на соответствующие объекты.
-
-## **3. Визуализируем результат**
-
-## **Связь между двумя объектами**
-
-**Объект № 1**
-
-Node
-
-other → second
-
-**Объект № 2**
-
-Node
-
-other → first
-
-**Объекты ссылаются друг на друга**
-
-Вот мы и создали циклическую ссылку!
-
-Но пока не будем торопиться с Garbage Collector.
-
-## **4. Твоё небольшое упражнение**
-
-Дополни следующий код самостоятельно:
-
-```
-class Node:    passfirst = Node()second = Node()# Создай ссылки между объектами# Твой код здесь# Проверь три условияprint(first.other is second)print(second.other is first)print(first is second)
-```
-
-**Вопросы:**
-
-1. Какие две строки необходимо добавить вместо комментария?
-2. Почему первые два результата должны быть `True`?
-3. Почему третий результат должен быть `False`?
-
-Жду твоё решение. Следующий шаг — удаление внешних ссылок и наблюдение за тем, что останется в памяти. 😊
 
 
 <div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
@@ -1344,6 +1242,8 @@ ______________________________________________________________________
 </div>
 
 
+
+
 <div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
 
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
@@ -1421,3 +1321,140 @@ ______________________________________________________________________
   </details>
 
 </div>
+
+
+
+# **Практическое задание № 2. Шаг 2 — создаём ссылки между объектами**
+
+Помнишь, мы создали два самостоятельных объекта?
+
+```
+class Node:    passfirst = Node()second = Node()
+```
+
+Теперь попробуем заставить эти объекты ссылаться друг на друга.
+
+## **1. Знакомимся с атрибутами объектов**
+
+Посмотри на эту строку:
+
+```
+first.other = second
+```
+
+Что здесь происходит?
+
+- `first` — обращаемся к первому объекту.
+- `.other` — создаём у него атрибут с именем `other`.
+- `= second` — записываем в этот атрибут ссылку на второй объект.
+
+То есть первый объект теперь хранит ссылку на второй.
+
+А теперь делаем обратное:
+
+```pyhon
+second.other = first
+```
+
+Второй объект получает атрибут `other`, который ссылается на первый.
+
+## **2. Посмотрим на весь код**
+
+```python
+class Node:
+    pass
+
+
+# Создаём два самостоятельных объекта
+first = Node()
+second = Node()
+
+
+# Создаём ссылки между объектами
+first.other = second
+second.other = first
+
+
+# Проверяем ссылки
+print(first.other is second)
+print(second.other is first)
+``````
+
+
+
+Результат:
+
+```pyhon
+True
+True
+```
+
+Почему оба результата `True`?
+
+Потому что мы действительно записали ссылки на соответствующие объекты.
+
+## **3. Визуализируем результат**
+
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+
+  <div style="font-size: 16px; font-weight: 600; color: #111827; margin-bottom: 16px;">
+    Связь между двумя объектами
+  </div>
+
+  <div style="display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;">
+
+    <div style="flex: 1; min-width: 240px; background-color: #e8effc; border-radius: 10px; padding: 20px 16px; text-align: center;">
+      <div style="font-size: 16px; font-weight: 600; color: #111827; margin-bottom: 4px;">Объект № 1</div>
+      <div style="font-size: 14px; color: #64748b; margin-bottom: 10px;">Node</div>
+      <span style="display: inline-block; background-color: #cde0fc; color: #1d4ed8; padding: 3px 12px; border-radius: 999px; font-family: monospace; font-size: 13px; font-weight: 500;">
+        other &rarr; second
+      </span>
+    </div>
+
+    <div style="flex: 1; min-width: 240px; background-color: #e5f5f2; border-radius: 10px; padding: 20px 16px; text-align: center;">
+      <div style="font-size: 16px; font-weight: 600; color: #111827; margin-bottom: 4px;">Объект № 2</div>
+      <div style="font-size: 14px; color: #64748b; margin-bottom: 10px;">Node</div>
+      <span style="display: inline-block; background-color: #c2ebe1; color: #047857; padding: 3px 12px; border-radius: 999px; font-family: monospace; font-size: 13px; font-weight: 500;">
+        other &rarr; first
+      </span>
+    </div>
+
+  </div>
+
+  <div style="text-align: center; font-size: 15px; font-weight: 500; color: #1f2937; display: flex; align-items: center; justify-content: center; gap: 8px;">
+    <span style="color: #16a34a; font-size: 18px; font-weight: bold;">⇄</span>
+    <span>Объекты ссылаются друг на друга</span>
+  </div>
+
+</div>
+
+Вот мы и создали циклическую ссылку!
+Но пока не будем торопиться с Garbage Collector.
+
+## **4. Твоё небольшое упражнение**
+
+Дополни следующий код самостоятельно:
+
+```python
+class Node:  
+    pass  
+  
+  
+first = Node()  
+second = Node()  
+  
+# Создай ссылки между объектами  
+# Твой код здесь  
+  
+  
+# Проверь три условия  
+print(first.other is second)  
+print(second.other is first)  
+print(first is second)
+```
+
+**Вопросы:**
+
+1. Какие две строки необходимо добавить вместо комментария?
+2. Почему первые два результата должны быть `True`?
+3. Почему третий результат должен быть `False`?

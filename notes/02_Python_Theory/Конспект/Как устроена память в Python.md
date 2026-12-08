@@ -1609,4 +1609,4 @@ third = second
 **Ответы:**
 1. Один: Node
 2. Три: first, second, third
-3. 
+3. Два: second и third ссылаются на объект Node. возможно и first туда же относится, не уверен

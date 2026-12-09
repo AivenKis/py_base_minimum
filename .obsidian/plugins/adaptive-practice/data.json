@@ -203,7 +203,7 @@
         "title": "1. Введение",
         "skill": 50,
         "createdAt": 1791524139068,
-        "updatedAt": 1796815718602,
+        "updatedAt": 1796816411682,
         "lastPracticedAt": 0,
         "dueAt": 1796297830883,
         "attempts": 0,
@@ -709,7 +709,7 @@
       "lastReminderAttemptAt": 0,
       "lastPracticeDate": "",
       "streak": 0,
-      "lastScanAt": 1796815990896
+      "lastScanAt": 1796816441717
     },
     "questionFeedback": []
   },

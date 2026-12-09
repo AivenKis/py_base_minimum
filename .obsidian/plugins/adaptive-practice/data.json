@@ -203,7 +203,7 @@
         "title": "1. Введение",
         "skill": 50,
         "createdAt": 1791524139068,
-        "updatedAt": 1796296079025,
+        "updatedAt": 1796815718602,
         "lastPracticedAt": 0,
         "dueAt": 1796297830883,
         "attempts": 0,
@@ -683,6 +683,24 @@
         "lastSessionAccuracy": 0,
         "lastSessionFluency": 0,
         "practicedSubtopics": {}
+      },
+      "notes/02_Python_Theory/Конспект/План обучения.md": {
+        "path": "notes/02_Python_Theory/Конспект/План обучения.md",
+        "title": "План обучения",
+        "skill": 50,
+        "createdAt": 1796815859131,
+        "updatedAt": 1796815960891,
+        "lastPracticedAt": 0,
+        "dueAt": 1796815990896,
+        "attempts": 0,
+        "correct": 0,
+        "skipped": 0,
+        "correctStreak": 0,
+        "stabilityDays": 0,
+        "averageTimeMs": 0,
+        "lastSessionAccuracy": 0,
+        "lastSessionFluency": 0,
+        "practicedSubtopics": {}
       }
     },
     "index": {},
@@ -691,7 +709,7 @@
       "lastReminderAttemptAt": 0,
       "lastPracticeDate": "",
       "streak": 0,
-      "lastScanAt": 1796815667205
+      "lastScanAt": 1796815990896
     },
     "questionFeedback": []
   },

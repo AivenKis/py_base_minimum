@@ -689,7 +689,7 @@
         "title": "План обучения",
         "skill": 50,
         "createdAt": 1796815859131,
-        "updatedAt": 1796815960891,
+        "updatedAt": 1796816580934,
         "lastPracticedAt": 0,
         "dueAt": 1796815990896,
         "attempts": 0,
@@ -709,7 +709,7 @@
       "lastReminderAttemptAt": 0,
       "lastPracticeDate": "",
       "streak": 0,
-      "lastScanAt": 1796816441717
+      "lastScanAt": 1796816610982
     },
     "questionFeedback": []
   },

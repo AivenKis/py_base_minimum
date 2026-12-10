@@ -13,15 +13,55 @@
 
 Отсюда два разных сравнения: `==` проверяет, равны ли **значения**, а `is` проверяет, что это **один и тот же объект**.
 
-```python
-a = [1, 2, 3]
-b = a            # b: второе имя того же списка
-c = [1, 2, 3]    # c: другой список с таким же содержимым
 
-print(a == c)    # True: значения равны
-print(a is b)    # True: один объект
-print(a is c)    # False: разные объекты
-```
+
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+
+  <div style="font-size: 16px; font-weight: 700; color: #111827; margin-bottom: 14px;">
+    Разница между <code>==</code> (равенство значений) и <code>is</code> (идентичность объектов)
+  </div>
+
+  <div style="background-color: #f8fafc; border-left: 3px solid #3b82f6; padding: 12px 16px; border-radius: 6px; font-family: monospace; font-size: 14px; line-height: 1.65; margin-bottom: 18px; color: #0f172a;">
+    a = [1, 2, 3]<br/>
+    b = a &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #64748b;"># b: второе имя того же списка</span><br/>
+    c = [1, 2, 3] &nbsp;&nbsp;&nbsp;<span style="color: #64748b;"># c: другой список с таким же содержимым</span>
+  </div>
+
+  <div style="display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;">
+
+    <div style="flex: 1; min-width: 240px; background-color: #e8effc; border-radius: 10px; padding: 16px; text-align: center;">
+      <div style="margin-bottom: 8px;">
+        <span style="display: inline-block; background-color: #ffffff; border: 1px solid #93c5fd; padding: 2px 10px; border-radius: 6px; font-family: monospace; font-weight: 700; color: #1d4ed8;">a</span>
+        &nbsp;
+        <span style="display: inline-block; background-color: #ffffff; border: 1px solid #93c5fd; padding: 2px 10px; border-radius: 6px; font-family: monospace; font-weight: 700; color: #1d4ed8;">b</span>
+      </div>
+      <div style="color: #2563eb; font-weight: 700; margin-bottom: 6px;">&darr; &nbsp; &darr;</div>
+      <div style="background-color: #cde0fc; color: #1e3a8a; padding: 8px 12px; border-radius: 8px; font-family: monospace; font-size: 14px; font-weight: 700;">
+        [1, 2, 3]
+      </div>
+      <div style="font-size: 12px; color: #475569; margin-top: 6px;">Один объект в памяти</div>
+    </div>
+
+    <div style="flex: 1; min-width: 240px; background-color: #e5f5f2; border-radius: 10px; padding: 16px; text-align: center;">
+      <div style="margin-bottom: 8px;">
+        <span style="display: inline-block; background-color: #ffffff; border: 1px solid #6ee7b7; padding: 2px 10px; border-radius: 6px; font-family: monospace; font-weight: 700; color: #047857;">c</span>
+      </div>
+      <div style="color: #059669; font-weight: 700; margin-bottom: 6px;">&darr;</div>
+      <div style="background-color: #c2ebe1; color: #065f46; padding: 8px 12px; border-radius: 8px; font-family: monospace; font-size: 14px; font-weight: 700;">
+        [1, 2, 3]
+      </div>
+      <div style="font-size: 12px; color: #475569; margin-top: 6px;">Отдельный объект в памяти</div>
+    </div>
+
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px;">
+    <div><code>a == c</code> &rarr; <b style="color: #16a34a;">True</b> <span style="color: #4b5563;">(содержимое списков одинаковое)</span></div>
+    <div><code>a is b</code> &rarr; <b style="color: #16a34a;">True</b> <span style="color: #4b5563;">(<code>id(a) == id(b)</code> — это один и тот же объект)</span></div>
+    <div><code>a is c</code> &rarr; <b style="color: #dc2626;">False</b> <span style="color: #4b5563;">(<code>id(a) != id(c)</code> — это два разных объекта)</span></div>
+  </div>
+
+</div>
 
 ### 2. Изменяемые и неизменяемые типы
 

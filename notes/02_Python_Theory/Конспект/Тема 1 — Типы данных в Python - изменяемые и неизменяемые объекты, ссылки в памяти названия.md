@@ -13,8 +13,6 @@
 
 Отсюда два разных сравнения: `==` проверяет, равны ли **значения**, а `is` проверяет, что это **один и тот же объект**.
 
-
-
 <div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
 
   <div style="font-size: 16px; font-weight: 700; color: #111827; margin-bottom: 14px;">

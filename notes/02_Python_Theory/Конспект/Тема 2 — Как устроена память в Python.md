@@ -1241,6 +1241,39 @@ ______________________________________________________________________
 
 </div>
 
+```python
+# Вот пример кода программы:  
+import gc  
+import weakref  
+  
+  
+class Node:  
+    pass  
+  
+# Создаём два экземпляра класса Node  
+first = Node()  
+second = Node()  
+  
+# Создаём циклические ссылки  
+first.other = second  
+second.other = first  
+  
+# Создаём слабые ссылки на объекты  
+first_ref = weakref.ref(first)  
+second_ref = weakref.ref(second)  
+  
+# Удаляем внешние переменные  
+del first  
+del second  
+  
+# Запускаем сборщик мусора (GC)  
+gc.collect()  
+  
+# Выводим результат обращения к слабым ссылкам  
+print(first_ref())  # None  
+print(second_ref()) # None
+```
+
 
 
 

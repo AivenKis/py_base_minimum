@@ -653,7 +653,7 @@
         "title": "Тема 1 — Типы данных в Python - изменяемые и неизменяемые объекты, ссылки в памяти названия",
         "skill": 50,
         "createdAt": 1795082674424,
-        "updatedAt": 1796882928256,
+        "updatedAt": 1797219834719,
         "lastPracticedAt": 0,
         "dueAt": 1796297830883,
         "attempts": 0,
@@ -709,7 +709,7 @@
       "lastReminderAttemptAt": 0,
       "lastPracticeDate": "",
       "streak": 0,
-      "lastScanAt": 1797218408236
+      "lastScanAt": 1797219888571
     },
     "questionFeedback": []
   },

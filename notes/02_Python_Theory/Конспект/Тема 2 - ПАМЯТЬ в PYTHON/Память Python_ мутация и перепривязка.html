@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Память Python: мутация и перепривязка</title>
-<meta name="claude:search" content="Интерактивная пошаговая анимация того, как Python хранит имена и объекты в памяти при вызове функций со списками. Показывает мутацию списка через append и перепривязку имени внутри функции, с кадрами стека, кучей и счётчиком ссылок. Учебная визуализация для новичков и подготовки к собеседованию.">
+<meta name="claude:search" content="Интерактивная пошаговая анимация того, как Python хранит имена и объекты в памяти при вызове функций со списками. Показывает мутацию списка через append и перепривязку имени внутри функции, с кадрами стека, кучей и счётчиком ссылок. Учебная визуализация для новичков и подготовки к собеседованию. Есть анимированный ментор-наставник, который комментирует каждый шаг, и адаптация под телефоны.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root{--bg:#eef2f6;--sf:#fff;--ink:#16212b;--mut:#5b6b7a;--ln:#cfd8e1;--nm:#0f766e;--nmb:#d9f2ee;--ob:#3730a3;--obb:#e8e9fb;--ch:#b45309;--chb:#fdecc8;--cd:#13202b;--cdi:#dbe6ef;
@@ -66,7 +66,63 @@ input[type=range]{flex:1;min-width:140px;accent-color:var(--nm)}
 .exs h3{margin:0 0 6px;font-size:17px}
 pre{background:var(--cd);color:var(--cdi);border-radius:8px;padding:10px;font-size:12.5px;line-height:1.6;overflow-x:auto;margin:8px 0}
 .exs p{margin:0 0 6px}
-@media (prefers-reduced-motion:reduce){.chg{animation:none}}
+.mentor{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.av{flex:none;width:104px;cursor:pointer;touch-action:manipulation}
+.av svg{width:100%;height:auto;display:block;overflow:visible}
+.bub{position:relative;flex:1;min-width:0;min-height:76px;background:var(--nmb);border:2px solid var(--nm);border-radius:14px;padding:8px 14px}
+.bub:before{content:"";position:absolute;left:-9px;top:28px;width:14px;height:14px;background:var(--nmb);border-left:2px solid var(--nm);border-bottom:2px solid var(--nm);transform:rotate(45deg)}
+.nm2{font-size:12px;color:var(--nm);font-weight:700}
+.say{font-size:15.5px;min-height:3.2em;color:var(--ink)}
+.bob{animation:bob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:bl 4.5s infinite}
+@keyframes bl{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+#mouth{transform-box:fill-box;transform-origin:center;transition:transform .3s}
+.talk #mouth{animation:tk .26s infinite alternate}
+@keyframes tk{from{transform:scaleY(.5)}to{transform:scaleY(2.6)}}
+#arm{transform-box:view-box;transform-origin:92px 86px;transform:rotate(25deg);transition:transform .4s}
+.m-point #arm{transform:rotate(-40deg)}
+.m-hi #arm,.m-happy #arm{animation:wv .6s ease-in-out infinite alternate}
+@keyframes wv{from{transform:rotate(-55deg)}to{transform:rotate(-20deg)}}
+#bulb{opacity:0;transform-box:fill-box;transform-origin:center}
+.m-idea #bulb{opacity:1;animation:pop .6s ease-out}
+@keyframes pop{from{transform:scale(.2) translateY(8px)}to{transform:none}}
+#spk{opacity:0}.m-happy #spk{opacity:1;animation:tw .8s infinite alternate}
+@keyframes tw{from{opacity:.3}to{opacity:1}}
+#brL,#brR,#pp{transform-box:fill-box;transform-origin:center;transition:transform .3s}
+.m-think #brR,.m-ask #brR{transform:translateY(-3px) rotate(-8deg)}
+.m-idea #brL,.m-idea #brR{transform:translateY(-3px)}
+.m-think #pp{transform:translate(-2px,-2px)}
+.m-point #pp{transform:translate(-3px,-1px)}
+.m-happy #mouth{transform:scale(1.5,2.2)}
+.av.jump svg{animation:jp .5s}
+@keyframes jp{40%{transform:translateY(-14px)}}
+@media (max-width:640px){
+.w{padding:12px 10px 24px}
+h1{font-size:23px}
+.card{padding:8px}
+.code{position:relative;font-size:11px;line-height:1.6;max-height:132px;overflow-y:auto}
+.ln{padding:0 8px}.ln i{width:22px}
+.mem{grid-template-columns:84px 1fr 74px;gap:0 18px;min-width:0}
+.col>h3{font-size:11px}
+.slot{height:80px;margin-bottom:6px}
+.chip{font-size:10px;padding:6px 2px;overflow-wrap:anywhere;line-height:1.25}
+.obj{padding:4px 5px}
+.tag{font-size:9.5px}
+.cell{font-size:10px;padding:0 4px}
+.rc{font-size:10px}
+.frame{padding:5px 4px}.frame .ft{font-size:10px;overflow-wrap:anywhere}
+.con{font-size:11.5px}
+.av{width:68px}.say{font-size:14px}.bub{padding:6px 10px}
+.exp h2{font-size:18px}
+.ctrl{position:sticky;bottom:0;z-index:20;background:var(--bg);margin:10px -10px 0;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--ln);gap:6px}
+button{padding:10px 8px;min-height:44px}
+#first{display:none}
+#prev,#next,#play{flex:1}
+input[type=range]{order:6;flex:1 0 60%}
+.cnt{order:7;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){.chg,.bob,.blink,.talk #mouth,.m-hi #arm,.m-happy #arm,#spk,.m-idea #bulb,.av.jump svg{animation:none!important}}
 </style>
 </head>
 <body>
@@ -94,7 +150,33 @@ pre{background:var(--cd);color:var(--cdi);border-radius:8px;padding:10px;font-si
   <span class="cnt" id="cnt"></span>
 </div>
 
-<div class="card exp" id="exp" aria-live="polite"></div>
+<div class="card exp">
+<div class="mentor">
+<div class="av" id="av" role="button" tabindex="0" aria-label="Ментор Пит. Нажмите, чтобы повторить фразу">
+<svg id="mt" class="m-hi" viewBox="0 0 125 125" aria-hidden="true">
+<g class="bob">
+<path d="M28 90 L15 102" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="60" cy="88" rx="32" ry="28" fill="#14b8a6" stroke="#0f766e" stroke-width="3"/>
+<ellipse cx="60" cy="96" rx="20" ry="17" fill="#ccfbf1"/>
+<g id="arm"><path d="M90 86 L112 76" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/><circle cx="113" cy="75" r="5" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/></g>
+<circle cx="60" cy="52" r="30" fill="#14b8a6" stroke="#0f766e" stroke-width="3"/>
+<polygon points="60,8 98,22 60,36 22,22" fill="#1e293b"/>
+<rect x="44" y="26" width="32" height="11" rx="3" fill="#1e293b"/>
+<path d="M94 23 L94 40" stroke="#f59e0b" stroke-width="2.5"/><circle cx="94" cy="42" r="3.5" fill="#f59e0b"/>
+<g class="blink"><circle cx="48" cy="54" r="8" fill="#fff"/><circle cx="72" cy="54" r="8" fill="#fff"/><g id="pp"><circle cx="48" cy="55" r="4" fill="#0f172a"/><circle cx="72" cy="55" r="4" fill="#0f172a"/></g></g>
+<path id="brL" d="M40 43 Q48 39 56 43" stroke="#0f766e" fill="none" stroke-width="3" stroke-linecap="round"/>
+<path id="brR" d="M64 43 Q72 39 80 43" stroke="#0f766e" fill="none" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="38" cy="66" rx="5" ry="3" fill="#fda4af" opacity=".7"/><ellipse cx="82" cy="66" rx="5" ry="3" fill="#fda4af" opacity=".7"/>
+<ellipse id="mouth" cx="60" cy="68" rx="7" ry="2.5" fill="#0f172a"/>
+</g>
+<g id="bulb"><circle cx="110" cy="20" r="8" fill="#fde047" stroke="#f59e0b" stroke-width="2"/><rect x="106" y="28" width="8" height="5" rx="1" fill="#64748b"/></g>
+<g id="spk" fill="#f59e0b" font-size="15"><text x="6" y="26">✦</text><text x="108" y="60">✦</text></g>
+</svg>
+</div>
+<div class="bub"><div class="nm2">Ментор Пит</div><div class="say" id="say"></div></div>
+</div>
+<div id="exp" aria-live="polite"></div>
+</div>
 
 <div class="exs">
   <div class="card">
@@ -193,7 +275,9 @@ function render(i){
  cur=i;rng.value=i;$('cnt').textContent=(i+1)+' / '+steps.length;
  const S=steps[i],s=S.s,p=i>0?steps[i-1].s:{g:{},l:null,o:{},out:[]};
  document.querySelectorAll('.ln').forEach(e=>e.classList.remove('on'));
- if(S.line)$('c'+S.line).classList.add('on');
+ const cd=$('code');
+ if(S.line){const ln=$('c'+S.line);ln.classList.add('on');if(cd.scrollHeight>cd.clientHeight)cd.scrollTo({top:ln.offsetTop-cd.clientHeight/2+ln.offsetHeight/2,behavior:'smooth'});}
+ else cd.scrollTo({top:0});
  const arrows=[];
  G.forEach(n=>{const el=$('g-'+n),has=n in s.g,ch=has&&s.g[n]!==p.g[n];
   el.classList.toggle('ghost',!has);el.classList.remove('chg');if(ch){void el.offsetWidth;el.classList.add('chg');}
@@ -220,6 +304,7 @@ function render(i){
  drawArrows(arrows);
  $('con').innerHTML='<b>Вывод в консоль:</b><br>'+(s.out.length?s.out.join('<br>'):'<b>(пока пусто)</b>');
  $('exp').innerHTML=`<h2>Шаг ${i+1}. ${S.title}</h2><p>${S.text}</p>${S.key?`<p class="k2">${S.key}</p>`:''}`;
+ mentor(i);
 }
 function drawArrows(list){
  const g=$('ag');g.innerHTML='';
@@ -243,6 +328,36 @@ function drawArrows(list){
   g.appendChild(path);
  });
 }
+const SAY=[
+'Привет! Я Пит, твой наставник. Запомни одно: переменная в Python — это ярлык, а не коробка. Поехали!',
+'Смотри: даже функция — это объект. Пока я её только запомнил, но не запускал.',
+'Со второй функцией то же самое. Код внутри ещё не выполнялся.',
+'Сначала рождается объект, потом на него вешается ярлык. Именно в таком порядке!',
+'Ещё один объект и ещё один ярлык. Друг с другом они не связаны.',
+'Следи за стрелками! Копии нет: items и first_list смотрят на один и тот же объект.',
+'Подумай: увидит ли first_list новое значение? Да! Объект один, а append его меняет. Это мутация.',
+'Имя items исчезло вместе с областью функции, а объект жив. Ему хватает одной ссылки.',
+'Тот самый хороший вопрос! Ответ: передаётся ссылка на объект, а не его копия.',
+'Внимание, ключевой момент! Это не append, а присваивание. Ярлык items переехал на новый объект.',
+'Теперь append меняет уже новый список. Старый JavaScript даже не заметил.',
+'Return возвращает ссылку, а не копию. Объект по-прежнему один.',
+'Видишь? Функция закончилась, а объект остался. Его держит result.',
+'Ожидаемо: first_list изменился. Мутация видна снаружи!',
+'А здесь без изменений: перепривязка осталась внутри функции.',
+'Новый список приехал к нам через return. Всё сходится!',
+'Ты справился! Мутация видна всем, перепривязка только в своей области. Хочешь, пройдём ещё раз?'];
+const MOOD=['hi','think','think','point','point','point','idea','think','ask','idea','point','think','point','happy','happy','happy','happy'];
+let tw=null;
+function say(t){
+ const el=$('say'),m=$('mt');clearInterval(tw);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=t;m.classList.remove('talk');return;}
+ let k=0;el.textContent='';m.classList.add('talk');
+ tw=setInterval(()=>{k++;el.textContent=t.slice(0,k);if(k>=t.length){clearInterval(tw);m.classList.remove('talk');}},22);
+}
+function mentor(i){$('mt').setAttribute('class','m-'+MOOD[i]);say(SAY[i]);}
+function poke(){const a=$('av');a.classList.remove('jump');void a.offsetWidth;a.classList.add('jump');say(SAY[cur]);}
+$('av').onclick=poke;
+$('av').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke();}};
 function go(i){render(Math.max(0,Math.min(steps.length-1,i)));}
 function stop(){if(timer){clearInterval(timer);timer=null;}$('play').textContent='▶ Играть';}
 $('next').onclick=()=>{stop();go(cur+1)};
@@ -253,7 +368,7 @@ $('play').onclick=()=>{
  if(timer){stop();return;}
  if(cur>=steps.length-1)go(0);
  $('play').textContent='⏸ Пауза';
- timer=setInterval(()=>{if(cur>=steps.length-1){stop();return;}go(cur+1);},4200);
+ timer=setInterval(()=>{if(cur>=steps.length-1){stop();return;}go(cur+1);},6500);
 };
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();go(cur+1)}if(e.key==='ArrowLeft'){stop();go(cur-1)}});
 window.addEventListener('resize',()=>render(cur));

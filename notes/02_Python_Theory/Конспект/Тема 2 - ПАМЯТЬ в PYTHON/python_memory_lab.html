@@ -217,10 +217,188 @@
     body.light .brand { color:#354565; }
     body.light .topic-pill { color:#52617d; background:rgba(32,54,94,.035); }
     body.light .code { background:#172238; }
+    body.light .hint-icon { color:#9a5c1e; }
     body.light .code-hint, body.light .explain-main p, body.light .concept-card p, body.light .side-detail { color:#5f6e8b; }
     body.light .memory-foot strong, body.light .side-value, body.light .explain-main h2 { color:#22304b; }
     body.light .memory-grid .column-title { color:#62718d; }
     body.light select { background:#fff; color:#23314c; }
+
+
+    /* Контрастная светлая тема: оттенки текста подобраны отдельно для каждого слоя интерфейса. */
+    body.light {
+      color-scheme: light;
+      --bg:#edf2fa; --panel:rgba(255,255,255,.96); --panel-2:#fff;
+      --line:rgba(38,55,88,.16); --text:#19243a; --muted:#52627e; --subtle:#687894;
+      --cyan:#087f75; --cyan-soft:rgba(8,127,117,.10); --violet:#6554b6; --violet-soft:rgba(101,84,182,.10);
+      --orange:#9a5c1e; --orange-soft:rgba(154,92,30,.10); --pink:#b34f7c; --green:#237e57;
+      --shadow:0 18px 48px rgba(34,49,78,.10);
+      background:radial-gradient(850px 460px at 0% 0%,rgba(111,137,255,.13),transparent 65%),radial-gradient(700px 420px at 100% 0%,rgba(66,196,177,.13),transparent 60%),#edf2fa;
+    }
+    body.light .brand { color:#263653; }
+    body.light .status { color:#53627d; background:rgba(255,255,255,.72); border-color:#d5deeb; }
+    body.light .theme-btn { color:#34435f; background:#fff; border-color:#d3ddec; }
+    body.light .hero-copy { color:#52627e; }
+    body.light .topic-pill { color:#465775; background:rgba(255,255,255,.72); border-color:#d7dfed; }
+    body.light .topic-pill.cyan { color:#08786f; background:#e4f8f4; border-color:#b9e8df; }
+    body.light .topic-pill.violet { color:#6253ad; background:#f0edff; border-color:#d6cff8; }
+    body.light .panel, body.light .explain-main, body.light .explain-side,
+    body.light .concept-card, body.light .control-panel { background:rgba(255,255,255,.96); border-color:#d6dfec; }
+    body.light .panel-head { background:#f7f9fd; border-bottom-color:#e0e6f0; }
+    body.light .panel-title { color:#253451; }
+    body.light .panel-note { color:#65748e; }
+    body.light .code-hint { color:#53627d; }
+    body.light .memory-legend { color:#53627d; }
+    body.light .column-title { color:#52617d; }
+    body.light .column-title .tiny-icon { color:#7785a0; }
+    body.light .name-node { color:#08766d; background:linear-gradient(140deg,#e1f8f3,#f3fffc); border-color:#8bd5c8; }
+    body.light .name-node.ghost { color:#7889a1; border-color:#bcc8d8; background:#f8fafd; opacity:.72; }
+    body.light .name-node.changed { border-color:#dc9448; color:#92510e; background:#fff2df; }
+    body.light .object-node { background:linear-gradient(140deg,#f0edff,#faf9ff); border-color:#c7bdf3; }
+    body.light .object-node.ghost { background:#fafaff; border-color:#d3cdee; opacity:.75; }
+    body.light .object-node.changed { border-color:#df9a4f; background:#fff8eb; }
+    body.light .object-top { color:#5f50ad; }
+    body.light .object-tag { color:#65728b; }
+    body.light .item-chip { color:#392c79; background:#fff; border-color:#d8d1f6; }
+    body.light .item-chip.new { color:#8b4e10; background:#fff0d9; border-color:#e4b16f; }
+    body.light .ref-count { color:#65738d; }
+    body.light .empty-label { color:#65738d; }
+    body.light .local-frame { background:linear-gradient(145deg,#fff3e3,#fffaf3); border-color:#e6c18f; }
+    body.light .local-frame.ghost { opacity:.7; }
+    body.light .frame-head { color:#895316; }
+    body.light .frame-status { color:#946123; }
+    body.light .local-name { color:#965713; background:#fff0d9; border-color:#e6bd84; }
+    body.light .frame-caption { color:#795b39; }
+    body.light .memory-foot { color:#64738d; border-top-color:#e1e7f0; }
+    body.light .memory-foot strong { color:#34435f; }
+    body.light #arrowCyan path { fill:#087f75; }
+    body.light #arrowOrange path { fill:#9a5c1e; }
+    body.light .control-panel { background:rgba(255,255,255,.96); }
+    body.light .control-btn { color:#34435f; background:#f6f8fc; border-color:#d6dfec; }
+    body.light .control-btn:hover { background:#edf2fa; border-color:#b8c5d8; }
+    body.light .control-btn.primary { color:#075d57; background:linear-gradient(110deg,#d9f7f0,#e7eaff); border-color:#a9ddd4; }
+    body.light .control-btn:disabled { color:#93a0b3; }
+    body.light .timeline-top { color:#5b6b85; }
+    body.light .timeline-top strong { color:#283752; }
+    body.light .settings { color:#53627d; }
+    body.light select { background:#fff; color:#283752; border-color:#d2dceb; }
+    body.light .explain-main h2 { color:#253451; }
+    body.light .explain-main p { color:#42516c; }
+    body.light .step-kicker { color:#087c72; }
+    body.light .step-kicker::before { background:#20a897; }
+    body.light .takeaway { color:#225b54; background:#e8f8f4; border-color:#c2e9e1; }
+    body.light .takeaway-icon { color:#0d8c7e; }
+    body.light .side-label { color:#687894; }
+    body.light .side-value { color:#263653; }
+    body.light .side-value code { color:#a05a16; }
+    body.light .side-detail { color:#53627d; }
+    body.light .concept-card h3 { color:#263653; }
+    body.light .concept-card p { color:#53627d; }
+    body.light .concept-card code { color:#5b4aa6; }
+    body.light .footer-note { color:#64738d; }
+    body.light .footer-note strong { color:#34435f; }
+    body.light .console-card { background:#172238 !important; border-color:#263956; }
+    body.light .console-card > div:first-child { color:#c0cce2 !important; }
+    body.light .console-empty { color:#a4b2cb; }
+
+    /* Карточка наставника. Робот нарисован встроенным SVG — внешние изображения и библиотеки не нужны. */
+    .mentor-panel { position:relative; display:grid; grid-template-columns:150px minmax(0,1fr) auto; align-items:center; gap:18px; margin-top:16px; padding:16px 21px; overflow:hidden; border:1px solid rgba(98,229,208,.22); border-radius:19px; background:linear-gradient(115deg,rgba(18,31,53,.97),rgba(22,28,51,.96) 58%,rgba(33,28,62,.94)); box-shadow:var(--shadow); }
+    .mentor-panel::before { content:""; position:absolute; width:330px; height:230px; left:-120px; top:-140px; border-radius:50%; background:rgba(98,229,208,.10); filter:blur(20px); pointer-events:none; }
+    .mentor-visual { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:128px; }
+    .mentor-avatar { position:relative; z-index:1; width:112px; height:118px; overflow:visible; filter:drop-shadow(0 10px 16px rgba(0,0,0,.2)); animation:mentor-float 3.8s ease-in-out infinite; }
+    .mentor-eyes { transform-box:fill-box; transform-origin:center; animation:mentor-blink 5.4s infinite; }
+    .mentor-mouth { transform-box:fill-box; transform-origin:center; transition:transform .16s ease; }
+    .mentor-avatar.is-speaking .mentor-mouth { animation:mentor-talk .22s ease-in-out infinite alternate; }
+    .mentor-antenna { transform-box:fill-box; transform-origin:center; animation:antenna-pulse 2.2s ease-in-out infinite; }
+    .mentor-caption { position:relative; z-index:2; margin-top:-1px; color:#9bb2d0; font-size:9px; font-weight:900; letter-spacing:.14em; }
+    .mentor-online-dot { display:inline-block; width:6px; height:6px; margin-right:5px; border-radius:50%; background:#63e5bb; box-shadow:0 0 9px #63e5bb; vertical-align:1px; }
+    .mentor-orbit { position:absolute; border:1px dashed rgba(125,216,220,.19); border-radius:50%; }
+    .orbit-one { width:128px; height:91px; transform:rotate(-18deg); }
+    .orbit-two { width:145px; height:105px; transform:rotate(28deg); border-color:rgba(169,154,255,.16); }
+    .mentor-message-wrap { position:relative; z-index:1; min-width:0; }
+    .mentor-message-head { display:flex; align-items:center; gap:8px; margin-bottom:7px; color:#77e6d6; font-size:10px; font-weight:900; letter-spacing:.13em; text-transform:uppercase; }
+    .mentor-spark { font-size:15px; color:#ffbf78; }
+    .mentor-step-tag { margin-left:auto; padding:4px 8px; border:1px solid rgba(169,154,255,.25); border-radius:999px; background:rgba(169,154,255,.10); color:#c2b9ff; font:10px var(--mono); letter-spacing:0; white-space:nowrap; }
+    .mentor-message { min-height:44px; margin:0; color:#e7edff; font-size:14px; line-height:1.55; }
+    .mentor-footnote { display:flex; align-items:center; gap:7px; margin-top:9px; color:#8e9db9; font-size:10px; }
+    .mentor-bubble-decoration { display:flex; align-items:center; gap:7px; padding-right:4px; color:#a99aff; font:700 12px var(--mono); opacity:.72; }
+    .mentor-bubble-decoration span { display:grid; place-items:center; width:30px; height:30px; border:1px solid rgba(169,154,255,.25); border-radius:9px; background:rgba(169,154,255,.08); }
+    body.light .mentor-panel { background:linear-gradient(115deg,#f5fffd,#f6f7ff 62%,#f7f4ff); border-color:#cbdedb; }
+    body.light .mentor-panel::before { background:rgba(98,200,190,.13); }
+    body.light .mentor-caption { color:#546784; }
+    body.light .mentor-message-head { color:#087c72; }
+    body.light .mentor-message { color:#2b3a56; }
+    body.light .mentor-step-tag { color:#5c4ba7; background:#efedff; border-color:#dad4fa; }
+    body.light .mentor-footnote { color:#5d6d87; }
+    body.light .mentor-bubble-decoration span { color:#6655b5; border-color:#d8d0f7; background:#f1efff; }
+
+    /* Телефоны: схема перестраивается в вертикальный маршрут без горизонтальной прокрутки. */
+    @media (max-width:700px) {
+      .app { padding:15px 10px 30px; }
+      .topline { margin-bottom:17px; }
+      .hero { gap:14px; margin-bottom:17px; }
+      h1 { font-size:clamp(31px,9vw,42px); }
+      .hero-copy { font-size:14px; line-height:1.55; }
+      .workspace { grid-template-columns:minmax(0,1fr); gap:12px; }
+      .panel { border-radius:15px; }
+      .panel-head { padding:12px 13px; }
+      .code-area { padding:10px 8px 12px; }
+      .code { font-size:11px; line-height:1.85; }
+      .code-line { padding-right:10px; }
+      .line-no { width:32px; padding-right:9px; }
+      .memory-legend { padding:10px 13px 0; gap:9px; }
+      .memory-scroll { overflow:visible; padding:10px 11px 5px; }
+      .memory-canvas { min-width:0; min-height:0; }
+      .memory-grid { grid-template-columns:minmax(0,1fr); gap:11px; min-height:0; }
+      .memory-column { padding:10px; border:1px solid rgba(150,170,210,.16); border-radius:12px; background:rgba(255,255,255,.025); }
+      .column-title { justify-content:flex-start; height:auto; margin:0 0 8px; font-size:10px; }
+      .nodes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+      .node-row { height:auto; min-height:54px; }
+      .name-node { min-height:45px; font-size:10px; overflow-wrap:anywhere; }
+      .object-node { min-height:55px; padding:7px; }
+      .item-chip { font-size:9px; padding:3px 5px; }
+      .local-frame { margin-top:0; }
+      .memory-foot { margin:3px 13px 13px; font-size:9px; }
+      .arrow-layer { overflow:visible; }
+      .control-panel { grid-template-columns:minmax(0,1fr); gap:11px; padding:11px; }
+      .control-buttons { display:grid; grid-template-columns:42px 42px minmax(100px,1fr) 42px; gap:6px; }
+      .control-btn { min-width:0; min-height:42px; padding:0 8px; }
+      .control-btn.primary { min-width:0; }
+      .settings { grid-column:auto; justify-content:space-between; }
+      .settings select { min-width:150px; }
+      .timeline-top { font-size:10px; }
+      .explanation { grid-template-columns:minmax(0,1fr); gap:10px; margin-top:12px; }
+      .explain-main { padding:15px; }
+      .explain-main p { font-size:13px; }
+      .explain-side { padding:14px; }
+      .mentor-panel { grid-template-columns:94px minmax(0,1fr); gap:9px; padding:12px; border-radius:15px; }
+      .mentor-visual { min-height:112px; }
+      .mentor-avatar { width:88px; height:100px; }
+      .mentor-orbit.orbit-one { width:99px; height:76px; }
+      .mentor-orbit.orbit-two { width:110px; height:84px; }
+      .mentor-caption { font-size:7px; letter-spacing:.09em; }
+      .mentor-message-head { font-size:9px; letter-spacing:.08em; }
+      .mentor-message { font-size:12px; min-height:0; }
+      .mentor-footnote { font-size:9px; }
+      .mentor-bubble-decoration { display:none; }
+      .bottom-grid { grid-template-columns:minmax(0,1fr); gap:10px; margin-top:13px; }
+      .concept-card { padding:14px; }
+      .console-card { margin-top:12px !important; padding:12px !important; }
+    }
+    @media (max-width:390px) {
+      .brand { font-size:9px; letter-spacing:.1em; }
+      .brand-mark { width:30px; height:30px; }
+      .topic-pill { font-size:10px; padding:6px 8px; }
+      .nodes { grid-template-columns:minmax(0,1fr); }
+      .mentor-panel { grid-template-columns:78px minmax(0,1fr); }
+      .mentor-avatar { width:76px; }
+      .mentor-caption { font-size:6px; }
+      .mentor-message { font-size:11px; }
+      .control-buttons { grid-template-columns:38px 38px minmax(90px,1fr) 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mentor-avatar, .mentor-eyes, .mentor-antenna, .mentor-avatar.is-speaking .mentor-mouth { animation:none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -330,6 +508,48 @@
         <div class="side-value" id="focusValue">Имена → объекты</div>
         <div class="side-detail" id="focusDetail">Следи за стрелками: они показывают, на какой объект ссылается каждое имя.</div>
       </aside>
+    </section>
+
+    <section class="mentor-panel" aria-label="Подсказки наставника">
+      <div class="mentor-visual">
+        <div class="mentor-orbit orbit-one"></div>
+        <div class="mentor-orbit orbit-two"></div>
+        <svg class="mentor-avatar" id="mentorAvatar" viewBox="0 0 180 190" role="img" aria-label="Байт — дружелюбный робот-наставник">
+          <defs>
+            <linearGradient id="botShell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8fff3"/><stop offset=".52" stop-color="#7ddfd7"/><stop offset="1" stop-color="#8d8cff"/></linearGradient>
+            <linearGradient id="botBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eafcff"/><stop offset="1" stop-color="#b9c9ff"/></linearGradient>
+            <linearGradient id="botScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c3150"/><stop offset="1" stop-color="#0c1830"/></linearGradient>
+            <filter id="botGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <ellipse cx="90" cy="177" rx="48" ry="8" fill="#5b7aaf" opacity=".18"/>
+          <path d="M90 28 V15" stroke="#72dcd4" stroke-width="5" stroke-linecap="round"/>
+          <circle class="mentor-antenna" cx="90" cy="11" r="8" fill="#ffbf78" stroke="#fff0d9" stroke-width="3" filter="url(#botGlow)"/>
+          <path d="M41 117 Q26 122 30 142 Q33 155 52 151 L63 139" fill="url(#botShell)" stroke="#6579c7" stroke-width="3"/>
+          <path d="M139 117 Q154 122 150 142 Q147 155 128 151 L117 139" fill="url(#botShell)" stroke="#6579c7" stroke-width="3"/>
+          <rect x="48" y="111" width="84" height="61" rx="23" fill="url(#botBody)" stroke="#8294dc" stroke-width="3"/>
+          <rect x="78" y="126" width="24" height="10" rx="5" fill="#8294dc" opacity=".65"/>
+          <circle cx="90" cy="151" r="7" fill="#69d9ce"/>
+          <path d="M49 66 Q49 38 76 35 L104 35 Q131 38 131 66 L131 104 Q131 126 109 129 L71 129 Q49 126 49 104Z" fill="url(#botShell)" stroke="#6579c7" stroke-width="3"/>
+          <rect x="59" y="54" width="62" height="56" rx="18" fill="url(#botScreen)" stroke="#d6ffff" stroke-width="2"/>
+          <g class="mentor-eyes">
+            <ellipse cx="77" cy="78" rx="7" ry="9" fill="#f2ffff"/>
+            <ellipse cx="103" cy="78" rx="7" ry="9" fill="#f2ffff"/>
+            <circle cx="79" cy="79" r="3" fill="#50d9d0"/>
+            <circle cx="105" cy="79" r="3" fill="#50d9d0"/>
+          </g>
+          <ellipse class="mentor-mouth" cx="90" cy="96" rx="9" ry="3.5" fill="#ffbd83"/>
+          <circle cx="54" cy="88" r="4" fill="#ffbd83" opacity=".8"/>
+          <circle cx="126" cy="88" r="4" fill="#ffbd83" opacity=".8"/>
+          <path d="M67 43 Q90 30 113 43" fill="none" stroke="#efffff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+        </svg>
+        <div class="mentor-caption"><span class="mentor-online-dot"></span> БАЙТ · НАСТАВНИК</div>
+      </div>
+      <div class="mentor-message-wrap">
+        <div class="mentor-message-head"><span class="mentor-spark">✦</span><span>Подсказка от ментора</span><span class="mentor-step-tag" id="mentorStepTag">Шаг 1</span></div>
+        <p class="mentor-message" id="mentorMessage">Привет! Я Байт. Давай разберёмся, как Python связывает имена с объектами. Нажми «Играть» — и будем двигаться вместе.</p>
+        <div class="mentor-footnote"><span>🤖</span> Подсказки меняются вместе с выполнением кода</div>
+      </div>
+      <div class="mentor-bubble-decoration" aria-hidden="true"><span>Py</span><span>{ }</span><span>↗</span></div>
     </section>
 
     <section class="bottom-grid" aria-label="Ключевые понятия">
@@ -454,6 +674,27 @@
     const canvas = $('memoryCanvas');
     let current = 0;
     let timer = null;
+    let mentorTimer = null;
+
+    const MENTOR_MESSAGES = [
+      'Привет! Я Байт, твой помощник по Python. Нажимай «Играть» или листай шаги — я буду подсказывать, на что смотреть.',
+      'Команда def создаёт объект функции и связывает с ним имя. Но тело функции пока не выполняется — это важно не перепутать.',
+      'Появилась вторая функция. Заметь: Python запомнил её код, но списки и локальные переменные ещё не создавались.',
+      'Сначала создаётся список ["Java"], а затем имя first_list начинает на него ссылаться. Имя — это ярлык, объект — сама коробка.',
+      'Теперь есть второй, независимый список. Он не продолжение первого: это отдельный объект в памяти.',
+      'Смотри на стрелки: items и first_list указывают на один объект. Функция получила ссылку, а не копию списка.',
+      'Вот мутация! append добавляет элемент в существующий объект. Поэтому изменение видно и через first_list, и через items.',
+      'Функция закончилась, локальный items исчез. Но список остался: на него всё ещё ссылается first_list.',
+      'Теперь второй вызов. В начале items и second_list ведут к одному и тому же списку JavaScript.',
+      'Самый важный момент! Присваивание создаёт новый список и перенаправляет только локальное имя items. second_list остаётся на старом объекте.',
+      'Теперь items смотрит на новый список. Поэтому append("QA") изменит новый объект, а не исходный JavaScript.',
+      'return передаёт наружу ссылку на новый объект. Копирования списка здесь не происходит.',
+      'Имя result сохраняет возвращённую ссылку. Локальная переменная items исчезнет, но новый список останется доступен через result.',
+      'Проверяем первый результат: Java и Python вместе. Это след мутации общего объекта в первой функции.',
+      'А second_list не изменился. Мы перенаправили items, но не трогали сам исходный список.',
+      'result содержит новый список с Selenium, Pytest и QA. Его создали в функции и вернули наружу.',
+      'Отлично! Запомни: мутация меняет объект, а перепривязка меняет объект, на который указывает конкретное имя.'
+    ];
 
     function escapeHTML(value) {
       return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -531,6 +772,7 @@
       const group = $('arrowPaths');
       group.innerHTML = '';
       const rect = canvas.getBoundingClientRect();
+      const mobile = window.matchMedia('(max-width: 700px)').matches;
       svg.setAttribute('viewBox', `0 0 ${canvas.scrollWidth} ${canvas.scrollHeight}`);
       svg.setAttribute('width', canvas.scrollWidth);
       svg.setAttribute('height', canvas.scrollHeight);
@@ -538,19 +780,49 @@
         const from = arrow.from.getBoundingClientRect();
         const to = $(`heap-${arrow.to}`).getBoundingClientRect();
         const local = arrow.kind === 'local';
-        const x1 = (local ? from.left : from.right) - rect.left + canvas.scrollLeft;
-        const y1 = from.top + from.height / 2 - rect.top + canvas.scrollTop;
-        const x2 = (local ? to.right : to.left) - rect.left + canvas.scrollLeft;
-        const y2 = to.top + to.height / 2 - rect.top + canvas.scrollTop;
-        const bend = local ? -1 : 1;
-        const dx = Math.max(28, Math.abs(x2 - x1) * .46);
+        let x1, y1, x2, y2, pathData;
+        if (mobile) {
+          // На мобильном экране колонки стоят вертикально: глобальные имена выше объектов,
+          // а локальная область ниже. Стрелки идут вертикально, не уезжая за пределы схемы.
+          x1 = from.left + from.width / 2 - rect.left;
+          x2 = to.left + to.width / 2 - rect.left;
+          if (local) {
+            y1 = from.top - rect.top;
+            y2 = to.bottom - rect.top;
+            const dy = Math.max(24, Math.abs(y1 - y2) * .42);
+            pathData = `M ${x1} ${y1} C ${x1} ${y1 - dy}, ${x2} ${y2 + dy}, ${x2} ${y2}`;
+          } else {
+            y1 = from.bottom - rect.top;
+            y2 = to.top - rect.top;
+            const dy = Math.max(24, Math.abs(y2 - y1) * .42);
+            pathData = `M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}`;
+          }
+        } else {
+          x1 = (local ? from.left : from.right) - rect.left + canvas.scrollLeft;
+          y1 = from.top + from.height / 2 - rect.top + canvas.scrollTop;
+          x2 = (local ? to.right : to.left) - rect.left + canvas.scrollLeft;
+          y2 = to.top + to.height / 2 - rect.top + canvas.scrollTop;
+          const bend = local ? -1 : 1;
+          const dx = Math.max(28, Math.abs(x2 - x1) * .46);
+          pathData = `M ${x1} ${y1} C ${x1 + dx * bend} ${y1}, ${x2 - dx * bend} ${y2}, ${x2} ${y2}`;
+        }
         const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', `M ${x1} ${y1} C ${x1 + dx * bend} ${y1}, ${x2 - dx * bend} ${y2}, ${x2} ${y2}`);
+        path.setAttribute('d', pathData);
         path.setAttribute('class', `${local ? 'local-arrow' : 'global-arrow'}${arrow.changed ? ' changed-arrow' : ''}`);
         path.setAttribute('marker-end', local || arrow.changed ? 'url(#arrowOrange)' : 'url(#arrowCyan)');
         path.style.animationDelay = `${index * .08}s`;
         group.appendChild(path);
       });
+    }
+
+    function updateMentor(index) {
+      const message = MENTOR_MESSAGES[index] || MENTOR_MESSAGES[MENTOR_MESSAGES.length - 1];
+      $('mentorMessage').textContent = message;
+      $('mentorStepTag').textContent = `Шаг ${index + 1} / ${steps.length}`;
+      const avatar = $('mentorAvatar');
+      avatar.classList.add('is-speaking');
+      if (mentorTimer !== null) clearTimeout(mentorTimer);
+      mentorTimer = setTimeout(() => avatar.classList.remove('is-speaking'), 1050);
     }
 
     function render(index) {
@@ -569,6 +841,7 @@
       $('stepTakeaway').textContent = step.takeaway;
       $('focusValue').textContent = step.focus;
       $('focusDetail').textContent = step.focusDetail;
+      updateMentor(current);
       const output = step.state.output;
       $('consoleOutput').innerHTML = output.length ? output.map((line, i) => `<div class="console-line"><span>${String(i + 1).padStart(2, '0')}</span><code>${escapeHTML(line)}</code></div>`).join('') : '<div class="console-empty">Ожидает выполнения print()…</div>';
       $('prevBtn').disabled = current === 0;

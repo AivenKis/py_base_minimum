@@ -123,6 +123,7 @@ select:focus-visible{outline:3px solid var(--ch);outline-offset:2px}
 .ask .ht{margin-top:4px;background:var(--chb);border-radius:8px;padding:4px 8px}
 .hbw{margin-top:6px}
 #hint{padding:5px 10px;font-size:13px;min-height:32px}
+.po{font-size:14px;min-height:38px;padding:6px 10px}
 @keyframes jp{40%{transform:translateY(-14px)}}
 @media (max-width:640px){
 .w{padding:12px 10px 24px}
@@ -378,7 +379,7 @@ const MOOD=['hi','think','think','point','point','point','idea','think','ask','i
 let tw=null;
 let ext='',lastI=-1,idleT=null,qst=0,qwr=0,ri=0;
 const seen={},visits=[],hintShown={};
-const Q={3:'Сколько ссылок на этот список будет, когда мы вызовем add_element? Подумай и нажми «Вперёд».',5:'Как думаешь, увидит ли first_list изменение после append? Сначала предположи, потом проверь на следующем шаге.',8:'Сейчас будет присваивание items = [...]. Изменится ли после него список second_list?',11:'Что станет с новым списком, когда функция завершится: исчезнет или останется?',12:'Предположи, что выведут три print, а потом проверь следующими шагами.'};
+const Q={3:'Сколько ссылок на этот список будет, когда мы вызовем add_element? Выбери ответ.',5:'Как думаешь, увидит ли first_list изменение после append? Выбери ответ, а потом проверь на следующем шаге.',8:'Сейчас будет присваивание items = [...]. Изменится ли после него список second_list?',11:'Что станет с новым списком, когда функция завершится: исчезнет или останется?',12:'Что выведет print(second_list)? Выбери ответ, а потом проверь следующими шагами.'};
 const H={3:'Каждое имя, указывающее на объект, это одна ссылка. Параметр функции тоже имя.',5:'Сравни стрелки: на какой объект указывают first_list и items?',6:'Посмотри на счётчик ссылок и на янтарную ячейку нового элемента: объект тот же, а содержимое изменилось.',8:'Присваивание не меняет объект, а переклеивает ярлык.',9:'Найди, какая стрелка у items изменилась, и сравни её со second_list.',11:'Объект живёт, пока на него есть хотя бы одна ссылка. Останется ли она после выхода из функции?',12:'Мутацию видно всем, у кого есть ссылка. Перепривязку видно только в своей области имён.'};
 function coach(i){
  let r='';const d=i-lastI;
@@ -398,7 +399,27 @@ function coachUI(i){
  ext=(remark?remark+' ':'')+(q||'');
  $('ask').innerHTML=(remark?`<div class='rm'>${remark}</div>`:'')+(q?`<div class='qn'>❓ ${q}</div>`:'')+(act&&hintShown[i]?`<div class='ht'>💡 ${H[i]}</div>`:'');
  $('hint').hidden=!(H[i]&&act&&!hintShown[i]);
+ if(act&&QO[i])renderOpts(i);
  if(act)idleT=setTimeout(nudge,30000);
+}
+const QO={3:{o:['Одна','Две','Ни одной'],a:1,why:'Первая ссылка это first_list, вторая это параметр items внутри функции.'},
+5:{o:['Да, увидит','Нет, items это копия','Будет ошибка'],a:0,why:'Копии нет: items и first_list указывают на один объект, а append меняет именно его.'},
+8:{o:['Да, в нём появятся Selenium и Pytest','Нет, останется прежним','Станет пустым'],a:1,why:'Присваивание только переклеивает ярлык items. Список second_list никто не трогал.'},
+11:{o:['Исчезнет вместе с items','Останется: return отдаст на него ссылку','Превратится в None'],a:1,why:'Return вернёт ссылку, и result сохранит её. Пока ссылка есть, объект живёт.'},
+12:{o:["['JavaScript']","['JavaScript', 'QA']","['Selenium', 'Pytest', 'QA']"],a:0,why:'Список second_list не менялся. Все изменения были с новым объектом.'}};
+const pans={};
+function renderOpts(i){
+ const d=QO[i],box=document.createElement('div');
+ box.innerHTML=`<div class='opts'>${d.o.map((t,k)=>`<button class='opt po' data-k='${k}'>${esc(t)}</button>`).join('')}</div><div class='pf'></div>`;
+ $('ask').appendChild(box);
+ const pick=(k,fresh)=>{
+  box.querySelectorAll('.po').forEach((b,j)=>{b.disabled=true;if(j===d.a)b.classList.add('ok');else if(j===k)b.classList.add('no');});
+  const ok=k===d.a,rx=(ok?RY:RN)[(k+i)%4];
+  box.querySelector('.pf').innerHTML=`<div class='fb${ok?'':' bad'}'><b>${ok?'🎉':'🤔'} ${esc(rx)}</b> ${esc(d.why)}</div>`;
+  if(fresh){pans[i]=k;clearTimeout(idleT);$('mt').setAttribute('class',ok?'m-happy':'m-think');if(vmode()!=='off')speakText(rx+' '+d.why);}
+ };
+ box.querySelectorAll('.po').forEach(b=>b.onclick=()=>pick(+b.dataset.k,true));
+ if(pans[i]!=null)pick(pans[i],false);
 }
 function nudge(){
  if(playing)return;

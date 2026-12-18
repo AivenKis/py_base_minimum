@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <title>Python Memory Lab — мутация и перепривязка</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --bg-soft: #0e1423;
+      --panel: rgba(18, 26, 44, .88);
+      --panel-2: #111a2c;
+      --line: rgba(160, 179, 216, .15);
+      --text: #edf3ff;
+      --muted: #91a0bd;
+      --subtle: #64728e;
+      --cyan: #62e5d0;
+      --cyan-soft: rgba(98, 229, 208, .12);
+      --violet: #a99aff;
+      --violet-soft: rgba(169, 154, 255, .13);
+      --orange: #ffbd72;
+      --orange-soft: rgba(255, 189, 114, .13);
+      --pink: #ff8fbd;
+      --green: #9ce7a4;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--bg); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font: 15px/1.55 var(--sans);
+      background:
+        radial-gradient(900px 520px at 8% -10%, rgba(86, 116, 255, .20), transparent 62%),
+        radial-gradient(760px 480px at 100% 8%, rgba(82, 226, 205, .11), transparent 60%),
+        radial-gradient(650px 500px at 50% 110%, rgba(151, 105, 255, .12), transparent 65%),
+        var(--bg);
+    }
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    .app { width: min(1480px, 100%); margin: 0 auto; padding: 28px clamp(14px, 3vw, 38px) 56px; }
+    .topline { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:26px; }
+    .brand { display:flex; align-items:center; gap:11px; color:#dce7ff; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .brand-mark { width:34px; height:34px; display:grid; place-items:center; border-radius:11px; color:#08131c; background:linear-gradient(135deg,var(--cyan),#99a6ff); box-shadow:0 6px 24px rgba(98,229,208,.18); font-size:16px; }
+    .top-actions { display:flex; align-items:center; gap:9px; }
+    .status { display:flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.025); color:var(--muted); font-size:12px; }
+    .status-dot { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 12px var(--green); }
+    .theme-btn { width:36px; height:36px; display:grid; place-items:center; border:1px solid var(--line); border-radius:11px; background:rgba(255,255,255,.04); color:var(--text); cursor:pointer; }
+    .hero { display:grid; grid-template-columns:1fr auto; align-items:end; gap:24px; margin-bottom:24px; }
+    .eyebrow { color:var(--cyan); font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; margin-bottom:10px; }
+    h1 { margin:0; max-width:900px; font-size:clamp(30px,5vw,54px); line-height:1.04; letter-spacing:-.045em; font-weight:850; }
+    h1 .accent { color:transparent; background:linear-gradient(90deg,var(--cyan),#a9a0ff 65%,#ffb87a); -webkit-background-clip:text; background-clip:text; }
+    .hero-copy { max-width:760px; margin:14px 0 0; color:var(--muted); font-size:clamp(14px,1.5vw,16px); }
+    .hero-side { display:flex; flex-direction:column; align-items:flex-end; gap:10px; padding-bottom:4px; }
+    .topic-pills { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:7px; }
+    .topic-pill { padding:7px 10px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.035); color:#c7d4ee; font-size:11px; white-space:nowrap; }
+    .topic-pill.cyan { border-color:rgba(98,229,208,.25); color:var(--cyan); background:var(--cyan-soft); }
+    .topic-pill.violet { border-color:rgba(169,154,255,.25); color:var(--violet); background:var(--violet-soft); }
+    .workspace { display:grid; grid-template-columns:minmax(330px,.82fr) minmax(0,1.38fr); gap:16px; align-items:stretch; }
+    .panel { min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:19px; background:linear-gradient(155deg,rgba(23,33,55,.94),rgba(12,18,32,.96)); box-shadow:var(--shadow); }
+    .panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 18px; border-bottom:1px solid var(--line); background:rgba(255,255,255,.018); }
+    .panel-title { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:800; letter-spacing:.02em; }
+    .section-no { display:grid; place-items:center; width:27px; height:27px; border-radius:8px; color:var(--cyan); background:var(--cyan-soft); font:700 11px var(--mono); }
+    .panel-note { color:var(--subtle); font-size:11px; }
+    .code-area { padding:13px 10px 15px; }
+    .code-top { display:flex; align-items:center; gap:6px; padding:0 9px 12px; color:var(--subtle); font:11px var(--mono); }
+    .window-dot { width:7px; height:7px; border-radius:50%; background:#ff7f87; }
+    .window-dot:nth-child(2) { background:#ffc36f; }
+    .window-dot:nth-child(3) { background:#80d9a1; }
+    .file-name { margin-left:7px; }
+    .code { overflow-x:auto; padding:6px 0 8px; border:1px solid rgba(255,255,255,.055); border-radius:12px; background:#090f1d; font:12px/1.9 var(--mono); scrollbar-width:thin; scrollbar-color:#34415d transparent; }
+    .code-line { display:flex; min-width:max-content; padding:1px 14px 1px 0; color:#d5def2; border-left:3px solid transparent; transition:background .22s,border-color .22s; white-space:pre; }
+    .code-line.active { color:#fff; border-left-color:var(--orange); background:linear-gradient(90deg,rgba(255,189,114,.17),rgba(255,189,114,.035)); }
+    .line-no { display:inline-block; width:39px; padding-right:13px; color:#52617d; text-align:right; user-select:none; }
+    .code-line.active .line-no { color:var(--orange); }
+    .kw { color:#c4a8ff; }
+    .fn { color:#7fddf2; }
+    .str { color:#b4e6a5; }
+    .var { color:#f2d18a; }
+    .op { color:#ff9eae; }
+    .code-hint { display:flex; align-items:flex-start; gap:9px; margin:13px 4px 0; color:var(--muted); font-size:12px; }
+    .hint-icon { flex:none; color:var(--orange); }
+
+    .memory-panel { display:flex; flex-direction:column; }
+    .memory-legend { display:flex; flex-wrap:wrap; align-items:center; gap:13px; padding:11px 18px 0; color:var(--muted); font-size:11px; }
+    .legend-item { display:flex; align-items:center; gap:7px; }
+    .legend-swatch { width:9px; height:9px; border-radius:3px; }
+    .legend-swatch.name { background:var(--cyan); }
+    .legend-swatch.object { background:var(--violet); }
+    .legend-swatch.local { background:var(--orange); }
+    .memory-scroll { overflow-x:auto; padding:13px 15px 3px; scrollbar-width:thin; scrollbar-color:#34415d transparent; }
+    .memory-canvas { position:relative; min-width:690px; min-height:422px; }
+    .memory-grid { position:relative; z-index:2; display:grid; grid-template-columns:164px minmax(240px,1fr) 164px; gap:0 34px; min-height:422px; }
+    .memory-column { min-width:0; }
+    .column-title { display:flex; align-items:center; justify-content:center; gap:7px; height:30px; margin-bottom:8px; color:#aab8d2; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .column-title .tiny-icon { color:var(--subtle); font-size:13px; }
+    .nodes { display:flex; flex-direction:column; gap:8px; }
+    .node-row { height:64px; display:flex; align-items:center; }
+    .name-node { position:relative; width:100%; min-height:48px; display:flex; align-items:center; justify-content:center; padding:8px 7px; border:1px solid rgba(98,229,208,.33); border-radius:11px; background:linear-gradient(140deg,rgba(98,229,208,.14),rgba(98,229,208,.055)); color:#8ef0df; font:700 11px var(--mono); text-align:center; box-shadow:inset 0 1px rgba(255,255,255,.04); transition:opacity .25s,transform .25s,border-color .25s,box-shadow .25s; }
+    .name-node.ghost { opacity:.16; border-style:dashed; background:transparent; box-shadow:none; }
+    .name-node.changed { border-color:var(--orange); box-shadow:0 0 0 3px rgba(255,189,114,.09),0 0 22px rgba(255,189,114,.10); transform:translateX(2px); }
+    .object-node { position:relative; width:100%; min-height:55px; padding:7px 10px; border:1px solid rgba(169,154,255,.30); border-radius:12px; background:linear-gradient(140deg,rgba(169,154,255,.13),rgba(169,154,255,.045)); transition:opacity .25s,transform .25s,border-color .25s,box-shadow .25s; }
+    .object-node.ghost { opacity:.13; border-style:dashed; background:transparent; }
+    .object-node.changed { border-color:var(--orange); box-shadow:0 0 0 3px rgba(255,189,114,.09),0 0 25px rgba(255,189,114,.10); transform:scale(1.012); }
+    .object-top { display:flex; justify-content:space-between; align-items:center; gap:8px; color:#b9afff; font:10px var(--mono); }
+    .object-tag { color:var(--subtle); font:9px var(--sans); }
+    .object-items { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+    .item-chip { display:inline-flex; padding:3px 6px; border:1px solid rgba(169,154,255,.25); border-radius:6px; background:rgba(9,14,27,.56); color:#e7e2ff; font:10px var(--mono); }
+    .item-chip.new { border-color:rgba(255,189,114,.55); background:var(--orange-soft); color:#ffd09a; animation:pop .4s ease both; }
+    .ref-count { margin-top:5px; color:#71809e; font-size:9px; }
+    .empty-label { color:#65728c; font-size:10px; text-align:center; }
+    .local-frame { margin-top:12px; padding:10px; border:1px solid rgba(255,189,114,.34); border-radius:14px; background:linear-gradient(145deg,rgba(255,189,114,.095),rgba(255,189,114,.025)); transition:opacity .25s,border-color .25s,box-shadow .25s; }
+    .local-frame.ghost { opacity:.28; border-style:dashed; }
+    .frame-head { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:10px; color:#ffc98f; font-size:10px; font-weight:800; }
+    .frame-status { color:#9b846c; font-size:9px; font-weight:500; }
+    .local-name { min-height:45px; display:grid; place-items:center; padding:6px; border:1px solid rgba(255,189,114,.4); border-radius:9px; background:rgba(255,189,114,.10); color:#ffd19e; font:700 12px var(--mono); transition:all .22s; }
+    .local-name.ghost { opacity:.22; border-style:dashed; }
+    .frame-caption { margin-top:8px; color:#a18a70; font-size:9px; text-align:center; }
+    .arrow-layer { position:absolute; inset:0; z-index:3; width:100%; height:100%; overflow:visible; pointer-events:none; }
+    .arrow-layer path { fill:none; stroke-width:2.2; stroke-linecap:round; opacity:.9; stroke-dasharray:6 5; animation:flow 1.1s linear infinite; }
+    .arrow-layer path.global-arrow { stroke:var(--cyan); }
+    .arrow-layer path.local-arrow { stroke:var(--orange); }
+    .arrow-layer path.changed-arrow { stroke:var(--orange); stroke-width:2.8; }
+    .memory-foot { display:flex; justify-content:space-between; gap:12px; margin:4px 18px 16px; padding-top:11px; border-top:1px solid rgba(255,255,255,.06); color:var(--subtle); font-size:10px; }
+    .memory-foot strong { color:#b8c5df; font-weight:700; }
+
+    .control-panel { display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center; margin-top:16px; padding:13px 15px; border:1px solid var(--line); border-radius:17px; background:rgba(16,24,41,.78); box-shadow:var(--shadow); }
+    .control-buttons { display:flex; align-items:center; gap:7px; }
+    .control-btn { display:grid; place-items:center; min-width:39px; height:39px; padding:0 12px; border:1px solid var(--line); border-radius:11px; background:rgba(255,255,255,.045); color:#d6e0f5; cursor:pointer; transition:transform .15s,background .15s,border-color .15s; }
+    .control-btn:hover { background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.22); }
+    .control-btn:active { transform:scale(.96); }
+    .control-btn.primary { min-width:112px; border-color:rgba(98,229,208,.32); background:linear-gradient(110deg,rgba(98,229,208,.19),rgba(133,151,255,.18)); color:#a8f4e8; font-weight:800; }
+    .control-btn:disabled { opacity:.35; cursor:not-allowed; }
+    .timeline { min-width:100px; }
+    .timeline-top { display:flex; justify-content:space-between; gap:12px; margin-bottom:7px; color:var(--muted); font-size:11px; }
+    .timeline-top strong { color:#e6eeff; font:700 11px var(--mono); }
+    input[type="range"] { display:block; width:100%; height:5px; margin:0; border-radius:999px; accent-color:var(--cyan); cursor:pointer; }
+    .settings { display:flex; align-items:center; gap:9px; color:var(--muted); font-size:11px; white-space:nowrap; }
+    select { padding:8px 9px; border:1px solid var(--line); border-radius:9px; outline:none; background:#111a2b; color:var(--text); font-size:11px; }
+    select:focus-visible,button:focus-visible,input:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+    .explanation { display:grid; grid-template-columns:minmax(0,1fr) 250px; gap:15px; margin-top:16px; }
+    .explain-main, .explain-side { border:1px solid var(--line); border-radius:17px; background:linear-gradient(145deg,rgba(18,27,46,.92),rgba(12,18,31,.94)); box-shadow:var(--shadow); }
+    .explain-main { padding:19px 21px; }
+    .step-kicker { display:flex; align-items:center; gap:8px; margin-bottom:8px; color:var(--cyan); font-size:10px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    .step-kicker::before { content:""; width:17px; height:1px; background:var(--cyan); }
+    .explain-main h2 { margin:0 0 8px; font-size:clamp(19px,2.4vw,25px); line-height:1.2; letter-spacing:-.025em; }
+    .explain-main p { max-width:900px; margin:0; color:#aebbd3; font-size:14px; }
+    .takeaway { display:flex; align-items:flex-start; gap:10px; margin-top:14px; padding:10px 12px; border:1px solid rgba(98,229,208,.18); border-radius:11px; background:var(--cyan-soft); color:#c9f8ef; font-size:12px; }
+    .takeaway-icon { color:var(--cyan); font-size:15px; line-height:1.2; }
+    .explain-side { display:flex; flex-direction:column; justify-content:center; padding:17px; }
+    .side-label { margin-bottom:7px; color:var(--subtle); font-size:10px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    .side-value { color:#e6edff; font-size:13px; font-weight:700; }
+    .side-value code { color:var(--orange); font:700 12px var(--mono); }
+    .side-detail { margin-top:6px; color:var(--muted); font-size:11px; }
+
+    .bottom-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:18px; }
+    .concept-card { padding:17px; border:1px solid var(--line); border-radius:16px; background:rgba(16,24,41,.72); }
+    .concept-top { display:flex; align-items:center; gap:9px; margin-bottom:8px; }
+    .concept-icon { display:grid; place-items:center; width:28px; height:28px; border-radius:9px; font-size:13px; }
+    .concept-icon.mutation { color:var(--cyan); background:var(--cyan-soft); }
+    .concept-icon.rebind { color:var(--orange); background:var(--orange-soft); }
+    .concept-icon.output { color:var(--violet); background:var(--violet-soft); }
+    .concept-card h3 { margin:0; font-size:13px; }
+    .concept-card p { margin:0; color:var(--muted); font-size:12px; }
+    .concept-card code { color:#e5dcff; font:11px var(--mono); }
+    .footer-note { margin-top:17px; color:#687692; font-size:10px; text-align:center; }
+    .footer-note strong { color:#9aa8c3; }
+    @keyframes flow { to { stroke-dashoffset:-22; } }
+    @keyframes pop { 0% { transform:scale(.72); opacity:.2; } 100% { transform:scale(1); opacity:1; } }
+    @media (max-width:1100px) {
+      .workspace { grid-template-columns:minmax(300px,.78fr) minmax(0,1.22fr); }
+      .memory-grid { grid-template-columns:145px minmax(220px,1fr) 145px; gap:0 23px; }
+      .control-panel { grid-template-columns:auto 1fr; }
+      .settings { grid-column:1 / -1; justify-content:flex-end; }
+    }
+    @media (max-width:820px) {
+      .hero { grid-template-columns:1fr; }
+      .hero-side { align-items:flex-start; }
+      .topic-pills { justify-content:flex-start; }
+      .workspace { grid-template-columns:1fr; }
+      .explanation { grid-template-columns:1fr; }
+      .explain-side { min-height:auto; }
+    }
+    @media (max-width:560px) {
+      .app { padding:18px 11px 36px; }
+      .topline { margin-bottom:21px; }
+      .status { display:none; }
+      .brand { font-size:10px; }
+      h1 { font-size:34px; }
+      .panel { border-radius:15px; }
+      .panel-head { padding:13px 14px; }
+      .control-panel { grid-template-columns:1fr; gap:12px; padding:12px; }
+      .control-buttons { justify-content:space-between; }
+      .control-btn.primary { flex:1; }
+      .settings { grid-column:auto; justify-content:space-between; }
+      .explain-main { padding:16px; }
+      .bottom-grid { grid-template-columns:1fr; }
+      .memory-foot { flex-direction:column; gap:4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+    /* Светлая тема включается кнопкой в шапке. */
+    body.light {
+      color-scheme:light;
+      --bg:#edf2fa; --panel:rgba(255,255,255,.9); --panel-2:#fff; --line:rgba(45,63,97,.14);
+      --text:#19243a; --muted:#60708f; --subtle:#8996ae; --shadow:0 20px 55px rgba(36,52,84,.10);
+      background:radial-gradient(800px 460px at 0% 0%,rgba(111,137,255,.13),transparent 65%),radial-gradient(700px 420px at 100% 0%,rgba(66,196,177,.12),transparent 60%),#edf2fa;
+    }
+    body.light .panel, body.light .explain-main, body.light .explain-side, body.light .concept-card, body.light .control-panel { background:rgba(255,255,255,.88); }
+    body.light .panel-head { background:rgba(39,59,96,.025); }
+    body.light .brand { color:#354565; }
+    body.light .topic-pill { color:#52617d; background:rgba(32,54,94,.035); }
+    body.light .code { background:#172238; }
+    body.light .code-hint, body.light .explain-main p, body.light .concept-card p, body.light .side-detail { color:#5f6e8b; }
+    body.light .memory-foot strong, body.light .side-value, body.light .explain-main h2 { color:#22304b; }
+    body.light .memory-grid .column-title { color:#62718d; }
+    body.light select { background:#fff; color:#23314c; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topline">
+      <div class="brand"><span class="brand-mark">{ }</span><span>Interactive learning / Python</span></div>
+      <div class="top-actions">
+        <div class="status"><span class="status-dot"></span> Учебная симуляция памяти</div>
+        <button class="theme-btn" id="themeBtn" type="button" title="Переключить тему" aria-label="Переключить тему">☼</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Python Memory Lab · 01</div>
+        <h1>Что происходит<br>в <span class="accent">памяти Python?</span></h1>
+        <p class="hero-copy">Разберём на живой схеме, почему изменение списка внутри функции видно снаружи, а перепривязка локальной переменной — нет. Запускай шаги и наблюдай, как меняются ссылки и объекты.</p>
+      </div>
+      <div class="hero-side">
+        <div class="topic-pills">
+          <span class="topic-pill cyan">● Мутация</span>
+          <span class="topic-pill violet">● Объекты и ссылки</span>
+          <span class="topic-pill">● Область видимости</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Интерактивная визуализация">
+      <section class="panel code-panel">
+        <div class="panel-head">
+          <div class="panel-title"><span class="section-no">01</span> Выполнение кода</div>
+          <span class="panel-note">main.py</span>
+        </div>
+        <div class="code-area">
+          <div class="code-top"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span><span class="file-name">memory_example.py</span></div>
+          <div class="code" id="code" aria-label="Исходный код Python"></div>
+          <div class="code-hint"><span class="hint-icon">✦</span><span>Текущая строка подсвечивается автоматически. Листай шаги, чтобы увидеть, как её выполнение отражается на схеме памяти.</span></div>
+        </div>
+      </section>
+
+      <section class="panel memory-panel">
+        <div class="panel-head">
+          <div class="panel-title"><span class="section-no">02</span> Карта памяти</div>
+          <span class="panel-note">схема объектов и ссылок</span>
+        </div>
+        <div class="memory-legend">
+          <span class="legend-item"><i class="legend-swatch name"></i>Имена</span>
+          <span class="legend-item"><i class="legend-swatch object"></i>Объекты</span>
+          <span class="legend-item"><i class="legend-swatch local"></i>Локальная область</span>
+        </div>
+        <div class="memory-scroll" id="memoryScroll">
+          <div class="memory-canvas" id="memoryCanvas">
+            <div class="memory-grid">
+              <div class="memory-column">
+                <div class="column-title"><span class="tiny-icon">⌗</span> Имена программы</div>
+                <div class="nodes" id="globalNodes"></div>
+              </div>
+              <div class="memory-column">
+                <div class="column-title"><span class="tiny-icon">▦</span> Куча · heap</div>
+                <div class="nodes" id="heapNodes"></div>
+              </div>
+              <div class="memory-column">
+                <div class="column-title"><span class="tiny-icon">▤</span> Стек · frame</div>
+                <div class="local-frame ghost" id="localFrame">
+                  <div class="frame-head"><span id="frameTitle">Вызова нет</span><span class="frame-status" id="frameStatus">inactive</span></div>
+                  <div class="local-name ghost" id="localItems">items</div>
+                  <div class="frame-caption" id="frameCaption">локальная переменная функции</div>
+                </div>
+              </div>
+            </div>
+            <svg class="arrow-layer" id="arrowLayer" aria-hidden="true">
+              <defs>
+                <marker id="arrowCyan" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#62e5d0"></path></marker>
+                <marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ffbd72"></path></marker>
+              </defs>
+              <g id="arrowPaths"></g>
+            </svg>
+          </div>
+        </div>
+        <div class="memory-foot"><span>Подпись <strong>ссылок в схеме</strong> показывает, сколько имён сейчас ведут к объекту.</span><span>ID объектов условные, не реальные адреса памяти.</span></div>
+      </section>
+    </section>
+
+    <section class="control-panel" aria-label="Управление шагами">
+      <div class="control-buttons">
+        <button class="control-btn" id="restartBtn" type="button" title="Сначала" aria-label="Сначала">↺</button>
+        <button class="control-btn" id="prevBtn" type="button" title="Назад" aria-label="Назад">←</button>
+        <button class="control-btn primary" id="playBtn" type="button">▶ Играть</button>
+        <button class="control-btn" id="nextBtn" type="button" title="Вперёд" aria-label="Вперёд">→</button>
+      </div>
+      <div class="timeline">
+        <div class="timeline-top"><span id="stepLabel">Шаг 1 из 16</span><strong id="stepPercent">0%</strong></div>
+        <input type="range" id="stepRange" min="0" max="15" value="0" step="1" aria-label="Выбрать шаг выполнения">
+      </div>
+      <div class="settings"><label for="speedSelect">Скорость</label><select id="speedSelect"><option value="5200">0.75× · медленно</option><option value="3800" selected>1× · обычно</option><option value="2300">1.5× · быстро</option><option value="1200">2× · очень быстро</option></select></div>
+    </section>
+
+    <section class="explanation" aria-live="polite">
+      <article class="explain-main">
+        <div class="step-kicker" id="stepKicker">Этап 01 · Подготовка</div>
+        <h2 id="stepTitle">Программа ещё не запущена</h2>
+        <p id="stepDescription">Слева будет подсвечиваться выполняемая строка кода, справа — появляться имена и объекты. Начнём с определения функций, а затем создадим два списка.</p>
+        <div class="takeaway"><span class="takeaway-icon">✧</span><span id="stepTakeaway">Главная идея: имя переменной — это не сам объект, а ссылка на него.</span></div>
+      </article>
+      <aside class="explain-side">
+        <div class="side-label">На что смотреть</div>
+        <div class="side-value" id="focusValue">Имена → объекты</div>
+        <div class="side-detail" id="focusDetail">Следи за стрелками: они показывают, на какой объект ссылается каждое имя.</div>
+      </aside>
+    </section>
+
+    <section class="bottom-grid" aria-label="Ключевые понятия">
+      <article class="concept-card">
+        <div class="concept-top"><span class="concept-icon mutation">↗</span><h3>Мутация объекта</h3></div>
+        <p><code>items.append("Python")</code> меняет уже существующий список. Все имена, которые ссылаются на него, увидят обновлённое содержимое.</p>
+      </article>
+      <article class="concept-card">
+        <div class="concept-top"><span class="concept-icon rebind">⇄</span><h3>Перепривязка имени</h3></div>
+        <p><code>items = [...]</code> создаёт новый список и направляет локальное имя <code>items</code> на него. Имя <code>second_list</code> остаётся на старом объекте.</p>
+      </article>
+      <article class="concept-card">
+        <div class="concept-top"><span class="concept-icon output">✓</span><h3>Возврат результата</h3></div>
+        <p><code>return items</code> возвращает ссылку на новый объект. После этого имя <code>result</code> сохраняет эту ссылку за пределами функции.</p>
+      </article>
+    </section>
+    <p class="footer-note"><strong>Важно:</strong> это учебная модель. CPython использует более сложные внутренние структуры; условные ID и счётчики здесь нужны, чтобы наглядно объяснить принцип ссылок.</p>
+  </main>
+
+  <script>
+    'use strict';
+
+    const CODE = [
+      'def add_element(items):',
+      '    items.append("Python")',
+      '',
+      'def replace_element(items):',
+      '    items = ["Selenium", "Pytest"]',
+      '    items.append("QA")',
+      '    return items',
+      '',
+      'first_list = ["Java"]',
+      'second_list = ["JavaScript"]',
+      '',
+      'add_element(first_list)',
+      'result = replace_element(second_list)',
+      '',
+      'print(first_list)',
+      'print(second_list)',
+      'print(result)'
+    ];
+
+    const GLOBALS = ['add_element', 'replace_element', 'first_list', 'second_list', 'result'];
+    const OBJECTS = ['F1', 'F2', 'L1', 'L2', 'L3'];
+    const OBJECT_IDS = { F1: 'FUNC·01', F2: 'FUNC·02', L1: 'LIST·01', L2: 'LIST·02', L3: 'LIST·03' };
+    const steps = [];
+    let state = { globals: {}, local: null, heap: {}, output: [] };
+
+    function clone(value) { return JSON.parse(JSON.stringify(value)); }
+    function addStep(line, title, description, takeaway, focus, focusDetail, mutate) {
+      if (mutate) mutate(state);
+      steps.push({ line, title, description, takeaway, focus, focusDetail, state: clone(state) });
+    }
+
+    addStep(null, 'Программа ещё не запущена',
+      'Сейчас память условно пустая. По мере выполнения кода здесь будут появляться имена переменных, объекты и локальная область вызванной функции.',
+      'Главная идея: имя переменной — это не сам объект, а ссылка на него.', 'Вся схема', 'Сначала появятся объекты-функции, затем два независимых списка.');
+    addStep(1, 'Определяем add_element()',
+      'Python создаёт объект-функцию и связывает с ним глобальное имя add_element. Важно: тело функции пока не выполняется. Команда def только создаёт функцию и сохраняет её под этим именем.',
+      'Даже функция — объект. Имя add_element ссылается на объект функции.', 'add_element → FUNC·01', 'В куче появился первый объект — функция.',
+      s => { s.globals.add_element = 'F1'; s.heap.F1 = { name: 'add_element' }; });
+    addStep(4, 'Определяем replace_element()',
+      'Аналогично создаётся второй объект-функция. Пока ни append(), ни присваивание внутри этой функции не выполнялись.',
+      'Определение функции и вызов функции — разные события.', 'replace_element → FUNC·02', 'Обе функции существуют, но локальных переменных items пока нет.',
+      s => { s.globals.replace_element = 'F2'; s.heap.F2 = { name: 'replace_element' }; });
+    addStep(9, 'Создаём first_list',
+      'Справа от знака равенства Python создаёт новый список ["Java"]. Затем имя first_list начинает ссылаться на этот объект.',
+      'Сначала появляется объект списка, затем имя связывается с ним.', 'first_list → LIST·01', 'У объекта LIST·01 сейчас одна ссылка — first_list.',
+      s => { s.globals.first_list = 'L1'; s.heap.L1 = ['Java']; });
+    addStep(10, 'Создаём second_list',
+      'Создаётся ещё один отдельный объект списка ["JavaScript"]. Он не связан с first_list: это другой объект в памяти.',
+      'Одинаковый тип данных не означает, что это один и тот же объект.', 'second_list → LIST·02', 'Сейчас в куче два независимых списка.',
+      s => { s.globals.second_list = 'L2'; s.heap.L2 = ['JavaScript']; });
+    addStep(12, 'Вызываем add_element(first_list)',
+      'При вызове функции локальный параметр items получает ссылку на тот же объект, на который указывает first_list. Python не создаёт копию списка. Теперь к одному объекту ведут два имени: first_list и items.',
+      'Передача списка в функцию не копирует его автоматически.', 'first_list и items → LIST·01', 'Счётчик ссылок в нашей схеме увеличился с 1 до 2.',
+      s => { s.local = { fn: 'add_element', target: 'L1' }; });
+    addStep(2, 'Выполняется items.append("Python")',
+      'Метод append() добавляет элемент в сам существующий список LIST·01. Поскольку first_list и items ссылаются на один объект, изменение видно через оба имени.',
+      'Мутация меняет объект. Все ссылки на этот объект ведут к обновлённому содержимому.', 'LIST·01 изменён', 'Элемент Python добавлен в тот же список, на который указывает first_list.',
+      s => { s.heap.L1.push('Python'); });
+    addStep(null, 'Функция add_element() завершилась',
+      'Функция не содержит return, поэтому результат её вызова — None. Локальная область функции исчезает, а имя items больше не существует. Но список остаётся: на него продолжает ссылаться first_list.',
+      'Завершение функции удаляет её локальное имя, но не объект, если на него ещё есть ссылки.', 'first_list → LIST·01', 'После выхода из функции у списка снова одна ссылка.',
+      s => { s.local = null; });
+    addStep(13, 'Вызываем replace_element(second_list)',
+      'Теперь параметр items получает ссылку на объект ["JavaScript"]. В начале функции items и second_list ведут к одному и тому же списку LIST·02.',
+      'Параметр функции — новое локальное имя для переданного объекта.', 'second_list и items → LIST·02', 'Старый список пока имеет две ссылки.',
+      s => { s.local = { fn: 'replace_element', target: 'L2' }; });
+    addStep(5, 'Выполняется items = ["Selenium", "Pytest"]',
+      'Это ключевой момент. Создаётся новый объект LIST·03, а локальное имя items перепривязывается к нему. Объект LIST·02 не изменяется: имя second_list по-прежнему указывает на ["JavaScript"].',
+      'Перепривязка меняет направление локального имени, а не содержимое старого объекта.', 'items → LIST·03', 'second_list остаётся связанным с LIST·02. Новый объект пока доступен через локальное имя items.',
+      s => { s.heap.L3 = ['Selenium', 'Pytest']; s.local.target = 'L3'; });
+    addStep(6, 'Выполняется items.append("QA")',
+      'Теперь items указывает на новый список LIST·03. Поэтому append("QA") изменяет именно его. Исходный объект LIST·02 с содержимым ["JavaScript"] не затрагивается.',
+      'После перепривязки мутация затрагивает уже новый объект.', 'LIST·03 изменён', 'К новому списку добавлен QA; second_list всё ещё ведёт к LIST·02.',
+      s => { s.heap.L3.push('QA'); });
+    addStep(7, 'Выполняется return items',
+      'Функция возвращает ссылку на объект LIST·03. Это не копия списка: наружу передаётся возможность обратиться к тому же самому объекту.',
+      'return возвращает объектное значение — здесь это ссылка на список LIST·03.', 'Из функции возвращается LIST·03', 'Следующая строка сохранит возвращённую ссылку под именем result.');
+    addStep(13, 'Сохраняем результат в result',
+      'Возвращённая ссылка присваивается глобальному имени result. Функция завершается, локальное имя items исчезает, но объект LIST·03 остаётся в памяти, потому что на него теперь ссылается result.',
+      'Объект переживает завершение функции, потому что result сохранил ссылку на него.', 'result → LIST·03', 'У нового списка одна ссылка снаружи функции — result.',
+      s => { s.local = null; s.globals.result = 'L3'; });
+    addStep(15, 'Выводим first_list',
+      'first_list показывает ["Java", "Python"]. Это результат мутации, которая произошла внутри add_element().',
+      'Изменение общего объекта видно за пределами функции.', 'first_list = ["Java", "Python"]', 'Проверяем эффект мутации.',
+      s => { s.output.push("['Java', 'Python']"); });
+    addStep(16, 'Выводим second_list',
+      'second_list по-прежнему показывает ["JavaScript"]. В replace_element() локальное имя items перепривязали, но сам объект, на который указывает second_list, не меняли.',
+      'Перепривязка локального имени не меняет связь другого имени с прежним объектом.', 'second_list = ["JavaScript"]', 'Проверяем, что исходный объект не изменился.',
+      s => { s.output.push("['JavaScript']"); });
+    addStep(17, 'Выводим result',
+      'result показывает ["Selenium", "Pytest", "QA"]. Это новый объект, созданный внутри replace_element(), изменённый через append() и возвращённый наружу.',
+      'Итог: first_list изменился через мутацию, second_list остался прежним, result получил новый список.', 'result = ["Selenium", "Pytest", "QA"]', 'Все три результата соответствуют разным историям работы со ссылками.',
+      s => { s.output.push("['Selenium', 'Pytest', 'QA']"); });
+
+    const $ = id => document.getElementById(id);
+    const codeEl = $('code');
+    const globalNodes = $('globalNodes');
+    const heapNodes = $('heapNodes');
+    const canvas = $('memoryCanvas');
+    let current = 0;
+    let timer = null;
+
+    function escapeHTML(value) {
+      return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    }
+    function highlight(line) {
+      let out = escapeHTML(line);
+      out = out.replace(/("[^"]*")/g, '<span class="str">$1</span>');
+      out = out.replace(/\b(def|return)\b/g, '<span class="kw">$1</span>');
+      out = out.replace(/\b(append|print)\b/g, '<span class="fn">$1</span>');
+      out = out.replace(/\b(first_list|second_list|result|items)\b/g, '<span class="var">$1</span>');
+      return out || '&nbsp;';
+    }
+    codeEl.innerHTML = CODE.map((line, index) => `<div class="code-line" id="line-${index + 1}"><span class="line-no">${String(index + 1).padStart(2, '0')}</span><span>${highlight(line)}</span></div>`).join('');
+
+    function buildNodes() {
+      globalNodes.innerHTML = GLOBALS.map(name => `<div class="node-row"><div class="name-node ghost" id="global-${name}" data-global="${name}">${name}</div></div>`).join('');
+      heapNodes.innerHTML = OBJECTS.map(id => `<div class="node-row"><div class="object-node ghost" id="heap-${id}"></div></div>`).join('');
+    }
+    buildNodes();
+
+    function countRefs(snapshot, objectId) {
+      let count = 0;
+      for (const value of Object.values(snapshot.globals)) if (value === objectId) count++;
+      if (snapshot.local && snapshot.local.target === objectId) count++;
+      return count;
+    }
+    function renderObjects(snapshot, previous) {
+      const arrows = [];
+      GLOBALS.forEach(name => {
+        const node = $(`global-${name}`);
+        const objectId = snapshot.globals[name];
+        const oldObjectId = previous.globals[name];
+        const visible = Boolean(objectId);
+        node.classList.toggle('ghost', !visible);
+        node.classList.toggle('changed', visible && objectId !== oldObjectId);
+        if (visible) arrows.push({ from: node, to: objectId, kind: 'global', changed: objectId !== oldObjectId });
+      });
+
+      OBJECTS.forEach(id => {
+        const node = $(`heap-${id}`);
+        const value = snapshot.heap[id];
+        const oldValue = previous.heap[id];
+        node.classList.remove('changed');
+        if (!value) {
+          node.className = 'object-node ghost';
+          node.innerHTML = '<div class="empty-label">объект ещё не создан</div>';
+          return;
+        }
+        const isChanged = JSON.stringify(value) !== JSON.stringify(oldValue);
+        node.className = `object-node${isChanged ? ' changed' : ''}`;
+        const refs = countRefs(snapshot, id);
+        if (Array.isArray(value)) {
+          const oldLength = Array.isArray(oldValue) ? oldValue.length : 0;
+          node.innerHTML = `<div class="object-top"><span>${OBJECT_IDS[id]}</span><span class="object-tag">list · mutable</span></div><div class="object-items">${value.map((item, index) => `<span class="item-chip${index >= oldLength && oldValue ? ' new' : ''}">'${escapeHTML(item)}'</span>`).join('')}</div><div class="ref-count">ссылок в схеме: ${refs}</div>`;
+        } else {
+          node.innerHTML = `<div class="object-top"><span>${OBJECT_IDS[id]}</span><span class="object-tag">function</span></div><div class="object-items"><span class="item-chip">${escapeHTML(value.name)}()</span></div><div class="ref-count">ссылок в схеме: ${refs}</div>`;
+        }
+      });
+
+      const frame = $('localFrame');
+      const localNode = $('localItems');
+      const active = Boolean(snapshot.local);
+      frame.classList.toggle('ghost', !active);
+      localNode.classList.toggle('ghost', !active);
+      $('frameTitle').textContent = active ? `Вызов ${snapshot.local.fn}()` : 'Вызова нет';
+      $('frameStatus').textContent = active ? 'ACTIVE' : 'INACTIVE';
+      $('frameCaption').textContent = active ? `items → ${OBJECT_IDS[snapshot.local.target]}` : 'локальная переменная функции';
+      localNode.classList.toggle('changed', active && (!previous.local || previous.local.target !== snapshot.local.target || previous.local.fn !== snapshot.local.fn));
+      if (active) arrows.push({ from: localNode, to: snapshot.local.target, kind: 'local', changed: !previous.local || previous.local.target !== snapshot.local.target });
+      drawArrows(arrows);
+    }
+
+    function drawArrows(arrows) {
+      const svg = $('arrowLayer');
+      const group = $('arrowPaths');
+      group.innerHTML = '';
+      const rect = canvas.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${canvas.scrollWidth} ${canvas.scrollHeight}`);
+      svg.setAttribute('width', canvas.scrollWidth);
+      svg.setAttribute('height', canvas.scrollHeight);
+      arrows.forEach((arrow, index) => {
+        const from = arrow.from.getBoundingClientRect();
+        const to = $(`heap-${arrow.to}`).getBoundingClientRect();
+        const local = arrow.kind === 'local';
+        const x1 = (local ? from.left : from.right) - rect.left + canvas.scrollLeft;
+        const y1 = from.top + from.height / 2 - rect.top + canvas.scrollTop;
+        const x2 = (local ? to.right : to.left) - rect.left + canvas.scrollLeft;
+        const y2 = to.top + to.height / 2 - rect.top + canvas.scrollTop;
+        const bend = local ? -1 : 1;
+        const dx = Math.max(28, Math.abs(x2 - x1) * .46);
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', `M ${x1} ${y1} C ${x1 + dx * bend} ${y1}, ${x2 - dx * bend} ${y2}, ${x2} ${y2}`);
+        path.setAttribute('class', `${local ? 'local-arrow' : 'global-arrow'}${arrow.changed ? ' changed-arrow' : ''}`);
+        path.setAttribute('marker-end', local || arrow.changed ? 'url(#arrowOrange)' : 'url(#arrowCyan)');
+        path.style.animationDelay = `${index * .08}s`;
+        group.appendChild(path);
+      });
+    }
+
+    function render(index) {
+      current = Math.max(0, Math.min(steps.length - 1, index));
+      const step = steps[current];
+      const previous = current > 0 ? steps[current - 1].state : { globals: {}, local: null, heap: {}, output: [] };
+      $('stepRange').value = String(current);
+      $('stepLabel').textContent = `Шаг ${current + 1} из ${steps.length}`;
+      $('stepPercent').textContent = `${Math.round((current / (steps.length - 1)) * 100)}%`;
+      document.querySelectorAll('.code-line').forEach(line => line.classList.remove('active'));
+      if (step.line) $(`line-${step.line}`).classList.add('active');
+      renderObjects(step.state, previous);
+      $('stepKicker').textContent = `Этап ${String(current + 1).padStart(2, '0')} · ${current < 3 ? 'Подготовка' : current < 8 ? 'Мутация' : current < 13 ? 'Перепривязка' : 'Проверка результата'}`;
+      $('stepTitle').textContent = step.title;
+      $('stepDescription').textContent = step.description;
+      $('stepTakeaway').textContent = step.takeaway;
+      $('focusValue').textContent = step.focus;
+      $('focusDetail').textContent = step.focusDetail;
+      const output = step.state.output;
+      $('consoleOutput').innerHTML = output.length ? output.map((line, i) => `<div class="console-line"><span>${String(i + 1).padStart(2, '0')}</span><code>${escapeHTML(line)}</code></div>`).join('') : '<div class="console-empty">Ожидает выполнения print()…</div>';
+      $('prevBtn').disabled = current === 0;
+      $('nextBtn').disabled = current === steps.length - 1;
+      requestAnimationFrame(() => drawArrows(getCurrentArrows(step.state, previous)));
+    }
+    function getCurrentArrows(snapshot, previous) {
+      const arrows = [];
+      GLOBALS.forEach(name => {
+        const objectId = snapshot.globals[name];
+        if (objectId) arrows.push({ from: $(`global-${name}`), to: objectId, kind: 'global', changed: objectId !== previous.globals[name] });
+      });
+      if (snapshot.local) arrows.push({ from: $('localItems'), to: snapshot.local.target, kind: 'local', changed: !previous.local || previous.local.target !== snapshot.local.target });
+      return arrows;
+    }
+    function go(index) { render(index); }
+    function stopPlayback() {
+      if (timer !== null) { clearInterval(timer); timer = null; }
+      $('playBtn').textContent = '▶ Играть';
+    }
+    function startPlayback() {
+      if (timer !== null) { stopPlayback(); return; }
+      if (current >= steps.length - 1) go(0);
+      $('playBtn').textContent = 'Ⅱ Пауза';
+      timer = setInterval(() => {
+        if (current >= steps.length - 1) { stopPlayback(); return; }
+        go(current + 1);
+      }, Number($('speedSelect').value));
+    }
+
+    $('stepRange').max = String(steps.length - 1);
+    $('restartBtn').addEventListener('click', () => { stopPlayback(); go(0); });
+    $('prevBtn').addEventListener('click', () => { stopPlayback(); go(current - 1); });
+    $('nextBtn').addEventListener('click', () => { stopPlayback(); go(current + 1); });
+    $('playBtn').addEventListener('click', startPlayback);
+    $('stepRange').addEventListener('input', event => { stopPlayback(); go(Number(event.target.value)); });
+    $('speedSelect').addEventListener('change', () => {
+      if (timer !== null) { stopPlayback(); startPlayback(); }
+    });
+    $('themeBtn').addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      $('themeBtn').textContent = document.body.classList.contains('light') ? '☾' : '☼';
+    });
+    document.addEventListener('keydown', event => {
+      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (event.key === 'ArrowRight') { stopPlayback(); go(current + 1); }
+      if (event.key === 'ArrowLeft') { stopPlayback(); go(current - 1); }
+      if (event.code === 'Space') { event.preventDefault(); startPlayback(); }
+    });
+    window.addEventListener('resize', () => requestAnimationFrame(() => render(current)));
+    $('memoryScroll').addEventListener('scroll', () => requestAnimationFrame(() => drawArrows(getCurrentArrows(steps[current].state, current > 0 ? steps[current - 1].state : { globals: {}, local: null }))));
+
+    // Консоль вынесена в отдельную карточку под объяснением.
+    const consoleCard = document.createElement('section');
+    consoleCard.className = 'console-card';
+    consoleCard.style.cssText = 'margin-top:16px;padding:13px 17px;border:1px solid var(--line);border-radius:16px;background:rgba(8,13,24,.82);box-shadow:var(--shadow);';
+    consoleCard.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;color:#91a0bd;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase"><span>03 · Консоль вывода</span><span style="color:#64728e">Python output</span></div><div id="consoleOutput" style="font:12px/1.8 var(--mono);min-height:27px"></div>';
+    document.querySelector('.explanation').after(consoleCard);
+    const consoleStyle = document.createElement('style');
+    consoleStyle.textContent = '.console-line{display:flex;gap:13px;padding:2px 0;color:#a8e8b5}.console-line span{color:#5d718d}.console-line code{color:#b9f1c0;font:12px var(--mono)}.console-empty{color:#667692;font:11px var(--mono)} body.light .console-card{background:#172238!important}';
+    document.head.appendChild(consoleStyle);
+
+    render(0);
+  </script>
+</body>
+</html>

@@ -13,10 +13,10 @@
             "state": {
               "type": "html-page-viewer",
               "state": {
-                "file": "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/Память Python_ мутация и перепривязка.html"
+                "file": "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python_memory_lab.html"
               },
               "icon": "file-code-2",
-              "title": "Память Python_ мутация и перепривязка"
+              "title": "python_memory_lab"
             }
           }
         ]
@@ -202,9 +202,11 @@
   },
   "active": "793c3ee11255f068",
   "lastOpenFiles": [
+    "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/Память Python_ мутация и перепривязка.html",
+    "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python_memory_lab.html",
+    "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python_memory_lab.html.crdownload",
     "notes/02_Python_Theory/Конспект/Тема 1 — ТИПЫ ДАННЫХ в PYTHON/Тема 1 — Типы данных в Python - изменяемые и неизменяемые объекты, ссылки в памяти названия.md",
     "notes/02_Python_Theory/Конспект/Тема 1 — ТИПЫ ДАННЫХ в PYTHON",
-    "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/Память Python_ мутация и перепривязка.html",
     "notes/02_Python_Theory/Конспект/План обучения.md",
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON",
     "notes/02_Python_Theory/Конспект/ПАМЯТЬ.md",
@@ -239,7 +241,6 @@
     "notes/02_Python_Theory/Как_устроена_память_в_Python.py",
     "notes/02_Python_Theory/Конспект",
     "Books/У.Штольц - Командная строка Полное руководство.pdf",
-    "Books/А.Бхаргава Грокаем алгоритмы II изд.pdf",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/4. Pytest.md",
     "Вложения/6. Pytest - monkeypatch, как обмануть input().png",
     "Вложения/5.1 Pytest - параметризация в тестах.png",

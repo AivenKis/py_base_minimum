@@ -4,19 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "bcee32054eee572d",
+        "id": "7d42c909ec55a2e6",
         "type": "tabs",
         "children": [
           {
-            "id": "793c3ee11255f068",
+            "id": "d47118654515171c",
             "type": "leaf",
             "state": {
-              "type": "html-page-viewer",
-              "state": {
-                "file": "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python_memory_lab.html"
-              },
-              "icon": "file-code-2",
-              "title": "python_memory_lab"
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "Новая вкладка"
             }
           }
         ]
@@ -200,10 +198,10 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "793c3ee11255f068",
+  "active": "d47118654515171c",
   "lastOpenFiles": [
-    "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/Память Python_ мутация и перепривязка.html",
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python_memory_lab.html",
+    "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/Память Python_ мутация и перепривязка.html",
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python_memory_lab.html.crdownload",
     "notes/02_Python_Theory/Конспект/Тема 1 — ТИПЫ ДАННЫХ в PYTHON/Тема 1 — Типы данных в Python - изменяемые и неизменяемые объекты, ссылки в памяти названия.md",
     "notes/02_Python_Theory/Конспект/Тема 1 — ТИПЫ ДАННЫХ в PYTHON",

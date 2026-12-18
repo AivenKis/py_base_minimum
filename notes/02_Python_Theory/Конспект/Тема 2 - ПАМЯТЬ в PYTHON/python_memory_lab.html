@@ -342,6 +342,46 @@
     body.light .mentor-footnote { color:#5d6d87; }
     body.light .mentor-bubble-decoration span { color:#6655b5; border-color:#d8d0f7; background:#f1efff; }
 
+    .mentor-panel.is-reacting { animation:mentor-react .52s ease; }
+    .mentor-panel.reaction-good { border-color:rgba(105,220,165,.55); }
+    .mentor-panel.reaction-try { border-color:rgba(255,189,114,.48); }
+    @keyframes mentor-react { 0% { transform:translateY(0) scale(1); } 38% { transform:translateY(-3px) scale(1.006); } 72% { transform:translateY(1px) scale(.998); } 100% { transform:translateY(0) scale(1); } }
+
+    /* Короткие контрольные вопросы появляются в нужных точках урока. */
+    .mentor-challenge { margin-top:10px; padding:14px 16px; border:1px solid rgba(169,154,255,.25); border-radius:15px; background:linear-gradient(115deg,rgba(27,31,57,.96),rgba(22,31,52,.96)); box-shadow:var(--shadow); }
+    .mentor-challenge[hidden] { display:none !important; }
+    .mentor-challenge-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px; }
+    .mentor-challenge-kicker { color:#b9adff; font-size:9px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; }
+    .mentor-hint-btn { padding:6px 9px; border:1px solid rgba(255,189,114,.28); border-radius:8px; color:#ffd19e; background:rgba(255,189,114,.08); font-size:10px; font-weight:750; cursor:pointer; }
+    .mentor-question { margin:0 0 11px; color:#edf1ff; font-size:13px; font-weight:750; line-height:1.45; }
+    .mentor-challenge-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+    .mentor-challenge-option { min-width:0; min-height:43px; padding:9px 10px; border:1px solid rgba(169,154,255,.24); border-radius:10px; color:#dce4fb; background:rgba(255,255,255,.035); text-align:left; font-size:11px; line-height:1.4; cursor:pointer; transition:background .16s,border-color .16s,transform .16s; }
+    .mentor-challenge-option:hover:not(:disabled) { transform:translateY(-1px); border-color:rgba(98,229,208,.48); background:rgba(98,229,208,.09); }
+    .mentor-challenge-option:disabled { cursor:default; opacity:.72; }
+    .mentor-challenge-option.correct { border-color:rgba(105,220,165,.6); background:rgba(105,220,165,.12); color:#c8f5da; opacity:1; }
+    .mentor-challenge-option.incorrect { border-color:rgba(255,130,140,.55); background:rgba(255,130,140,.10); color:#ffd7dc; opacity:1; }
+    .mentor-challenge-hint, .mentor-challenge-feedback { margin-top:9px; padding:9px 11px; border-radius:9px; font-size:11px; line-height:1.5; }
+    .mentor-challenge-hint { border:1px solid rgba(255,189,114,.22); background:rgba(255,189,114,.07); color:#f2d3ab; }
+    .mentor-challenge-feedback { border:1px solid rgba(169,154,255,.2); background:rgba(169,154,255,.07); color:#d9d4ff; }
+    .mentor-challenge-feedback.good { border-color:rgba(105,220,165,.28); background:rgba(105,220,165,.08); color:#c8f5da; }
+    .mentor-challenge-feedback.bad { border-color:rgba(255,130,140,.25); background:rgba(255,130,140,.07); color:#ffd7dc; }
+    .mentor-challenge-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:9px; }
+    .mentor-challenge-action { min-height:35px; padding:7px 11px; border:1px solid rgba(98,229,208,.28); border-radius:9px; background:rgba(98,229,208,.09); color:#9ceadd; font-size:10px; font-weight:800; cursor:pointer; }
+    .mentor-challenge-action.secondary { border-color:rgba(169,154,255,.25); background:rgba(169,154,255,.07); color:#c9c0ff; }
+    body.light .mentor-challenge { border-color:#d6d3f0; background:linear-gradient(115deg,#fbfaff,#f4f7ff); }
+    body.light .mentor-challenge-kicker { color:#6252ad; }
+    body.light .mentor-hint-btn { color:#895417; border-color:#ead2af; background:#fff8ec; }
+    body.light .mentor-question { color:#263653; }
+    body.light .mentor-challenge-option { color:#34435f; border-color:#d9deee; background:#fff; }
+    body.light .mentor-challenge-option.correct { color:#215d3b; border-color:#a9dfbd; background:#edf9f1; }
+    body.light .mentor-challenge-option.incorrect { color:#813e47; border-color:#edc4c7; background:#fff2f2; }
+    body.light .mentor-challenge-hint { color:#76501e; border-color:#ead7b7; background:#fff9ef; }
+    body.light .mentor-challenge-feedback { color:#514783; border-color:#ded9f3; background:#f7f5ff; }
+    body.light .mentor-challenge-feedback.good { color:#245d3b; border-color:#b9e5c7; background:#edf9f1; }
+    body.light .mentor-challenge-feedback.bad { color:#813e47; border-color:#edc4c7; background:#fff2f2; }
+    body.light .mentor-challenge-action { color:#08786f; border-color:#b9e8df; background:#e9f8f5; }
+    body.light .mentor-challenge-action.secondary { color:#5c4ba7; border-color:#dad4fa; background:#f4f1ff; }
+
     /* Телефоны: схема перестраивается в вертикальный маршрут без горизонтальной прокрутки. */
     @media (max-width:700px) {
       .app { padding:15px 10px 30px; }
@@ -533,6 +573,11 @@
       .mentor-step-tag { margin-left:auto; }
       .mentor-message { font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
       .mentor-footnote { align-items:flex-start; font-size:9px; line-height:1.4; }
+      .mentor-challenge { padding:12px; }
+      .mentor-challenge-options { grid-template-columns:minmax(0,1fr); }
+      .mentor-challenge-option { min-height:43px; font-size:12px; }
+      .mentor-challenge-actions { flex-direction:column; }
+      .mentor-challenge-action { width:100%; min-height:42px; }
       .voice-panel { padding:13px; }
       .voice-top { align-items:flex-start; flex-direction:column; gap:5px; }
       .voice-controls { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; }
@@ -711,11 +756,26 @@
         <div class="mentor-caption"><span class="mentor-online-dot"></span> БАЙТ · НАСТАВНИК</div>
       </div>
       <div class="mentor-message-wrap">
-        <div class="mentor-message-head"><span class="mentor-spark">✦</span><span>Подсказка от ментора</span><span class="mentor-step-tag" id="mentorStepTag">Шаг 1</span></div>
+        <div class="mentor-message-head"><span class="mentor-spark">✦</span><span id="mentorReactionTitle">Подсказка от ментора</span><span class="mentor-step-tag" id="mentorStepTag">Шаг 1</span></div>
         <p class="mentor-message" id="mentorMessage">Привет! Я Байт. Давай разберёмся, как Python связывает имена с объектами. Нажми «Играть» — и будем двигаться вместе.</p>
         <div class="mentor-footnote"><span>🤖</span> Подсказки меняются вместе с выполнением кода</div>
       </div>
       <div class="mentor-bubble-decoration" aria-hidden="true"><span>Py</span><span>{ }</span><span>↗</span></div>
+    </section>
+
+    <section class="mentor-challenge" id="mentorChallenge" aria-label="Контрольный вопрос от Байта" hidden>
+      <div class="mentor-challenge-top">
+        <div class="mentor-challenge-kicker">✦ Мини-проверка · вопрос от Байта</div>
+        <button class="mentor-hint-btn" id="mentorHintBtn" type="button">Нужна подсказка?</button>
+      </div>
+      <h3 class="mentor-question" id="mentorQuestion">Вопрос появится на подходящем шаге урока.</h3>
+      <div class="mentor-challenge-options" id="mentorChallengeOptions"></div>
+      <div class="mentor-challenge-hint" id="mentorChallengeHint" hidden></div>
+      <div class="mentor-challenge-feedback" id="mentorChallengeFeedback" role="status" aria-live="polite" hidden></div>
+      <div class="mentor-challenge-actions">
+        <button class="mentor-challenge-action secondary" id="mentorRetryBtn" type="button" hidden>Попробовать ещё раз</button>
+        <button class="mentor-challenge-action" id="mentorContinueBtn" type="button" hidden>Следующий шаг →</button>
+      </div>
     </section>
 
     <section class="voice-panel" aria-label="Озвучка наставника Байт">
@@ -726,7 +786,7 @@
         </div>
       </div>
       <div class="voice-controls">
-        <label class="voice-toggle" for="autoSpeakSteps"><input id="autoSpeakSteps" type="checkbox"><span>Озвучивать каждый шаг автоматически</span></label>
+        <label class="voice-toggle" for="autoSpeakSteps"><input id="autoSpeakSteps" type="checkbox"><span>Озвучивать шаги и комментарии Байта</span></label>
         <select class="voice-control-select" id="voiceSelect" aria-label="Голос озвучки"><option value="">Автоматический русский голос</option></select>
         <select class="voice-control-select" id="voiceRate" aria-label="Скорость речи">
           <option value="0.82">Медленно</option><option value="0.95" selected>Обычно</option><option value="1.08">Быстрее</option>
@@ -907,6 +967,84 @@
       'Отлично! Запомни: мутация меняет объект, а перепривязка меняет объект, на который указывает конкретное имя.'
     ];
 
+    const MENTOR_CHALLENGES = {
+      5: {
+        question: 'Когда вызывается add_element(first_list), что получает параметр items?',
+        options: ['Независимую копию списка', 'Ссылку на тот же объект', 'Новый пустой список'],
+        answer: 1,
+        hint: 'Вспомни, создаёт ли Python копию изменяемого аргумента автоматически при вызове функции.',
+        explanation: 'items связывается с тем же объектом, что и first_list. Поэтому у одного списка два имени, а копия не создаётся.',
+        success: 'Точно! Ты заметил главное: функция получила ссылку на существующий список, а не его копию.',
+        retry: 'Почти. Представь два ярлыка на одной коробке: оба ведут к одному и тому же списку.'
+      },
+      6: {
+        question: 'Почему после append("Python") изменение видно через first_list?',
+        options: ['append меняет сам объект списка', 'items создаёт копию списка', 'first_list перенаправляется на новый объект'],
+        answer: 0,
+        hint: 'Подумай, меняет ли append содержимое существующего списка или создаёт другой список.',
+        explanation: 'append() — мутация. Метод меняет существующий объект, поэтому все имена, которые на него ссылаются, увидят новый элемент.',
+        success: 'Верно! Изменился сам объект, поэтому оба имени видят обновлённый список.',
+        retry: 'Не совсем. Здесь важно не то, какое имя вызвало метод, а то, какой объект этот метод изменяет.'
+      },
+      9: {
+        question: 'Что происходит при выполнении items = ["Selenium", "Pytest"]?',
+        options: ['Меняется исходный список second_list', 'Создаётся новый список, и items перепривязывается к нему', 'Оба списка объединяются'],
+        answer: 1,
+        hint: 'Посмотри на правую часть присваивания: там записан новый список в квадратных скобках.',
+        explanation: 'Создаётся новый объект. Локальное имя items начинает ссылаться на него, а second_list остаётся связанным со старым объектом.',
+        success: 'Отлично! Это перепривязка имени: новый объект создан, а second_list остался на старом.',
+        retry: 'Подсказка: присваивание направляет имя на объект справа от знака равенства. Старый список при этом не меняется.'
+      },
+      10: {
+        question: 'К какому списку добавит элемент команда items.append("QA")?',
+        options: ['К исходному ["JavaScript"]', 'К новому ["Selenium", "Pytest"]', 'Сразу к обоим спискам'],
+        answer: 1,
+        hint: 'Вспомни, на какой объект указывает локальное имя items после предыдущей строки.',
+        explanation: 'После перепривязки items указывает на новый список. Именно он изменяется при вызове append("QA").',
+        success: 'Да! После перепривязки items работает уже с новым списком.',
+        retry: 'Проверь стрелку от items: после присваивания она направлена на новый объект LIST·03.'
+      },
+      11: {
+        question: 'Что передаёт наружу команда return items?',
+        options: ['Копию списка', 'Ссылку на текущий объект списка', 'Текстовое имя переменной items'],
+        answer: 1,
+        hint: 'return возвращает значение, связанное с переменной, а не печатает и не копирует его автоматически.',
+        explanation: 'Функция возвращает ссылку на тот же объект LIST·03. Поэтому вызывающий код сможет сохранить связь с этим списком.',
+        success: 'Именно! Возвращается ссылка на объект, а не его копия.',
+        retry: 'Подумай: return возвращает значение переменной. Нужно ли для этого создавать ещё один список?'
+      },
+      12: {
+        question: 'Почему новый список не исчезает после завершения функции?',
+        options: ['Потому что items становится глобальной переменной', 'Потому что second_list переходит на него', 'Потому что result сохраняет возвращённую ссылку'],
+        answer: 2,
+        hint: 'После return посмотри на строку result = ...: она сохраняет результат вызова функции.',
+        explanation: 'Локальное имя items исчезает вместе с областью функции, но объект остаётся доступен через глобальное имя result.',
+        success: 'Правильно! Локальное имя исчезло, но result продолжает ссылаться на объект.',
+        retry: 'Вспомни, что произойдёт со ссылкой, которую функция вернула и которую мы записали в result.'
+      },
+      14: {
+        question: 'Что останется в second_list после выполнения replace_element(second_list)?',
+        options: ['["JavaScript"]', '["JavaScript", "QA"]', '["Selenium", "Pytest", "QA"]'],
+        answer: 0,
+        hint: 'Внутри функции перепривязали только локальное имя items. Сам объект second_list не меняли.',
+        explanation: 'second_list по-прежнему указывает на первоначальный объект ["JavaScript"]. append("QA") изменял уже новый список.',
+        success: 'Отлично! Исходный объект second_list остался без изменений.',
+        retry: 'Не перепутай два объекта: после перепривязки append("QA") изменяет новый список, а не исходный.'
+      },
+      15: {
+        question: 'На какой список будет ссылаться result после завершения программы?',
+        options: ['["Java"]', '["JavaScript"]', '["Selenium", "Pytest", "QA"]'],
+        answer: 2,
+        hint: 'Проследи путь: новый список → append("QA") → return items → присваивание result.',
+        explanation: 'result получает ссылку на новый объект, который создали, изменили и вернули из replace_element().',
+        success: 'Идеально! Ты проследил весь путь нового объекта от создания до result.',
+        retry: 'Пройди цепочку ещё раз: какой объект был у items после перепривязки и что именно вернул return?'
+      }
+    };
+    let mentorChallengeAnswered = false;
+    let mentorChallengeCorrect = false;
+    let mentorReactionTimer = null;
+
     function escapeHTML(value) {
       return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
     }
@@ -1026,15 +1164,118 @@
       });
     }
 
+    function reactMentor(message, mood = 'neutral', shouldSpeak = false) {
+      $('mentorMessage').textContent = message;
+      const panel = $('mentorPanel');
+      panel.classList.remove('is-reacting', 'reaction-good', 'reaction-try');
+      if (mood === 'good') panel.classList.add('reaction-good');
+      if (mood === 'try') panel.classList.add('reaction-try');
+      void panel.offsetWidth;
+      panel.classList.add('is-reacting');
+      if (mentorReactionTimer !== null) clearTimeout(mentorReactionTimer);
+      mentorReactionTimer = setTimeout(() => {
+        panel.classList.remove('is-reacting');
+        mentorReactionTimer = null;
+      }, 560);
+      if (shouldSpeak && speechSupported && $('autoSpeakSteps').checked) {
+        speakMentorComment(message);
+      }
+    }
+
+    function renderMentorChallenge(index) {
+      const challenge = MENTOR_CHALLENGES[index];
+      const card = $('mentorChallenge');
+      mentorChallengeAnswered = false;
+      mentorChallengeCorrect = false;
+      if (!challenge) {
+        card.hidden = true;
+        $('mentorReactionTitle').textContent = 'Подсказка от ментора';
+        return;
+      }
+      card.hidden = false;
+      $('mentorReactionTitle').textContent = 'Байт задаёт контрольный вопрос';
+      $('mentorQuestion').textContent = challenge.question;
+      $('mentorChallengeOptions').innerHTML = challenge.options.map((option, optionIndex) => `
+        <button class="mentor-challenge-option" type="button" data-mentor-option="${optionIndex}">
+          ${String.fromCharCode(65 + optionIndex)}. ${escapeHTML(option)}
+        </button>`).join('');
+      $('mentorChallengeOptions').querySelectorAll('.mentor-challenge-option').forEach(button => {
+        button.addEventListener('click', () => answerMentorChallenge(Number(button.dataset.mentorOption)));
+      });
+      $('mentorChallengeHint').hidden = true;
+      $('mentorChallengeHint').textContent = challenge.hint;
+      $('mentorHintBtn').hidden = false;
+      $('mentorChallengeFeedback').hidden = true;
+      $('mentorChallengeFeedback').className = 'mentor-challenge-feedback';
+      $('mentorRetryBtn').hidden = true;
+      $('mentorContinueBtn').hidden = true;
+    }
+
+    function answerMentorChallenge(answerIndex) {
+      if (mentorChallengeAnswered) return;
+      const challenge = MENTOR_CHALLENGES[current];
+      if (!challenge) return;
+      mentorChallengeAnswered = true;
+      mentorChallengeCorrect = answerIndex === challenge.answer;
+      $('mentorChallengeOptions').querySelectorAll('.mentor-challenge-option').forEach((button, index) => {
+        button.disabled = true;
+        if (index === challenge.answer) button.classList.add('correct');
+        else if (index === answerIndex) button.classList.add('incorrect');
+      });
+      const feedback = $('mentorChallengeFeedback');
+      feedback.hidden = false;
+      feedback.className = `mentor-challenge-feedback ${mentorChallengeCorrect ? 'good' : 'bad'}`;
+      feedback.textContent = `${mentorChallengeCorrect ? 'Верно!' : 'Пока не совсем.'} ${challenge.explanation}`;
+      $('mentorHintBtn').hidden = true;
+      $('mentorRetryBtn').hidden = mentorChallengeCorrect;
+      $('mentorContinueBtn').hidden = false;
+      const reaction = mentorChallengeCorrect ? challenge.success : challenge.retry;
+      reactMentor(reaction, mentorChallengeCorrect ? 'good' : 'try', false);
+      if (speechSupported && $('autoSpeakSteps').checked) {
+        speakMentorComment(`${mentorChallengeCorrect ? 'Верно.' : 'Давай разберёмся.'} ${challenge.explanation}`);
+      } else if (voicePlaybackActive && voiceAwaitingChallenge && mentorChallengeCorrect) {
+        scheduleVoiceAdvanceAfterChallenge();
+      }
+    }
+
+    function continueMentorLesson() {
+      if (voicePlaybackActive && voiceAwaitingChallenge) {
+        scheduleVoiceAdvanceAfterChallenge();
+        return;
+      }
+      stopPlayback();
+      go(current + 1);
+    }
+
+    $('mentorHintBtn').addEventListener('click', () => {
+      $('mentorChallengeHint').hidden = false;
+      const challenge = MENTOR_CHALLENGES[current];
+      if (challenge && speechSupported && $('autoSpeakSteps').checked) {
+        speakMentorComment(`Подсказка. ${challenge.hint}`);
+      }
+    });
+    $('mentorRetryBtn').addEventListener('click', () => renderMentorChallenge(current));
+    $('mentorContinueBtn').addEventListener('click', continueMentorLesson);
+
     function updateMentor(index, announce = true) {
       const message = MENTOR_MESSAGES[index] || MENTOR_MESSAGES[MENTOR_MESSAGES.length - 1];
       $('mentorMessage').textContent = message;
       $('mentorStepTag').textContent = `Шаг ${index + 1} / ${steps.length}`;
+      renderMentorChallenge(index);
+      if (announce) {
+        const panel = $('mentorPanel');
+        panel.classList.remove('is-reacting');
+        void panel.offsetWidth;
+        panel.classList.add('is-reacting');
+        if (mentorReactionTimer !== null) clearTimeout(mentorReactionTimer);
+        mentorReactionTimer = setTimeout(() => {
+          panel.classList.remove('is-reacting');
+          mentorReactionTimer = null;
+        }, 560);
+      }
 
-      // Перестроение интерфейса (например, изменение высоты окна при скролле на телефоне)
-      // обновляет подсказку, но никогда само по себе не запускает и не прерывает речь.
+      // Перерисовка схемы не озвучивает шаг. Озвучка запускается только при реальном переходе.
       if (!announce) return;
-
       if ($('autoSpeakSteps') && $('autoSpeakSteps').checked && speechSupported) {
         speakCurrentStep(index);
       } else {
@@ -1080,6 +1321,7 @@
     function stopPlayback() {
       if (timer !== null) { clearInterval(timer); timer = null; }
       voicePlaybackActive = false;
+      voiceAwaitingChallenge = false;
       if (voiceAdvanceTimer !== null) { clearTimeout(voiceAdvanceTimer); voiceAdvanceTimer = null; }
       $('playBtn').textContent = '▶ Играть';
     }
@@ -1115,7 +1357,7 @@
       $('themeBtn').textContent = document.body.classList.contains('light') ? '☾' : '☼';
     });
     document.addEventListener('keydown', event => {
-      if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement.tagName)) return;
       if (event.key === 'ArrowRight') { stopPlayback(); go(current + 1); }
       if (event.key === 'ArrowLeft') { stopPlayback(); go(current - 1); }
       if (event.code === 'Space') { event.preventDefault(); startPlayback(); }
@@ -1143,6 +1385,7 @@
     let speechRunId = 0;
     let voicePlaybackActive = false;
     let voiceAdvanceTimer = null;
+    let voiceAwaitingChallenge = false;
 
     function setVoiceStatus(message, active = false) {
       const status = $('voiceStatus');
@@ -1186,7 +1429,59 @@
 
     function buildStepSpeech(index) {
       const step = steps[index];
-      return `Шаг ${index + 1}. ${step.title}. ${step.description} Главное: ${step.takeaway}`;
+      const challenge = MENTOR_CHALLENGES[index];
+      const question = challenge ? ` Контрольный вопрос. ${challenge.question}` : '';
+      return `Шаг ${index + 1}. ${step.title}. ${step.description} Главное: ${step.takeaway}.${question}`;
+    }
+
+    function scheduleVoiceAdvanceAfterChallenge() {
+      if (!voicePlaybackActive || !voiceAwaitingChallenge) return;
+      voiceAwaitingChallenge = false;
+      if (voiceAdvanceTimer !== null) clearTimeout(voiceAdvanceTimer);
+      voiceAdvanceTimer = setTimeout(() => {
+        voiceAdvanceTimer = null;
+        if (!voicePlaybackActive) return;
+        if (current >= steps.length - 1) stopPlayback();
+        else go(current + 1);
+      }, 700);
+    }
+
+    function speakMentorComment(text) {
+      if (!speechSupported) return;
+      const runId = ++speechRunId;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ru-RU';
+      utterance.rate = Number($('voiceRate').value) || 0.95;
+      utterance.pitch = 1.03;
+      const selectedIndex = $('voiceSelect').value;
+      const selectedVoice = selectedIndex !== '' ? speechVoices[Number(selectedIndex)] : speechVoices.find(voice => voice.lang && voice.lang.toLowerCase().startsWith('ru'));
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+        utterance.lang = selectedVoice.lang || 'ru-RU';
+      }
+      utterance.onstart = () => {
+        if (runId !== speechRunId) return;
+        $('mentorAvatar').classList.add('is-speaking');
+        $('mentorPanel').classList.add('is-speaking');
+        setVoiceStatus('Байт комментирует твой ответ…', true);
+      };
+      utterance.onend = () => {
+        if (runId !== speechRunId) return;
+        $('mentorAvatar').classList.remove('is-speaking');
+        $('mentorPanel').classList.remove('is-speaking');
+        setVoiceStatus('Комментарий Байта завершён.');
+        if (voicePlaybackActive && voiceAwaitingChallenge && mentorChallengeCorrect) {
+          scheduleVoiceAdvanceAfterChallenge();
+        }
+      };
+      utterance.onerror = event => {
+        if (runId !== speechRunId || event.error === 'canceled' || event.error === 'interrupted') return;
+        $('mentorAvatar').classList.remove('is-speaking');
+        $('mentorPanel').classList.remove('is-speaking');
+        setVoiceStatus(`Не удалось озвучить комментарий (${event.error || 'ошибка синтеза речи'}).`);
+      };
+      window.speechSynthesis.speak(utterance);
     }
 
     function speakCurrentStep(index = current) {
@@ -1226,6 +1521,12 @@
         $('mentorPanel').classList.remove('is-speaking');
         setVoiceStatus(`Шаг ${index + 1} озвучен.`, false);
         if (voicePlaybackActive) {
+          if (MENTOR_CHALLENGES[index] && !mentorChallengeAnswered) {
+            voiceAwaitingChallenge = true;
+            $('playBtn').textContent = 'Ⅱ Вопрос Байта';
+            setVoiceStatus('Байт задал контрольный вопрос. Выбери ответ, чтобы продолжить урок.', true);
+            return;
+          }
           if (voiceAdvanceTimer !== null) clearTimeout(voiceAdvanceTimer);
           voiceAdvanceTimer = setTimeout(() => {
             voiceAdvanceTimer = null;
@@ -1339,6 +1640,7 @@
       stopSpeech(false);
       $('quizSection').hidden = false;
       resetQuiz();
+      reactMentor('Переходим к проверке знаний. Выбирай ответ, а я объясню ход рассуждений — даже если ошибёшься.', 'neutral', false);
       $('quizSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
@@ -1395,6 +1697,11 @@
       feedback.innerHTML = `<strong>${correct ? 'Верно! Отличная работа.' : 'Почти! Давай разберёмся.'}</strong><br>${escapeHTML(question.explanation)}`;
       $('quizScoreHint').textContent = `Правильных ответов: ${quizScore}`;
       $('quizNextBtn').disabled = false;
+      const coachReply = correct
+        ? `Отлично! Ты верно ответил. ${question.explanation}`
+        : `Не страшно — на ошибках тоже учатся. ${question.explanation}`;
+      reactMentor(coachReply, correct ? 'good' : 'try', false);
+      if (speechSupported && $('autoSpeakSteps').checked) speakMentorComment(coachReply);
     }
 
     function showQuizResult() {
@@ -1429,6 +1736,9 @@
       $('retryQuizBtn').addEventListener('click', resetQuiz);
       $('returnLessonBtn').addEventListener('click', closeQuiz);
       $('quizProgressPercent').textContent = '100%';
+      const resultComment = `Викторина завершена. Твой результат: ${quizScore} из ${QUIZ_QUESTIONS.length}. ${message}`;
+      reactMentor(resultComment, quizScore >= 6 ? 'good' : 'try', false);
+      if (speechSupported && $('autoSpeakSteps').checked) speakMentorComment(resultComment);
     }
 
     $('openQuizBtn').addEventListener('click', openQuiz);

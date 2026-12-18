@@ -258,7 +258,7 @@ const CODE=[
 'print(second_list)',
 'print(result)'];
 const G=['add_element','replace_element','first_list','second_list','result'];
-const H=['F1','F2','L1','L2','L3'];
+const HS=['F1','F2','L1','L2','L3'];
 const ADDR={F1:'0x7f10',F2:'0x7f48',L1:'0x8a20',L2:'0x8a90',L3:'0x8b30'};
 const steps=[];
 let st={g:{},l:null,o:{},out:[]};
@@ -285,7 +285,7 @@ P(16,null,'Итог','Два разных поведения. add_element мут
 const $=id=>document.getElementById(id);
 const mem=$('mem');
 let html='<div class="col"><h3>Глобальные имена</h3>'+G.map(n=>`<div class="slot"><div class="chip" id="g-${n}">${n}</div></div>`).join('')+'</div>';
-html+='<div class="col"><h3>Куча (объекты)</h3>'+H.map(h=>`<div class="slot"><div class="obj" id="h-${h}"></div></div>`).join('')+'</div>';
+html+='<div class="col"><h3>Куча (объекты)</h3>'+HS.map(h=>`<div class="slot"><div class="obj" id="h-${h}"></div></div>`).join('')+'</div>';
 html+='<div class="col"><h3>Локальная область</h3><div class="frame" id="frame"><div class="ft" id="ft"></div><div class="slot"><div class="chip loc" id="l-items">items</div></div></div></div>';
 html+='<svg class="ar" id="ar"><defs><marker id="mA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--nm);stroke:none"/></marker><marker id="mB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ch);stroke:none"/></marker></defs><g id="ag"></g></svg>';
 mem.innerHTML=html;
@@ -316,7 +316,7 @@ function render(i){
  const lch=s.l&&(!p.l||p.l.t!==s.l.t||p.l.fn!==s.l.fn);
  li.classList.remove('chg');if(lch){void li.offsetWidth;li.classList.add('chg');}
  if(s.l)arrows.push({f:li,t:s.l.t,side:'R',ch:lch});
- H.forEach(h=>{const el=$('h-'+h),o=s.o[h],po=p.o[h];
+ HS.forEach(h=>{const el=$('h-'+h),o=s.o[h],po=p.o[h];
   el.classList.remove('chg');
   if(!o){el.className='obj ghost';el.innerHTML='<div class="tag">свободно</div>';return;}
   const chg=!po||JSON.stringify(o)!==JSON.stringify(po);

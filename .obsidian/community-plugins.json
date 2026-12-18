@@ -5,5 +5,7 @@
   "vscode-editor",
   "office-suite",
   "code-styler",
-  "adaptive-practice"
+  "adaptive-practice",
+  "html-page-viewer",
+  "obsidian-html-plugin"
 ]

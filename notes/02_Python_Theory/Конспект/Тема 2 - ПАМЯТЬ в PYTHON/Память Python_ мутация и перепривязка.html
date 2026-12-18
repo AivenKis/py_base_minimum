@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Память Python: мутация и перепривязка</title>
-<meta name="claude:search" content="Интерактивная пошаговая анимация того, как Python хранит имена и объекты в памяти при вызове функций со списками. Показывает мутацию списка через append и перепривязку имени внутри функции, с кадрами стека, кучей и счётчиком ссылок. Учебная визуализация для новичков и подготовки к собеседованию. Есть анимированный ментор-наставник, который комментирует каждый шаг, озвучка шагов голосом браузера, мини-викторина с разбором ответов и адаптация под телефоны.">
+<meta name="claude:search" content="Интерактивная пошаговая анимация того, как Python хранит имена и объекты в памяти при вызове функций со списками. Показывает мутацию списка через append и перепривязку имени внутри функции, с кадрами стека, кучей и счётчиком ссылок. Учебная визуализация для новичков и подготовки к собеседованию. Есть анимированный ментор-наставник, который комментирует каждый шаг, озвучка шагов голосом браузера с выбором мужского или женского голоса, мини-викторина с разбором ответов и адаптация под телефоны.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root{--bg:#eef2f6;--sf:#fff;--ink:#16212b;--mut:#5b6b7a;--ln:#cfd8e1;--nm:#0f766e;--nmb:#d9f2ee;--ob:#3730a3;--obb:#e8e9fb;--ch:#b45309;--chb:#fdecc8;--cd:#13202b;--cdi:#dbe6ef;
@@ -112,6 +112,11 @@ select:focus-visible{outline:3px solid var(--ch);outline-offset:2px}
 .fb{border-left:4px solid var(--nm);background:var(--nmb);border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0}
 .fb.bad{border-left-color:#dc2626;background:rgba(220,38,38,.1)}
 .qa{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.vs{margin-top:6px;font-size:13px}
+.vs summary{cursor:pointer;color:var(--nm);font-weight:600}
+.vr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.vr select{max-width:100%;flex:1 1 140px}
+.vs p{margin:4px 0;color:var(--mut)}
 @keyframes jp{40%{transform:translateY(-14px)}}
 @media (max-width:640px){
 .w{padding:12px 10px 24px}
@@ -189,7 +194,7 @@ input[type=range]{order:6;flex:1 0 60%}
 <g id="spk" fill="#f59e0b" font-size="15"><text x="6" y="26">✦</text><text x="108" y="60">✦</text></g>
 </svg>
 </div>
-<div class="bub"><div class="nm2"><span>Ментор Пит</span><select id="vm" aria-label="Озвучка Пита"><option value="off">🔇 Без звука</option><option value="short">🔊 Кратко</option><option value="full">🔊 Подробно</option></select></div><div class="say" id="say"></div><div class="vn" id="vn"></div></div>
+<div class="bub"><div class="nm2"><span>Ментор Пит</span><select id="vm" aria-label="Озвучка Пита"><option value="off">🔇 Без звука</option><option value="short">🔊 Кратко</option><option value="full">🔊 Подробно</option></select></div><div class="say" id="say"></div><div class="vn" id="vn"></div><details class="vs"><summary>⚙ Настроить голос</summary><div class="vr"><select id="vg" aria-label="Тембр"><option value="f">Женский голос</option><option value="m">Мужской голос</option></select><select id="vl" aria-label="Голос"></select></div><div class="vr"><label for="vr">Скорость</label><input type="range" id="vr" min="0.7" max="1.3" step="0.05" value="1"><button id="vt">Проверить голос</button></div><p>Самые приятные голоса обычно в Edge (Microsoft Svetlana и Dmitry Online Natural), в Chrome (Google русский), на iPhone и Mac (Milena, Yuri, Siri). Выберите лучший из списка.</p></details></div>
 </div>
 <div id="exp" aria-live="polite"></div>
 </div>
@@ -373,13 +378,53 @@ function say(t){
 }
 let playing=false;
 const SS=window.speechSynthesis;let spId=0,ruVoice=null;
-function pickVoice(){if(!SS)return;ruVoice=SS.getVoices().find(x=>/^ru/i.test(x.lang))||null;}
-if(SS){pickVoice();SS.onvoiceschanged=pickVoice;}else $('vm').style.display='none';
+let gSel='f',vName='',spRate=1,pitchAdj=1;
+const PH=[[/second_list/gi,'секонд лист'],[/first_list/gi,'фёрст лист'],[/replace_element/gi,'риплэйс элемент'],[/add_element/gi,'эд элемент'],[/JavaScript/g,'джаваскрипт'],[/\bJava\b/g,'джава'],[/Python/gi,'пайтон'],[/Selenium/gi,'селениум'],[/Pytest/gi,'пайтест'],[/\bQA\b/g,'кью эй'],[/\bNone\b/g,'нон'],[/\bitems\b/gi,'айтемс'],[/\bappend\b/gi,'эпэнд'],[/\bextend\b/gi,'экстенд'],[/\bprint\b/gi,'принт'],[/\breturn\b/gi,'ритёрн'],[/\bresult\b/gi,'резалт'],[/\bdef\b/gi,'деф'],[/\bheap\b/gi,'хип'],[/\bframe\b/gi,'фрэйм'],[/\bid\b/gi,'ай ди'],[/call by sharing/gi,'кол бай шеринг']];
+function prep(t){PH.forEach(p=>{t=t.replace(p[0],p[1]);});return t.replace(/_/g,' ').replace(/[\[\]"'{}=→()]/g,' ').replace(/\s+/g,' ').trim();}
+function vGen(v){const n=v.name;if(/Yuri|Yuriy|Yury|Dmitry|Dmitri|Pavel|Maxim|Nikolai|Aleksandr|Alexander|Daniil|Oleg|Ruslan|Denis|Mikhail|Male|Муж/i.test(n))return 'm';if(/Milena|Svetlana|Irina|Ekaterina|Katya|Tatyana|Alena|Anna|Female|Google|Жен/i.test(n))return 'f';return '?';}
+function vRank(v){const n=v.name;let r=0;if(/Natural|Online/i.test(n))r+=6;if(/Siri|Premium|Enhanced|Neural/i.test(n))r+=5;if(/Google/i.test(n))r+=3;if(/Microsoft/i.test(n))r+=2;if(/espeak/i.test(n))r-=6;if(v.localService===false)r+=1;return r;}
+function ruList(){return SS?SS.getVoices().filter(v=>/^ru/i.test(v.lang)).sort((a,b)=>vRank(b)-vRank(a)):[];}
+function pickVoice(){
+ const L=ruList();let v=L.find(x=>x.name===vName);
+ if(!v)v=L.find(x=>vGen(x)===gSel)||null;
+ pitchAdj=1;
+ if(!v&&L.length){v=L[0];pitchAdj=gSel==='m'?0.8:1.1;}
+ else if(v&&vGen(v)!=='?'&&vGen(v)!==gSel)pitchAdj=gSel==='m'?0.8:1.1;
+ ruVoice=v;
+}
+function fillVoices(){
+ const L=ruList(),s=$('vl');if(!s)return;
+ s.innerHTML=L.length?'<option value="">Автоматически</option>'+L.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} (${{m:'муж',f:'жен','?':'?'}[vGen(v)]})</option>`).join(''):'<option value="">Русских голосов нет</option>';
+ s.value=L.some(x=>x.name===vName)?vName:'';
+ pickVoice();note();
+}
+function savePrefs(){try{localStorage.setItem('pitv',JSON.stringify({g:gSel,v:vName,r:spRate}));}catch(e){}}
+function loadPrefs(){try{const p=JSON.parse(localStorage.getItem('pitv')||'{}');if(p.g)gSel=p.g;if(p.v)vName=p.v;if(p.r)spRate=p.r;}catch(e){}$('vg').value=gSel;$('vr').value=spRate;}
+function testVoice(){speakText('Привет! Я Пит. Давай разберёмся, как Python хранит объекты в памяти.');}
+function wireVS(){
+ $('vg').onchange=()=>{gSel=$('vg').value;vName='';savePrefs();fillVoices();testVoice();};
+ $('vl').onchange=()=>{vName=$('vl').value;const v=ruList().find(x=>x.name===vName);if(v&&vGen(v)!=='?'){gSel=vGen(v);$('vg').value=gSel;}savePrefs();pickVoice();note();testVoice();};
+ $('vr').oninput=()=>{spRate=+$('vr').value;savePrefs();};
+ $('vt').onclick=testVoice;
+}
+if(SS){loadPrefs();fillVoices();SS.onvoiceschanged=fillVoices;wireVS();}else{$('vm').style.display='none';document.querySelector('.vs').style.display='none';}
 function vmode(){const s=$('vm');return SS&&s?s.value:'off';}
 function clean(t){return t.replace(/_/g,' ').replace(/[\[\]"'{}=→]/g,' ').replace(/\s+/g,' ');}
 function note(){pickVoice();const n=$('vn');n.style.display=(vmode()!=='off'&&!ruVoice)?'block':'none';n.textContent='На этом устройстве не нашёлся русский голос, поэтому звучание может быть необычным.';}
 function silence(){spId++;if(SS)SS.cancel();$('mt').classList.remove('talk');}
 function speakText(t,done){
+ if(!SS)return;SS.cancel();const id=++spId;pickVoice();
+ const parts=(prep(t).match(/[^.!?]+[.!?]*/g)||[]).filter(s=>/\S/.test(s));
+ setTimeout(()=>{if(id!==spId)return;
+  const fin=()=>{if(id!==spId)return;$('mt').classList.remove('talk');if(done)done();};
+  const run=k=>{if(id!==spId)return;if(k>=parts.length){fin();return;}
+   const u=new SpeechSynthesisUtterance(parts[k].trim());u.lang='ru-RU';if(ruVoice)u.voice=ruVoice;u.rate=spRate;u.pitch=pitchAdj;
+   if(k===0)u.onstart=()=>$('mt').classList.add('talk');
+   u.onend=()=>run(k+1);u.onerror=()=>{if(id===spId)fin();};
+   SS.speak(u);};
+  run(0);},80);
+}
+function speakOld(t,done){
  if(!SS)return;SS.cancel();const id=++spId;
  setTimeout(()=>{if(id!==spId)return;
   const u=new SpeechSynthesisUtterance(clean(t));u.lang='ru-RU';if(ruVoice)u.voice=ruVoice;u.rate=1;u.pitch=1.1;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Память Python: мутация и перепривязка</title>
-<meta name="claude:search" content="Интерактивная пошаговая анимация того, как Python хранит имена и объекты в памяти при вызове функций со списками. Показывает мутацию списка через append и перепривязку имени внутри функции, с кадрами стека, кучей и счётчиком ссылок. Учебная визуализация для новичков и подготовки к собеседованию. Есть анимированный ментор-наставник, который комментирует каждый шаг, озвучка шагов голосом браузера с выбором мужского или женского голоса, мини-викторина с разбором ответов и адаптация под телефоны.">
+<meta name="claude:search" content="Интерактивная пошаговая анимация того, как Python хранит имена и объекты в памяти при вызове функций со списками. Показывает мутацию списка через append и перепривязку имени внутри функции, с кадрами стека, кучей и счётчиком ссылок. Учебная визуализация для новичков и подготовки к собеседованию. Есть анимированный ментор-наставник, который комментирует каждый шаг, озвучка шагов голосом браузера с выбором мужского или женского голоса, ментор в чёрной мантии реагирует на действия ученика (подсказки, вопросы, комментарии к ответам), мини-викторина с разбором ответов и адаптация под телефоны.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root{--bg:#eef2f6;--sf:#fff;--ink:#16212b;--mut:#5b6b7a;--ln:#cfd8e1;--nm:#0f766e;--nmb:#d9f2ee;--ob:#3730a3;--obb:#e8e9fb;--ch:#b45309;--chb:#fdecc8;--cd:#13202b;--cdi:#dbe6ef;
@@ -117,6 +117,12 @@ select:focus-visible{outline:3px solid var(--ch);outline-offset:2px}
 .vr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
 .vr select{max-width:100%;flex:1 1 140px}
 .vs p{margin:4px 0;color:var(--mut)}
+.ask{font-size:14px;margin-top:6px}
+.ask .rm{color:var(--ch);font-style:italic;margin-top:4px}
+.ask .qn{margin-top:4px;font-weight:600}
+.ask .ht{margin-top:4px;background:var(--chb);border-radius:8px;padding:4px 8px}
+.hbw{margin-top:6px}
+#hint{padding:5px 10px;font-size:13px;min-height:32px}
 @keyframes jp{40%{transform:translateY(-14px)}}
 @media (max-width:640px){
 .w{padding:12px 10px 24px}
@@ -176,10 +182,10 @@ input[type=range]{order:6;flex:1 0 60%}
 <div class="av" id="av" role="button" tabindex="0" aria-label="Ментор Пит. Нажмите, чтобы повторить фразу">
 <svg id="mt" class="m-hi" viewBox="0 0 125 125" aria-hidden="true">
 <g class="bob">
-<path d="M28 90 L15 102" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/>
+<path d="M28 90 L15 102" stroke="#1f2937" stroke-width="11" stroke-linecap="round"/><circle cx="14" cy="104" r="4.5" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/>
 <ellipse cx="60" cy="88" rx="32" ry="28" fill="#14b8a6" stroke="#0f766e" stroke-width="3"/>
-<ellipse cx="60" cy="96" rx="20" ry="17" fill="#ccfbf1"/>
-<g id="arm"><path d="M90 86 L112 76" stroke="#0f766e" stroke-width="7" stroke-linecap="round"/><circle cx="113" cy="75" r="5" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/></g>
+<path d="M26 84 Q60 70 94 84 L104 119 Q60 126 16 119 Z" fill="#111827" stroke="#475569" stroke-width="2"/><path d="M48 80 L60 100 L72 80 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><path d="M18 116 Q60 123 102 116" stroke="#f59e0b" stroke-width="2.5" fill="none"/>
+<g id="arm"><path d="M90 86 L112 76" stroke="#1f2937" stroke-width="11" stroke-linecap="round"/><circle cx="113" cy="75" r="5" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/></g>
 <circle cx="60" cy="52" r="30" fill="#14b8a6" stroke="#0f766e" stroke-width="3"/>
 <polygon points="60,8 98,22 60,36 22,22" fill="#1e293b"/>
 <rect x="44" y="26" width="32" height="11" rx="3" fill="#1e293b"/>
@@ -194,7 +200,7 @@ input[type=range]{order:6;flex:1 0 60%}
 <g id="spk" fill="#f59e0b" font-size="15"><text x="6" y="26">✦</text><text x="108" y="60">✦</text></g>
 </svg>
 </div>
-<div class="bub"><div class="nm2"><span>Ментор Пит</span><select id="vm" aria-label="Озвучка Пита"><option value="off">🔇 Без звука</option><option value="short">🔊 Кратко</option><option value="full">🔊 Подробно</option></select></div><div class="say" id="say"></div><div class="vn" id="vn"></div><details class="vs"><summary>⚙ Настроить голос</summary><div class="vr"><select id="vg" aria-label="Тембр"><option value="f">Женский голос</option><option value="m">Мужской голос</option></select><select id="vl" aria-label="Голос"></select></div><div class="vr"><label for="vr">Скорость</label><input type="range" id="vr" min="0.7" max="1.3" step="0.05" value="1"><button id="vt">Проверить голос</button></div><p>Самые приятные голоса обычно в Edge (Microsoft Svetlana и Dmitry Online Natural), в Chrome (Google русский), на iPhone и Mac (Milena, Yuri, Siri). Выберите лучший из списка.</p></details></div>
+<div class="bub"><div class="nm2"><span>Ментор Пит</span><select id="vm" aria-label="Озвучка Пита"><option value="off">🔇 Без звука</option><option value="short">🔊 Кратко</option><option value="full">🔊 Подробно</option></select></div><div class="say" id="say"></div><div class="ask" id="ask"></div><div class="hbw"><button id="hint" hidden>💡 Подсказка</button></div><div class="vn" id="vn"></div><details class="vs"><summary>⚙ Настроить голос</summary><div class="vr"><select id="vg" aria-label="Тембр"><option value="f">Женский голос</option><option value="m">Мужской голос</option></select><select id="vl" aria-label="Голос"></select></div><div class="vr"><label for="vr">Скорость</label><input type="range" id="vr" min="0.7" max="1.3" step="0.05" value="1"><button id="vt">Проверить голос</button></div><p>Самые приятные голоса обычно в Edge (Microsoft Svetlana и Dmitry Online Natural), в Chrome (Google русский), на iPhone и Mac (Milena, Yuri, Siri). Выберите лучший из списка.</p></details></div>
 </div>
 <div id="exp" aria-live="polite"></div>
 </div>
@@ -370,6 +376,47 @@ const SAY=[
 'Ты справился! Мутация видна всем, перепривязка только в своей области. Хочешь, пройдём ещё раз?'];
 const MOOD=['hi','think','think','point','point','point','idea','think','ask','idea','point','think','point','happy','happy','happy','happy'];
 let tw=null;
+let ext='',lastI=-1,idleT=null,qst=0,qwr=0,ri=0;
+const seen={},visits=[],hintShown={};
+const Q={3:'Сколько ссылок на этот список будет, когда мы вызовем add_element? Подумай и нажми «Вперёд».',5:'Как думаешь, увидит ли first_list изменение после append? Сначала предположи, потом проверь на следующем шаге.',8:'Сейчас будет присваивание items = [...]. Изменится ли после него список second_list?',11:'Что станет с новым списком, когда функция завершится: исчезнет или останется?',12:'Предположи, что выведут три print, а потом проверь следующими шагами.'};
+const H={3:'Каждое имя, указывающее на объект, это одна ссылка. Параметр функции тоже имя.',5:'Сравни стрелки: на какой объект указывают first_list и items?',6:'Посмотри на счётчик ссылок и на янтарную ячейку нового элемента: объект тот же, а содержимое изменилось.',8:'Присваивание не меняет объект, а переклеивает ярлык.',9:'Найди, какая стрелка у items изменилась, и сравни её со second_list.',11:'Объект живёт, пока на него есть хотя бы одна ссылка. Останется ли она после выхода из функции?',12:'Мутацию видно всем, у кого есть ссылка. Перепривязку видно только в своей области имён.'};
+function coach(i){
+ let r='';const d=i-lastI;
+ if(lastI>=0){
+  if(d<-1)r='Ты вернулся на несколько шагов назад. Отличная идея: повторение закрепляет.';
+  else if(d===-1)r='Вернулись на шаг назад. Присмотрись к стрелкам: что на них изменилось?';
+  else if(d>2)r='Ты перескочил сразу '+(d-1)+' шаг. Если запутаешься, вернись на шаг '+(lastI+2)+'.';
+ }
+ visits[i]=(visits[i]||0)+1;
+ if(visits[i]===3)r='Ты уже в третий раз на этом шаге, значит, он непростой.'+(H[i]?' Нажми на лампочку, я дам подсказку.':'');
+ if(i===steps.length-1&&!seen.end){seen.end=1;r='Ты дошёл до конца! Теперь проверь себя в викторине ниже.';}
+ lastI=i;return r;
+}
+function coachUI(i){
+ clearTimeout(idleT);
+ const rm=coach(i),act=!playing,q=act?Q[i]:'',remark=act?rm:'';
+ ext=(remark?remark+' ':'')+(q||'');
+ $('ask').innerHTML=(remark?`<div class='rm'>${remark}</div>`:'')+(q?`<div class='qn'>❓ ${q}</div>`:'')+(act&&hintShown[i]?`<div class='ht'>💡 ${H[i]}</div>`:'');
+ $('hint').hidden=!(H[i]&&act&&!hintShown[i]);
+ if(act)idleT=setTimeout(nudge,30000);
+}
+function nudge(){
+ if(playing)return;
+ const t=cur===0?'Нажми «Вперёд» или «Играть», и начнём.':((H[cur]&&!hintShown[cur])?'Задумался? Нажми на лампочку, и я дам подсказку.':'Если что-то неясно, вернись на шаг назад или нажми на меня, и я повторю.');
+ $('mt').setAttribute('class','m-ask');
+ $('ask').insertAdjacentHTML('beforeend',`<div class='rm'>${t}</div>`);
+ if(vmode()!=='off')speakText(t);
+}
+$('hint').onclick=()=>{
+ hintShown[cur]=1;clearTimeout(idleT);$('hint').hidden=true;
+ $('mt').setAttribute('class','m-idea');
+ $('ask').insertAdjacentHTML('beforeend',`<div class='ht'>💡 ${H[cur]}</div>`);
+ if(vmode()!=='off')speakText(H[cur]);
+};
+function pitSay(mood,t){clearTimeout(idleT);$('mt').setAttribute('class','m-'+mood);clearInterval(tw);$('say').textContent=t;$('ask').innerHTML='';$('hint').hidden=true;}
+const RY=['Верно! Так держать.','Отлично, ты уловил суть!','Именно так!','Правильно, ты думаешь как программист.'];
+const RN=['Не страшно, на ошибках и учатся.','Почти! Давай разберёмся.','Хороший заход, но тут есть подвох.','Ничего, это один из самых коварных моментов.'];
+function react(ok){ri++;if(ok&&qst>=3)return 'Уже '+qst+' подряд! Ты в ударе.';if(!ok&&qwr>=2)return 'Похоже, тема даётся непросто. Нажми «Показать на схеме» и посмотри шаг ещё раз.';return (ok?RY:RN)[ri%4];}
 function say(t){
  const el=$('say'),m=$('mt');clearInterval(tw);
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=t;m.classList.remove('talk');return;}
@@ -432,12 +479,12 @@ function speakOld(t,done){
   const end=()=>{if(id!==spId)return;$('mt').classList.remove('talk');if(done)done();};
   u.onend=end;u.onerror=end;SS.speak(u);},80);
 }
-function stepText(i){const S=steps[i];return SAY[i]+(vmode()==='full'?' '+S.title+'. '+S.text+' '+(S.key||''):'');}
+function stepText(i){const S=steps[i];return SAY[i]+(vmode()==='full'?' '+S.title+'. '+S.text+' '+(S.key||''):'')+' '+ext;}
 function tick(){if(cur>=steps.length-1){stop();return;}go(cur+1);}
 function speakStep(i){note();speakText(stepText(i),()=>{if(playing){clearTimeout(timer);timer=setTimeout(tick,1000);}});}
 function schedule(){if(vmode()==='off'){clearTimeout(timer);timer=setTimeout(tick,6500);}else speakStep(cur);}
 function mentor(i){
- $('mt').setAttribute('class','m-'+MOOD[i]);
+ $('mt').setAttribute('class','m-'+MOOD[i]);coachUI(i);
  if(vmode()==='off'){say(SAY[i]);if(playing){clearTimeout(timer);timer=setTimeout(tick,6500);}}
  else{clearInterval(tw);$('say').textContent=SAY[i];speakStep(i);}
 }
@@ -462,7 +509,7 @@ const qb=$('qb');
 function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function qIntro(){
  qb.innerHTML=`<p>Пит проверит, как ты понял память Python. Будет ${QZ.length} вопросов, после каждого есть разбор и кнопка «Показать на схеме». Включи озвучку в пузыре Пита, и он зачитает вопросы вслух.</p><div class="qa"><button class="pri" id="qgo">Начать викторину</button></div>`;
- $('qgo').onclick=()=>{stop();qi=0;qsc=0;qShow();};
+ $('qgo').onclick=()=>{stop();qi=0;qsc=0;qst=0;qwr=0;qShow();pitSay('ask','Начинаем! Читай вопрос внимательно, подвох бывает в мелочах.');};
 }
 function qShow(){
  const q=QZ[qi];qd=false;
@@ -472,20 +519,20 @@ function qShow(){
 }
 function qAns(k){
  if(qd)return;qd=true;stop();
- const q=QZ[qi],ok=k===q.a;if(ok)qsc++;
+ const q=QZ[qi],ok=k===q.a;if(ok){qsc++;qst++;qwr=0;}else{qst=0;qwr++;}const rx=react(ok);pitSay(ok?'happy':'think',rx);
  qb.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('ok');else if(j===k)b.classList.add('no');});
  const last=qi===QZ.length-1;
- $('fb').innerHTML=`<div class="fb${ok?'':' bad'}"><b>${ok?'🎉 Верно!':'🤔 Не совсем.'}</b> ${esc(q.why)}</div><div class="qa">${q.j!=null?'<button id="qj">Показать на схеме</button>':''}<button class="pri" id="qn">${last?'Результат':'Дальше'}</button></div>`;
+ $('fb').innerHTML=`<div class="fb${ok?'':' bad'}"><b>${ok?'🎉':'🤔'} Пит: ${esc(rx)}</b> ${esc(q.why)}</div><div class="qa">${q.j!=null?'<button id="qj">Показать на схеме</button>':''}<button class="pri" id="qn">${last?'Результат':'Дальше'}</button></div>`;
  if(q.j!=null)$('qj').onclick=()=>{stop();go(q.j);document.querySelector('.stage').scrollIntoView({behavior:'smooth'});};
  $('qn').onclick=()=>{qi++;if(qi<QZ.length)qShow();else qEnd();};
- if(vmode()!=='off')speakText((ok?'Верно! ':'Не совсем. ')+q.why);
+ if(vmode()!=='off')speakText(rx+' '+q.why);
 }
 function qEnd(){
  const n=QZ.length,msg=qsc===n?'Идеально! Ты настоящий мастер ссылок.':(qsc>=n-2?'Отличный результат! Ещё чуть-чуть, и будет идеально.':'Хорошее начало. Пройди анимацию ещё раз и попробуй снова.');
  qb.innerHTML=`<h3>Результат: ${qsc} из ${n}</h3><p>${msg}</p><div class="qa"><button class="pri" id="qr">Пройти ещё раз</button><button id="qg">К анимации</button></div>`;
- $('qr').onclick=()=>{qi=0;qsc=0;qShow();};
+ $('qr').onclick=()=>{qi=0;qsc=0;qst=0;qwr=0;qShow();pitSay('ask','Ещё раз? Отлично, повторение — мать учения.');};
  $('qg').onclick=()=>{stop();go(0);document.querySelector('.stage').scrollIntoView({behavior:'smooth'});};
- if(vmode()!=='off')speakText('Результат: '+qsc+' из '+n+'. '+msg);
+ pitSay(qsc>=n-1?'happy':'think',msg);if(vmode()!=='off')speakText('Результат: '+qsc+' из '+n+'. '+msg);
 }
 qIntro();
 $('vm').onchange=()=>{stop();note();if(vmode()==='off')say(SAY[cur]);else speakStep(cur);};

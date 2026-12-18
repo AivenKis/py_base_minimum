@@ -399,6 +399,104 @@
       .mentor-avatar, .mentor-eyes, .mentor-antenna, .mentor-avatar.is-speaking .mentor-mouth { animation:none !important; }
     }
 
+  
+    /* Викторина и озвучка Байта */
+    .hero-tools { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:9px; }
+    .feature-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border:1px solid rgba(98,229,208,.34); border-radius:11px; background:linear-gradient(110deg,rgba(98,229,208,.16),rgba(169,154,255,.15)); color:#b9f4e9; font-size:12px; font-weight:800; cursor:pointer; transition:transform .16s,border-color .16s,background .16s; }
+    .feature-btn:hover { transform:translateY(-1px); border-color:rgba(98,229,208,.6); }
+    .voice-panel, .quiz-section { margin-top:16px; border:1px solid var(--line); border-radius:18px; background:linear-gradient(145deg,rgba(18,27,46,.93),rgba(12,18,31,.96)); box-shadow:var(--shadow); }
+    .voice-panel { padding:16px 18px; }
+    .voice-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:13px; }
+    .voice-title { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:850; }
+    .voice-title-icon { display:grid; place-items:center; width:30px; height:30px; border-radius:9px; color:var(--cyan); background:var(--cyan-soft); font-size:15px; }
+    .voice-description { color:var(--muted); font-size:11px; }
+    .voice-controls { display:grid; grid-template-columns:minmax(220px,1.4fr) minmax(160px,1fr) minmax(120px,.65fr) auto auto; align-items:center; gap:9px; }
+    .voice-toggle { display:flex; align-items:center; gap:9px; min-height:38px; color:var(--text); font-size:12px; font-weight:650; cursor:pointer; }
+    .voice-toggle input { width:17px; height:17px; accent-color:var(--cyan); flex:none; }
+    .voice-control-select { width:100%; min-width:0; padding:9px 10px; border:1px solid var(--line); border-radius:10px; background:#111a2b; color:var(--text); font-size:11px; }
+    .voice-action { min-height:38px; padding:8px 11px; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.045); color:var(--text); font-size:11px; font-weight:750; cursor:pointer; white-space:nowrap; }
+    .voice-action.primary { border-color:rgba(98,229,208,.3); background:var(--cyan-soft); color:var(--cyan); }
+    .voice-action:hover { border-color:rgba(98,229,208,.45); }
+    .voice-status { display:flex; align-items:center; gap:8px; min-height:20px; margin:11px 1px 0; color:var(--muted); font-size:10px; }
+    .voice-status::before { content:""; width:6px; height:6px; flex:none; border-radius:50%; background:var(--subtle); }
+    .voice-status.active::before { background:var(--green); box-shadow:0 0 9px var(--green); }
+    body.light .feature-btn { color:#08786f; background:linear-gradient(110deg,#e4f8f4,#f0edff); border-color:#b9e8df; }
+    body.light .feature-btn:hover { border-color:#83cfc2; background:linear-gradient(110deg,#d9f4ee,#e9e5ff); }
+    body.light .voice-panel, body.light .quiz-section { background:rgba(255,255,255,.97); border-color:#d6dfec; }
+    body.light .voice-title { color:#263653; }
+    body.light .voice-toggle { color:#34435f; }
+    body.light .voice-control-select { color:#263653; background:#fff; border-color:#d2dceb; }
+    body.light .voice-action { color:#34435f; background:#f7f9fd; border-color:#d2dceb; }
+    body.light .voice-action.primary { color:#08786f; background:#e4f8f4; border-color:#b9e8df; }
+    body.light .voice-status { color:#52627e; }
+    .quiz-section { padding:19px; }
+    .quiz-section[hidden] { display:none !important; }
+    .quiz-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:14px; }
+    .quiz-eyebrow { margin-bottom:5px; color:var(--cyan); font-size:10px; font-weight:900; letter-spacing:.15em; text-transform:uppercase; }
+    .quiz-heading h2 { margin:0; color:var(--text); font-size:clamp(19px,2.4vw,25px); letter-spacing:-.025em; }
+    .quiz-subtitle { margin:5px 0 0; color:var(--muted); font-size:12px; }
+    .quiz-close { display:grid; place-items:center; width:34px; height:34px; flex:none; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.04); color:var(--muted); font-size:18px; cursor:pointer; }
+    .quiz-progress-wrap { display:flex; align-items:center; gap:12px; margin:14px 0 18px; }
+    .quiz-progress-label { color:var(--muted); font:700 10px var(--mono); white-space:nowrap; }
+    .quiz-progress { height:7px; flex:1; overflow:hidden; border-radius:99px; background:rgba(130,150,185,.15); }
+    .quiz-progress-fill { height:100%; width:0; border-radius:inherit; background:linear-gradient(90deg,var(--cyan),var(--violet)); transition:width .25s ease; }
+    .quiz-question-card { padding:clamp(15px,2.2vw,22px); border:1px solid var(--line); border-radius:15px; background:rgba(255,255,255,.025); }
+    .quiz-question-meta { display:flex; align-items:center; gap:8px; margin-bottom:9px; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .quiz-question-meta span:last-child { padding:3px 7px; border:1px solid rgba(169,154,255,.2); border-radius:99px; color:var(--violet); background:var(--violet-soft); letter-spacing:0; }
+    .quiz-question { margin:0 0 15px; color:var(--text); font-size:clamp(16px,2vw,20px); line-height:1.4; }
+    .quiz-options { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .quiz-option { display:flex; align-items:flex-start; gap:10px; width:100%; min-height:53px; padding:12px; border:1px solid var(--line); border-radius:11px; background:rgba(255,255,255,.035); color:var(--text); text-align:left; font-size:12px; line-height:1.45; cursor:pointer; transition:border-color .16s,background .16s,transform .16s; }
+    .quiz-option:hover:not(:disabled) { transform:translateY(-1px); border-color:rgba(98,229,208,.45); background:var(--cyan-soft); }
+    .quiz-option:disabled { cursor:default; }
+    .quiz-option-letter { display:grid; place-items:center; width:23px; height:23px; flex:none; border:1px solid var(--line); border-radius:7px; color:var(--muted); font:700 10px var(--mono); }
+    .quiz-option.correct { border-color:rgba(80,190,135,.62); background:rgba(80,190,135,.12); }
+    .quiz-option.correct .quiz-option-letter { color:#75dfa4; border-color:rgba(80,190,135,.5); }
+    .quiz-option.incorrect { border-color:rgba(238,117,129,.62); background:rgba(238,117,129,.10); }
+    .quiz-option.incorrect .quiz-option-letter { color:#ff9da7; border-color:rgba(238,117,129,.5); }
+    .quiz-feedback { margin-top:13px; padding:12px 13px; border:1px solid var(--line); border-radius:11px; color:var(--muted); background:rgba(255,255,255,.025); font-size:12px; line-height:1.55; }
+    .quiz-feedback.good { border-color:rgba(80,190,135,.35); background:rgba(80,190,135,.09); color:#b8f0cd; }
+    .quiz-feedback.bad { border-color:rgba(238,117,129,.32); background:rgba(238,117,129,.08); color:#ffd0d3; }
+    body.light .quiz-heading h2, body.light .quiz-question { color:#263653; }
+    body.light .quiz-question-card { background:#fbfcff; border-color:#dbe3ef; }
+    body.light .quiz-option { color:#2c3b57; background:#fff; border-color:#d5deeb; }
+    body.light .quiz-option-letter { color:#64738d; border-color:#d5deeb; }
+    body.light .quiz-option.correct { background:#eaf8ef; border-color:#9dd8b2; color:#215d3b; }
+    body.light .quiz-option.correct .quiz-option-letter { color:#237e57; border-color:#9dd8b2; }
+    body.light .quiz-option.incorrect { background:#fff0f0; border-color:#e8b3b7; color:#863f48; }
+    body.light .quiz-option.incorrect .quiz-option-letter { color:#a74652; border-color:#e8b3b7; }
+    body.light .quiz-feedback { color:#53627d; background:#f7f9fd; border-color:#dbe3ef; }
+    body.light .quiz-feedback.good { color:#245d3b; background:#edf9f1; border-color:#b9e5c7; }
+    body.light .quiz-feedback.bad { color:#813e47; background:#fff2f2; border-color:#edc4c7; }
+    .quiz-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:13px; }
+    .quiz-score-hint { color:var(--muted); font-size:11px; }
+    .quiz-next { min-height:39px; padding:9px 15px; border:1px solid rgba(98,229,208,.32); border-radius:10px; background:linear-gradient(110deg,rgba(98,229,208,.18),rgba(169,154,255,.17)); color:var(--cyan); font-size:12px; font-weight:850; cursor:pointer; }
+    .quiz-next:disabled { opacity:.35; cursor:not-allowed; }
+    .quiz-result { padding:24px 12px 17px; text-align:center; }
+    .quiz-result-mark { display:grid; place-items:center; width:64px; height:64px; margin:0 auto 13px; border:1px solid rgba(98,229,208,.3); border-radius:20px; background:var(--cyan-soft); color:var(--cyan); font-size:29px; }
+    .quiz-result h3 { margin:0 0 8px; color:var(--text); font-size:24px; }
+    .quiz-result-score { margin:0 0 8px; color:var(--cyan); font:800 30px var(--mono); }
+    .quiz-result p { max-width:540px; margin:0 auto 16px; color:var(--muted); font-size:13px; }
+    .quiz-result-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; }
+    body.light .quiz-result h3 { color:#263653; }
+    body.light .quiz-next { color:#08786f; }
+    @media (max-width:980px) {
+      .voice-controls { grid-template-columns:1fr 1fr; }
+      .voice-toggle { grid-column:1 / -1; }
+    }
+    @media (max-width:620px) {
+      .hero-tools { justify-content:flex-start; }
+      .voice-panel { padding:14px; }
+      .voice-top { align-items:flex-start; flex-direction:column; gap:4px; }
+      .voice-controls { grid-template-columns:1fr 1fr; }
+      .voice-toggle { grid-column:1 / -1; }
+      .voice-control-select:first-of-type { grid-column:1 / -1; }
+      .voice-action { width:100%; }
+      .quiz-section { padding:13px; }
+      .quiz-options { grid-template-columns:1fr; }
+      .quiz-footer { align-items:stretch; flex-direction:column; }
+      .quiz-next { width:100%; }
+    }
+
   </style>
 </head>
 <body>
@@ -422,6 +520,9 @@
           <span class="topic-pill cyan">● Мутация</span>
           <span class="topic-pill violet">● Объекты и ссылки</span>
           <span class="topic-pill">● Область видимости</span>
+        </div>
+        <div class="hero-tools">
+          <button class="feature-btn" id="openQuizBtn" type="button">✧ Проверить знания · Викторина</button>
         </div>
       </div>
     </section>
@@ -550,6 +651,52 @@
         <div class="mentor-footnote"><span>🤖</span> Подсказки меняются вместе с выполнением кода</div>
       </div>
       <div class="mentor-bubble-decoration" aria-hidden="true"><span>Py</span><span>{ }</span><span>↗</span></div>
+    </section>
+
+    <section class="voice-panel" aria-label="Озвучка наставника Байт">
+      <div class="voice-top">
+        <div>
+          <div class="voice-title"><span class="voice-title-icon">♫</span> Байт может озвучивать урок</div>
+          <div class="voice-description">Голос синтезируется браузером — аудиофайлы и регистрация не нужны.</div>
+        </div>
+      </div>
+      <div class="voice-controls">
+        <label class="voice-toggle" for="autoSpeakSteps"><input id="autoSpeakSteps" type="checkbox"><span>Озвучивать каждый шаг автоматически</span></label>
+        <select class="voice-control-select" id="voiceSelect" aria-label="Голос озвучки"><option value="">Автоматический русский голос</option></select>
+        <select class="voice-control-select" id="voiceRate" aria-label="Скорость речи">
+          <option value="0.82">Медленно</option><option value="0.95" selected>Обычно</option><option value="1.08">Быстрее</option>
+        </select>
+        <button class="voice-action primary" id="speakStepBtn" type="button">🔊 Озвучить шаг</button>
+        <button class="voice-action" id="stopVoiceBtn" type="button">■ Стоп</button>
+      </div>
+      <div class="voice-status" id="voiceStatus" role="status" aria-live="polite">Выбери голос и нажми «Озвучить шаг». Для автоматического режима включи переключатель.</div>
+    </section>
+
+    <section class="quiz-section" id="quizSection" aria-label="Викторина по Python" hidden>
+      <div class="quiz-heading">
+        <div>
+          <div class="quiz-eyebrow">BYTE QUIZ · ПРОВЕРКА ЗНАНИЙ</div>
+          <h2>Проверим, как ты понял работу памяти?</h2>
+          <p class="quiz-subtitle">8 вопросов по этому примеру. Выбирай ответ — Байт объяснит, почему он верный или нет.</p>
+        </div>
+        <button class="quiz-close" id="closeQuizBtn" type="button" aria-label="Закрыть викторину">×</button>
+      </div>
+      <div class="quiz-progress-wrap" id="quizProgressWrap">
+        <span class="quiz-progress-label" id="quizProgressLabel">Вопрос 1 / 8</span>
+        <div class="quiz-progress"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+        <span class="quiz-progress-label" id="quizProgressPercent">0%</span>
+      </div>
+      <div class="quiz-question-card" id="quizQuestionCard">
+        <div class="quiz-question-meta"><span id="quizQuestionNumber">ВОПРОС 01</span><span>один правильный ответ</span></div>
+        <h3 class="quiz-question" id="quizQuestion">Как изменится first_list после вызова add_element(first_list)?</h3>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback" hidden aria-live="polite"></div>
+        <div class="quiz-footer">
+          <span class="quiz-score-hint" id="quizScoreHint">Правильных ответов: 0</span>
+          <button class="quiz-next" id="quizNextBtn" type="button" disabled>Следующий вопрос →</button>
+        </div>
+      </div>
+      <div class="quiz-result" id="quizResult" hidden></div>
     </section>
 
     <section class="bottom-grid" aria-label="Ключевые понятия">
@@ -820,9 +967,14 @@
       $('mentorMessage').textContent = message;
       $('mentorStepTag').textContent = `Шаг ${index + 1} / ${steps.length}`;
       const avatar = $('mentorAvatar');
-      avatar.classList.add('is-speaking');
-      if (mentorTimer !== null) clearTimeout(mentorTimer);
-      mentorTimer = setTimeout(() => avatar.classList.remove('is-speaking'), 1050);
+      if ($('autoSpeakSteps') && $('autoSpeakSteps').checked && speechSupported) {
+        speakCurrentStep(index);
+      } else {
+        stopSpeech(false);
+        avatar.classList.add('is-speaking');
+        if (mentorTimer !== null) clearTimeout(mentorTimer);
+        mentorTimer = setTimeout(() => avatar.classList.remove('is-speaking'), 1050);
+      }
     }
 
     function render(index) {
@@ -860,10 +1012,20 @@
     function go(index) { render(index); }
     function stopPlayback() {
       if (timer !== null) { clearInterval(timer); timer = null; }
+      voicePlaybackActive = false;
+      if (voiceAdvanceTimer !== null) { clearTimeout(voiceAdvanceTimer); voiceAdvanceTimer = null; }
       $('playBtn').textContent = '▶ Играть';
     }
     function startPlayback() {
-      if (timer !== null) { stopPlayback(); return; }
+      if (timer !== null || voicePlaybackActive) { stopPlayback(); return; }
+      const useNarration = $('autoSpeakSteps') && $('autoSpeakSteps').checked && speechSupported;
+      if (useNarration) {
+        voicePlaybackActive = true;
+        $('playBtn').textContent = 'Ⅱ Пауза';
+        if (current >= steps.length - 1) go(0);
+        else speakCurrentStep(current);
+        return;
+      }
       if (current >= steps.length - 1) go(0);
       $('playBtn').textContent = 'Ⅱ Пауза';
       timer = setInterval(() => {
@@ -903,6 +1065,314 @@
     const consoleStyle = document.createElement('style');
     consoleStyle.textContent = '.console-line{display:flex;gap:13px;padding:2px 0;color:#a8e8b5}.console-line span{color:#5d718d}.console-line code{color:#b9f1c0;font:12px var(--mono)}.console-empty{color:#667692;font:11px var(--mono)} body.light .console-card{background:#172238!important}';
     document.head.appendChild(consoleStyle);
+
+
+    // ---------------------- Озвучка Байта ----------------------
+    const speechSupported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+    let speechVoices = [];
+    let speechRunId = 0;
+    let voicePlaybackActive = false;
+    let voiceAdvanceTimer = null;
+
+    function setVoiceStatus(message, active = false) {
+      const status = $('voiceStatus');
+      if (!status) return;
+      status.textContent = message;
+      status.classList.toggle('active', active);
+    }
+
+    function refreshSpeechVoices() {
+      if (!speechSupported) return;
+      speechVoices = window.speechSynthesis.getVoices() || [];
+      const select = $('voiceSelect');
+      const previous = select.value;
+      select.innerHTML = '<option value="">Автоматический русский голос</option>';
+      const sorted = speechVoices.map((voice, index) => ({ voice, index }))
+        .sort((a, b) => Number(b.voice.lang.toLowerCase().startsWith('ru')) - Number(a.voice.lang.toLowerCase().startsWith('ru')));
+      sorted.forEach(({ voice, index }) => {
+        const option = document.createElement('option');
+        option.value = String(index);
+        option.textContent = `${voice.name} · ${voice.lang || 'язык не указан'}`;
+        select.appendChild(option);
+      });
+      if ([...select.options].some(option => option.value === previous)) select.value = previous;
+      const russian = speechVoices.some(voice => voice.lang && voice.lang.toLowerCase().startsWith('ru'));
+      if (speechVoices.length && russian) {
+        setVoiceStatus('Голоса загружены. Можно включить автоматическую озвучку или слушать шаги по одному.');
+      } else if (speechVoices.length) {
+        setVoiceStatus('В системе не найден русский голос. Можно выбрать другой голос, но произношение русских слов может быть неестественным.');
+      } else {
+        setVoiceStatus('Браузер пока не сообщил список голосов. Попробуй нажать «Озвучить шаг» — будет использован голос по умолчанию, если он доступен.');
+      }
+    }
+
+    function stopSpeech(updateStatus = true) {
+      speechRunId++;
+      if (speechSupported) window.speechSynthesis.cancel();
+      $('mentorAvatar').classList.remove('is-speaking');
+      if (updateStatus) setVoiceStatus('Озвучка остановлена.');
+    }
+
+    function buildStepSpeech(index) {
+      const step = steps[index];
+      return `Байт. Шаг ${index + 1} из ${steps.length}. ${step.title}. ${step.description} Главное: ${step.takeaway}`;
+    }
+
+    function speakCurrentStep(index = current) {
+      if (!speechSupported) {
+        setVoiceStatus('В этом браузере нет поддержки синтеза речи. Попробуй актуальную версию Chrome или Edge.');
+        return;
+      }
+      const runId = ++speechRunId;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(buildStepSpeech(index));
+      utterance.lang = 'ru-RU';
+      utterance.rate = Number($('voiceRate').value) || 0.95;
+      utterance.pitch = 1.03;
+      const selectedIndex = $('voiceSelect').value;
+      if (selectedIndex !== '') {
+        const selectedVoice = speechVoices[Number(selectedIndex)];
+        if (selectedVoice) {
+          utterance.voice = selectedVoice;
+          utterance.lang = selectedVoice.lang || 'ru-RU';
+        }
+      } else {
+        const russianVoice = speechVoices.find(voice => voice.lang && voice.lang.toLowerCase().startsWith('ru'));
+        if (russianVoice) {
+          utterance.voice = russianVoice;
+          utterance.lang = russianVoice.lang;
+        }
+      }
+      utterance.onstart = () => {
+        if (runId !== speechRunId) return;
+        $('mentorAvatar').classList.add('is-speaking');
+        setVoiceStatus(`Байт озвучивает шаг ${index + 1}: «${steps[index].title}»`, true);
+      };
+      utterance.onend = () => {
+        if (runId !== speechRunId) return;
+        $('mentorAvatar').classList.remove('is-speaking');
+        setVoiceStatus(`Шаг ${index + 1} озвучен.`, false);
+        if (voicePlaybackActive) {
+          if (voiceAdvanceTimer !== null) clearTimeout(voiceAdvanceTimer);
+          voiceAdvanceTimer = setTimeout(() => {
+            voiceAdvanceTimer = null;
+            if (!voicePlaybackActive) return;
+            if (current >= steps.length - 1) {
+              stopPlayback();
+            } else {
+              go(current + 1);
+            }
+          }, 650);
+        }
+      };
+      utterance.onerror = event => {
+        if (runId !== speechRunId || event.error === 'canceled' || event.error === 'interrupted') return;
+        $('mentorAvatar').classList.remove('is-speaking');
+        setVoiceStatus(`Не удалось озвучить этот шаг (${event.error || 'ошибка синтеза речи'}).`);
+        if (voicePlaybackActive) stopPlayback();
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    if (!speechSupported) {
+      $('autoSpeakSteps').disabled = true;
+      $('voiceSelect').disabled = true;
+      $('voiceRate').disabled = true;
+      $('speakStepBtn').disabled = true;
+      $('stopVoiceBtn').disabled = true;
+      setVoiceStatus('Синтез речи не поддерживается этим браузером. Для озвучки используй Chrome или Edge.');
+    } else {
+      refreshSpeechVoices();
+      window.speechSynthesis.addEventListener('voiceschanged', refreshSpeechVoices);
+      // В некоторых браузерах voiceschanged приходит с небольшой задержкой.
+      setTimeout(refreshSpeechVoices, 500);
+    }
+
+    $('autoSpeakSteps').addEventListener('change', event => {
+      if (event.target.checked) {
+        if (timer !== null) stopPlayback();
+        speakCurrentStep(current);
+      } else {
+        if (voicePlaybackActive) stopPlayback();
+        stopSpeech();
+      }
+    });
+    $('speakStepBtn').addEventListener('click', () => speakCurrentStep(current));
+    $('stopVoiceBtn').addEventListener('click', () => {
+      $('autoSpeakSteps').checked = false;
+      if (voicePlaybackActive) stopPlayback();
+      stopSpeech();
+    });
+
+    // ---------------------- Викторина Байта ----------------------
+    const QUIZ_QUESTIONS = [
+      {
+        question: 'Что будет содержать first_list после выполнения add_element(first_list)?',
+        options: ["['Java']", "['Java', 'Python']", "['Python']", "['JavaScript', 'Python']"],
+        answer: 1,
+        explanation: 'items и first_list указывают на один список. append("Python") меняет именно этот существующий объект, поэтому изменение видно через first_list.'
+      },
+      {
+        question: 'Что получает параметр items при вызове add_element(first_list)?',
+        options: ['Независимую копию списка', 'Только текстовое имя first_list', 'Ссылку на тот же объект списка', 'Новый пустой список'],
+        answer: 2,
+        explanation: 'При вызове функции локальное имя items связывается с тем же объектом, на который ссылается first_list. Python автоматически не копирует список.'
+      },
+      {
+        question: 'Какое действие выполняет выражение items.append("Python")?',
+        options: ['Создаёт новый список', 'Изменяет существующий список', 'Меняет имя first_list', 'Возвращает копию списка'],
+        answer: 1,
+        explanation: 'append() — операция мутации: она добавляет элемент в уже существующий список, не создавая новый список.'
+      },
+      {
+        question: 'На какой объект сначала указывает items внутри replace_element(second_list)?',
+        options: ["На ['Java']", "На ['JavaScript']", "На ['Selenium', 'Pytest']", 'На пустой список'],
+        answer: 1,
+        explanation: 'В момент вызова items получает ссылку на тот объект, на который указывает second_list: список ["JavaScript"]. Перепривязка ещё не произошла.'
+      },
+      {
+        question: 'Что происходит после строки items = ["Selenium", "Pytest"]?',
+        options: ['Изменяется содержимое second_list', 'Создаётся новый объект, и локальное items связывается с ним', 'Оба списка объединяются', 'second_list удаляется из памяти'],
+        answer: 1,
+        explanation: 'Создаётся новый список. Локальное имя items начинает ссылаться на него, а second_list продолжает указывать на прежний объект ["JavaScript"].'
+      },
+      {
+        question: 'Какое содержимое останется у second_list после выполнения replace_element(second_list)?',
+        options: ["['JavaScript']", "['JavaScript', 'QA']", "['Selenium', 'Pytest']", "['Selenium', 'Pytest', 'QA']"],
+        answer: 0,
+        explanation: 'После перепривязки items указывает на новый список. Поэтому append("QA") меняет новый объект, а исходный список second_list остаётся ["JavaScript"].'
+      },
+      {
+        question: 'Что возвращает выражение return items в этой функции?',
+        options: ['Копию списка', 'Само имя items как текст', 'Ссылку на новый список с Selenium, Pytest и QA', 'Исходный список JavaScript'],
+        answer: 2,
+        explanation: 'return передаёт наружу объектное значение — здесь ссылку на новый список. Копирование списка при return не выполняется.'
+      },
+      {
+        question: 'На какой объект будет ссылаться result после завершения функции?',
+        options: ["На ['Java']", "На ['JavaScript']", "На ['Java', 'Python']", "На ['Selenium', 'Pytest', 'QA']"],
+        answer: 3,
+        explanation: 'Возвращённая из replace_element() ссылка присваивается переменной result. Поэтому result связан с новым списком ["Selenium", "Pytest", "QA"].'
+      }
+    ];
+
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function openQuiz() {
+      stopPlayback();
+      stopSpeech(false);
+      $('quizSection').hidden = false;
+      resetQuiz();
+      $('quizSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closeQuiz() {
+      $('quizSection').hidden = true;
+    }
+
+    function resetQuiz() {
+      quizIndex = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      $('quizProgressWrap').hidden = false;
+      $('quizQuestionCard').hidden = false;
+      $('quizResult').hidden = true;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const question = QUIZ_QUESTIONS[quizIndex];
+      quizAnswered = false;
+      $('quizProgressLabel').textContent = `Вопрос ${quizIndex + 1} / ${QUIZ_QUESTIONS.length}`;
+      $('quizProgressPercent').textContent = `${Math.round((quizIndex / QUIZ_QUESTIONS.length) * 100)}%`;
+      $('quizProgressFill').style.width = `${(quizIndex / QUIZ_QUESTIONS.length) * 100}%`;
+      $('quizQuestionNumber').textContent = `ВОПРОС ${String(quizIndex + 1).padStart(2, '0')}`;
+      $('quizQuestion').textContent = question.question;
+      $('quizScoreHint').textContent = `Правильных ответов: ${quizScore}`;
+      $('quizFeedback').hidden = true;
+      $('quizFeedback').className = 'quiz-feedback';
+      $('quizNextBtn').disabled = true;
+      $('quizNextBtn').textContent = quizIndex === QUIZ_QUESTIONS.length - 1 ? 'Посмотреть результат →' : 'Следующий вопрос →';
+      $('quizOptions').innerHTML = question.options.map((option, index) => `
+        <button class="quiz-option" type="button" data-option-index="${index}">
+          <span class="quiz-option-letter">${String.fromCharCode(65 + index)}</span><span>${escapeHTML(option)}</span>
+        </button>`).join('');
+      $('quizOptions').querySelectorAll('.quiz-option').forEach(button => {
+        button.addEventListener('click', () => chooseQuizAnswer(Number(button.dataset.optionIndex)));
+      });
+    }
+
+    function chooseQuizAnswer(answerIndex) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const question = QUIZ_QUESTIONS[quizIndex];
+      const correct = answerIndex === question.answer;
+      if (correct) quizScore++;
+      $('quizOptions').querySelectorAll('.quiz-option').forEach((button, index) => {
+        button.disabled = true;
+        if (index === question.answer) button.classList.add('correct');
+        else if (index === answerIndex) button.classList.add('incorrect');
+      });
+      const feedback = $('quizFeedback');
+      feedback.hidden = false;
+      feedback.classList.add(correct ? 'good' : 'bad');
+      feedback.innerHTML = `<strong>${correct ? 'Верно! Отличная работа.' : 'Почти! Давай разберёмся.'}</strong><br>${escapeHTML(question.explanation)}`;
+      $('quizScoreHint').textContent = `Правильных ответов: ${quizScore}`;
+      $('quizNextBtn').disabled = false;
+    }
+
+    function showQuizResult() {
+      $('quizProgressWrap').hidden = true;
+      $('quizQuestionCard').hidden = true;
+      const percent = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+      let title, message, icon;
+      if (quizScore === QUIZ_QUESTIONS.length) {
+        title = 'Идеально!'; icon = '🏆';
+        message = 'Ты уверенно различаешь мутацию, перепривязку и возврат объекта. Байт гордится тобой!';
+      } else if (quizScore >= 6) {
+        title = 'Очень хороший результат!'; icon = '✨';
+        message = 'Основная логика уже понятна. Повтори вопросы с ошибками и попробуй закрепить результат.';
+      } else if (quizScore >= 4) {
+        title = 'Хорошее начало!'; icon = '🧠';
+        message = 'Некоторые моменты стоит повторить. Вернись к шагам перепривязки и возврата — там скрыта главная идея.';
+      } else {
+        title = 'Продолжим тренировку!'; icon = '🚀';
+        message = 'Это непростая тема с первого раза. Пройди визуализацию ещё раз и попробуй викторину повторно.';
+      }
+      $('quizResult').hidden = false;
+      $('quizProgressFill').style.width = '100%';
+      $('quizResult').innerHTML = `
+        <div class="quiz-result-mark">${icon}</div>
+        <h3>${title}</h3>
+        <div class="quiz-result-score">${quizScore} / ${QUIZ_QUESTIONS.length}</div>
+        <p>${message}<br>Результат: ${percent}% правильных ответов.</p>
+        <div class="quiz-result-actions">
+          <button class="quiz-next" id="retryQuizBtn" type="button">↻ Пройти ещё раз</button>
+          <button class="voice-action" id="returnLessonBtn" type="button">Вернуться к уроку</button>
+        </div>`;
+      $('retryQuizBtn').addEventListener('click', resetQuiz);
+      $('returnLessonBtn').addEventListener('click', closeQuiz);
+      $('quizProgressPercent').textContent = '100%';
+    }
+
+    $('openQuizBtn').addEventListener('click', openQuiz);
+    $('closeQuizBtn').addEventListener('click', closeQuiz);
+    $('quizNextBtn').addEventListener('click', () => {
+      if (!quizAnswered) return;
+      if (quizIndex >= QUIZ_QUESTIONS.length - 1) {
+        showQuizResult();
+      } else {
+        quizIndex++;
+        renderQuizQuestion();
+      }
+    });
+
+    // При закрытии вкладки прекращаем воспроизведение речи.
+    window.addEventListener('beforeunload', () => {
+      if (speechSupported) window.speechSynthesis.cancel();
+    });
 
     render(0);
   </script>

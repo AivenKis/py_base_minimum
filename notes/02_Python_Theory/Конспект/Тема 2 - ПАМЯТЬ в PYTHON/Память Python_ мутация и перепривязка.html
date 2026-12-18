@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Память Python: мутация и перепривязка</title>
-<meta name="claude:search" content="Интерактивная пошаговая анимация того, как Python хранит имена и объекты в памяти при вызове функций со списками. Показывает мутацию списка через append и перепривязку имени внутри функции, с кадрами стека, кучей и счётчиком ссылок. Учебная визуализация для новичков и подготовки к собеседованию. Есть анимированный ментор-наставник, который комментирует каждый шаг, и адаптация под телефоны.">
+<meta name="claude:search" content="Интерактивная пошаговая анимация того, как Python хранит имена и объекты в памяти при вызове функций со списками. Показывает мутацию списка через append и перепривязку имени внутри функции, с кадрами стека, кучей и счётчиком ссылок. Учебная визуализация для новичков и подготовки к собеседованию. Есть анимированный ментор-наставник, который комментирует каждый шаг, озвучка шагов голосом браузера, мини-викторина с разбором ответов и адаптация под телефоны.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root{--bg:#eef2f6;--sf:#fff;--ink:#16212b;--mut:#5b6b7a;--ln:#cfd8e1;--nm:#0f766e;--nmb:#d9f2ee;--ob:#3730a3;--obb:#e8e9fb;--ch:#b45309;--chb:#fdecc8;--cd:#13202b;--cdi:#dbe6ef;
@@ -96,6 +96,22 @@ pre{background:var(--cd);color:var(--cdi);border-radius:8px;padding:10px;font-si
 .m-point #pp{transform:translate(-3px,-1px)}
 .m-happy #mouth{transform:scale(1.5,2.2)}
 .av.jump svg{animation:jp .5s}
+.nm2{display:flex;justify-content:space-between;align-items:center;gap:8px}
+select{font:600 13px Onest,sans-serif;padding:5px 8px;border-radius:8px;border:1px solid var(--nm);background:var(--sf);color:var(--ink);max-width:150px}
+select:focus-visible{outline:3px solid var(--ch);outline-offset:2px}
+.vn{display:none;font-size:12px;color:var(--ch);margin-top:4px}
+.quiz h2{margin:0 0 8px;font-size:20px;color:var(--ink)}
+.quiz p{margin:0 0 8px;max-width:70ch}
+.qm{color:var(--mut);font-size:13px;margin-bottom:6px}
+.qq{font-weight:600}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{text-align:left;font:500 15px Onest,sans-serif;white-space:normal;min-height:44px}
+.opt.ok{border-color:var(--nm);background:var(--nmb)}
+.opt.no{border-color:#dc2626;background:rgba(220,38,38,.14)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{border-left:4px solid var(--nm);background:var(--nmb);border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0}
+.fb.bad{border-left-color:#dc2626;background:rgba(220,38,38,.1)}
+.qa{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 @keyframes jp{40%{transform:translateY(-14px)}}
 @media (max-width:640px){
 .w{padding:12px 10px 24px}
@@ -173,11 +189,12 @@ input[type=range]{order:6;flex:1 0 60%}
 <g id="spk" fill="#f59e0b" font-size="15"><text x="6" y="26">✦</text><text x="108" y="60">✦</text></g>
 </svg>
 </div>
-<div class="bub"><div class="nm2">Ментор Пит</div><div class="say" id="say"></div></div>
+<div class="bub"><div class="nm2"><span>Ментор Пит</span><select id="vm" aria-label="Озвучка Пита"><option value="off">🔇 Без звука</option><option value="short">🔊 Кратко</option><option value="full">🔊 Подробно</option></select></div><div class="say" id="say"></div><div class="vn" id="vn"></div></div>
 </div>
 <div id="exp" aria-live="polite"></div>
 </div>
 
+<div class="card quiz" style="margin-top:14px"><h2>Викторина от Пита</h2><div id="qb"></div></div>
 <div class="exs">
   <div class="card">
     <h3>Пример 1. Ярлык и коробка</h3>
@@ -354,21 +371,89 @@ function say(t){
  let k=0;el.textContent='';m.classList.add('talk');
  tw=setInterval(()=>{k++;el.textContent=t.slice(0,k);if(k>=t.length){clearInterval(tw);m.classList.remove('talk');}},22);
 }
-function mentor(i){$('mt').setAttribute('class','m-'+MOOD[i]);say(SAY[i]);}
-function poke(){const a=$('av');a.classList.remove('jump');void a.offsetWidth;a.classList.add('jump');say(SAY[cur]);}
+let playing=false;
+const SS=window.speechSynthesis;let spId=0,ruVoice=null;
+function pickVoice(){if(!SS)return;ruVoice=SS.getVoices().find(x=>/^ru/i.test(x.lang))||null;}
+if(SS){pickVoice();SS.onvoiceschanged=pickVoice;}else $('vm').style.display='none';
+function vmode(){const s=$('vm');return SS&&s?s.value:'off';}
+function clean(t){return t.replace(/_/g,' ').replace(/[\[\]"'{}=→]/g,' ').replace(/\s+/g,' ');}
+function note(){pickVoice();const n=$('vn');n.style.display=(vmode()!=='off'&&!ruVoice)?'block':'none';n.textContent='На этом устройстве не нашёлся русский голос, поэтому звучание может быть необычным.';}
+function silence(){spId++;if(SS)SS.cancel();$('mt').classList.remove('talk');}
+function speakText(t,done){
+ if(!SS)return;SS.cancel();const id=++spId;
+ setTimeout(()=>{if(id!==spId)return;
+  const u=new SpeechSynthesisUtterance(clean(t));u.lang='ru-RU';if(ruVoice)u.voice=ruVoice;u.rate=1;u.pitch=1.1;
+  u.onstart=()=>$('mt').classList.add('talk');
+  const end=()=>{if(id!==spId)return;$('mt').classList.remove('talk');if(done)done();};
+  u.onend=end;u.onerror=end;SS.speak(u);},80);
+}
+function stepText(i){const S=steps[i];return SAY[i]+(vmode()==='full'?' '+S.title+'. '+S.text+' '+(S.key||''):'');}
+function tick(){if(cur>=steps.length-1){stop();return;}go(cur+1);}
+function speakStep(i){note();speakText(stepText(i),()=>{if(playing){clearTimeout(timer);timer=setTimeout(tick,1000);}});}
+function schedule(){if(vmode()==='off'){clearTimeout(timer);timer=setTimeout(tick,6500);}else speakStep(cur);}
+function mentor(i){
+ $('mt').setAttribute('class','m-'+MOOD[i]);
+ if(vmode()==='off'){say(SAY[i]);if(playing){clearTimeout(timer);timer=setTimeout(tick,6500);}}
+ else{clearInterval(tw);$('say').textContent=SAY[i];speakStep(i);}
+}
+function poke(){const a=$('av');a.classList.remove('jump');void a.offsetWidth;a.classList.add('jump');if(vmode()==='off')say(SAY[cur]);else speakStep(cur);}
 $('av').onclick=poke;
 $('av').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();poke();}};
 function go(i){render(Math.max(0,Math.min(steps.length-1,i)));}
-function stop(){if(timer){clearInterval(timer);timer=null;}$('play').textContent='▶ Играть';}
+const QZ=[
+{q:`После вызова add_element(first_list) что выведет print(first_list)?`,o:[`['Java']`,`['Python']`,`['Java', 'Python']`],a:2,why:`Параметр items ссылается на тот же объект, что и first_list. Метод append меняет этот объект на месте, поэтому изменение видно снаружи.`,j:6},
+{q:`Сколько ссылок на список ['Java'] существует в момент items.append("Python")?`,o:[`Одна`,`Две: first_list и items`,`Три`],a:1,why:`Имя first_list и локальное имя items указывают на один объект. Счётчик ссылок равен 2, а копии нет.`,j:6},
+{q:`Что делает строка items = ["Selenium", "Pytest"] внутри replace_element?`,o:[`Создаёт новый список и перепривязывает к нему локальное имя items`,`Меняет содержимое списка ["JavaScript"]`,`Перепривязывает к новому списку и имя second_list`],a:0,why:`Присваивание не меняет старый объект. Оно создаёт новый и переклеивает только локальный ярлык items. Имя second_list остаётся на старом списке.`,j:9},
+{q:`Что выведет print(second_list) в конце программы?`,o:[`['JavaScript', 'QA']`,`['JavaScript']`,`['Selenium', 'Pytest', 'QA']`],a:1,why:`Список ["JavaScript"] никто не менял. Все изменения (Selenium, Pytest, QA) произошли с новым объектом.`,j:14},
+{q:`Что будет с result, если убрать строку return items из replace_element?`,o:[`result станет списком с QA`,`Будет ошибка`,`result станет None`],a:2,why:`Функция без return возвращает None. Новый список остаётся без ссылок после выхода из функции, и Python его удалит, потому что счётчик ссылок станет нулевым.`,j:11},
+{q:`Что выведет этот код?`,code:`def f(items):
+    items += ["x"]
+
+a = [1]
+f(a)
+print(a)`,o:[`[1]`,`[1, 'x']`,`Будет ошибка`],a:1,why:`Для списков += меняет объект на месте, как extend, то есть это мутация. Если написать items = items + ["x"], создастся новый список, и снаружи ничего не изменится.`,j:null}];
+let qi=-1,qsc=0,qd=false;
+const qb=$('qb');
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function qIntro(){
+ qb.innerHTML=`<p>Пит проверит, как ты понял память Python. Будет ${QZ.length} вопросов, после каждого есть разбор и кнопка «Показать на схеме». Включи озвучку в пузыре Пита, и он зачитает вопросы вслух.</p><div class="qa"><button class="pri" id="qgo">Начать викторину</button></div>`;
+ $('qgo').onclick=()=>{stop();qi=0;qsc=0;qShow();};
+}
+function qShow(){
+ const q=QZ[qi];qd=false;
+ qb.innerHTML=`<div class="qm">Вопрос ${qi+1} из ${QZ.length}. Верно: ${qsc}</div><p class="qq">${esc(q.q)}</p>${q.code?`<pre>${esc(q.code)}</pre>`:''}<div class="opts">${q.o.map((t,k)=>`<button class="opt" data-k="${k}">${esc(t)}</button>`).join('')}</div><div id="fb"></div>`;
+ qb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>qAns(+b.dataset.k));
+ if(vmode()!=='off')speakText(q.q);
+}
+function qAns(k){
+ if(qd)return;qd=true;stop();
+ const q=QZ[qi],ok=k===q.a;if(ok)qsc++;
+ qb.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('ok');else if(j===k)b.classList.add('no');});
+ const last=qi===QZ.length-1;
+ $('fb').innerHTML=`<div class="fb${ok?'':' bad'}"><b>${ok?'🎉 Верно!':'🤔 Не совсем.'}</b> ${esc(q.why)}</div><div class="qa">${q.j!=null?'<button id="qj">Показать на схеме</button>':''}<button class="pri" id="qn">${last?'Результат':'Дальше'}</button></div>`;
+ if(q.j!=null)$('qj').onclick=()=>{stop();go(q.j);document.querySelector('.stage').scrollIntoView({behavior:'smooth'});};
+ $('qn').onclick=()=>{qi++;if(qi<QZ.length)qShow();else qEnd();};
+ if(vmode()!=='off')speakText((ok?'Верно! ':'Не совсем. ')+q.why);
+}
+function qEnd(){
+ const n=QZ.length,msg=qsc===n?'Идеально! Ты настоящий мастер ссылок.':(qsc>=n-2?'Отличный результат! Ещё чуть-чуть, и будет идеально.':'Хорошее начало. Пройди анимацию ещё раз и попробуй снова.');
+ qb.innerHTML=`<h3>Результат: ${qsc} из ${n}</h3><p>${msg}</p><div class="qa"><button class="pri" id="qr">Пройти ещё раз</button><button id="qg">К анимации</button></div>`;
+ $('qr').onclick=()=>{qi=0;qsc=0;qShow();};
+ $('qg').onclick=()=>{stop();go(0);document.querySelector('.stage').scrollIntoView({behavior:'smooth'});};
+ if(vmode()!=='off')speakText('Результат: '+qsc+' из '+n+'. '+msg);
+}
+qIntro();
+$('vm').onchange=()=>{stop();note();if(vmode()==='off')say(SAY[cur]);else speakStep(cur);};
+function stop(){playing=false;clearTimeout(timer);timer=null;silence();$('play').textContent='▶ Играть';}
 $('next').onclick=()=>{stop();go(cur+1)};
 $('prev').onclick=()=>{stop();go(cur-1)};
 $('first').onclick=()=>{stop();go(0)};
 rng.oninput=()=>{stop();go(+rng.value)};
 $('play').onclick=()=>{
- if(timer){stop();return;}
+ if(playing){stop();return;}
  if(cur>=steps.length-1)go(0);
- $('play').textContent='⏸ Пауза';
- timer=setInterval(()=>{if(cur>=steps.length-1){stop();return;}go(cur+1);},6500);
+ playing=true;$('play').textContent='⏸ Пауза';
+ schedule();
 };
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();go(cur+1)}if(e.key==='ArrowLeft'){stop();go(cur-1)}});
 window.addEventListener('resize',()=>render(cur));

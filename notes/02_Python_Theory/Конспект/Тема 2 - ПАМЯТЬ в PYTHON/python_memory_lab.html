@@ -308,6 +308,17 @@
     .mentor-eyes { transform-box:fill-box; transform-origin:center; animation:mentor-blink 5.4s infinite; }
     .mentor-mouth { transform-box:fill-box; transform-origin:center; transition:transform .16s ease; }
     .mentor-avatar.is-speaking .mentor-mouth { animation:mentor-talk .22s ease-in-out infinite alternate; }
+    .mentor-mouth-tongue { opacity:0; transition:opacity .12s ease; }
+    .mentor-avatar.is-speaking { animation:mentor-speaking-bob .28s ease-in-out infinite alternate; filter:drop-shadow(0 10px 16px rgba(0,0,0,.2)) drop-shadow(0 0 13px rgba(98,229,208,.42)); }
+    .mentor-avatar.is-speaking .mentor-mouth-tongue { opacity:1; }
+    .mentor-avatar.is-speaking .mentor-antenna { animation:antenna-pulse .24s ease-in-out infinite alternate; }
+    .mentor-panel.is-speaking { border-color:rgba(98,229,208,.68); box-shadow:var(--shadow),0 0 0 1px rgba(98,229,208,.12),0 0 28px rgba(98,229,208,.15); }
+    .mentor-panel.is-speaking .mentor-caption::after { content:' · ГОВОРИТ'; color:#78ead8; }
+    @keyframes mentor-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-5px); } }
+    @keyframes mentor-blink { 0%,43%,47%,100% { transform:scaleY(1); } 45% { transform:scaleY(.08); } }
+    @keyframes antenna-pulse { from { transform:scale(1); filter:brightness(1); } to { transform:scale(1.22); filter:brightness(1.45); } }
+    @keyframes mentor-talk { from { transform:scaleY(.48); } to { transform:scaleY(1.75); } }
+    @keyframes mentor-speaking-bob { from { transform:translateY(0) rotate(-1deg); } to { transform:translateY(-4px) rotate(1deg); } }
     .mentor-antenna { transform-box:fill-box; transform-origin:center; animation:antenna-pulse 2.2s ease-in-out infinite; }
     .mentor-caption { position:relative; z-index:2; margin-top:-1px; color:#9bb2d0; font-size:9px; font-weight:900; letter-spacing:.14em; }
     .mentor-online-dot { display:inline-block; width:6px; height:6px; margin-right:5px; border-radius:50%; background:#63e5bb; box-shadow:0 0 9px #63e5bb; vertical-align:1px; }
@@ -396,7 +407,7 @@
       .control-buttons { grid-template-columns:38px 38px minmax(90px,1fr) 38px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .mentor-avatar, .mentor-eyes, .mentor-antenna, .mentor-avatar.is-speaking .mentor-mouth { animation:none !important; }
+      .mentor-avatar, .mentor-eyes, .mentor-antenna, .mentor-avatar.is-speaking, .mentor-avatar.is-speaking .mentor-mouth { animation:none !important; }
     }
 
   
@@ -497,6 +508,57 @@
       .quiz-next { width:100%; }
     }
 
+
+    /* Дополнительная мобильная доводка: удобные голосовые элементы и отсутствие вылезающих блоков. */
+    @media (max-width:620px) {
+      html, body { width:100%; max-width:100%; overflow-x:hidden; }
+      .app { width:100%; max-width:100%; padding:13px 10px 28px; }
+      .topline { align-items:center; gap:8px; margin-bottom:16px; }
+      .brand { min-width:0; gap:7px; font-size:10px; letter-spacing:.08em; }
+      .brand > span:last-child { overflow-wrap:anywhere; }
+      .top-actions { flex:none; }
+      .hero { grid-template-columns:minmax(0,1fr); gap:12px; }
+      .hero-side { min-width:0; align-items:flex-start; }
+      .topic-pills { justify-content:flex-start; flex-wrap:wrap; }
+      .hero-tools { width:100%; justify-content:stretch; }
+      .feature-btn { width:100%; min-height:44px; }
+      .workspace { grid-template-columns:minmax(0,1fr); }
+      .panel, .mentor-panel, .voice-panel, .quiz-section, .explain-main, .explain-side { min-width:0; }
+      .mentor-panel { grid-template-columns:82px minmax(0,1fr); gap:9px; padding:12px; }
+      .mentor-visual { min-width:0; min-height:106px; }
+      .mentor-avatar { width:82px; height:98px; max-width:100%; }
+      .mentor-caption { font-size:6.5px; letter-spacing:.06em; white-space:nowrap; }
+      .mentor-message-wrap { min-width:0; }
+      .mentor-message-head { flex-wrap:wrap; gap:5px; font-size:8px; letter-spacing:.06em; }
+      .mentor-step-tag { margin-left:auto; }
+      .mentor-message { font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+      .mentor-footnote { align-items:flex-start; font-size:9px; line-height:1.4; }
+      .voice-panel { padding:13px; }
+      .voice-top { align-items:flex-start; flex-direction:column; gap:5px; }
+      .voice-controls { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; }
+      .voice-toggle { grid-column:1; min-height:44px; align-items:center; padding:10px; line-height:1.4; }
+      .voice-control-select, .voice-action { grid-column:1; width:100%; min-width:0; min-height:46px; }
+      .voice-action { display:flex; align-items:center; justify-content:center; }
+      .voice-status { font-size:11px; line-height:1.5; overflow-wrap:anywhere; }
+      .quiz-section { padding:13px; }
+      .quiz-heading { gap:8px; }
+      .quiz-heading > div { min-width:0; }
+      .quiz-heading h2 { font-size:19px; line-height:1.25; }
+      .quiz-option { min-height:48px; padding:10px; }
+      .quiz-footer { align-items:stretch; flex-direction:column; }
+      .quiz-next { width:100%; min-height:44px; }
+    }
+    @media (max-width:420px) {
+      .app { padding-left:8px; padding-right:8px; }
+      h1 { font-size:clamp(28px,9vw,36px); }
+      .mentor-panel { grid-template-columns:72px minmax(0,1fr); gap:7px; padding:10px; }
+      .mentor-avatar { width:72px; height:88px; }
+      .mentor-caption { font-size:5.8px; }
+      .mentor-message { font-size:11px; }
+      .voice-title { font-size:12px; }
+      .voice-toggle { font-size:11px; }
+      .control-buttons { grid-template-columns:38px 38px minmax(80px,1fr) 38px; }
+    }
   </style>
 </head>
 <body>
@@ -611,7 +673,7 @@
       </aside>
     </section>
 
-    <section class="mentor-panel" aria-label="Подсказки наставника">
+    <section class="mentor-panel" id="mentorPanel" aria-label="Подсказки наставника">
       <div class="mentor-visual">
         <div class="mentor-orbit orbit-one"></div>
         <div class="mentor-orbit orbit-two"></div>
@@ -638,7 +700,10 @@
             <circle cx="79" cy="79" r="3" fill="#50d9d0"/>
             <circle cx="105" cy="79" r="3" fill="#50d9d0"/>
           </g>
-          <ellipse class="mentor-mouth" cx="90" cy="96" rx="9" ry="3.5" fill="#ffbd83"/>
+          <g class="mentor-mouth">
+            <ellipse cx="90" cy="96" rx="9.5" ry="3.6" fill="#102039" stroke="#ffcf9c" stroke-width="1.7"/>
+            <path class="mentor-mouth-tongue" d="M84 97 Q90 102 96 97 Q94 101 90 101 Q86 101 84 97Z" fill="#ff8eaa"/>
+          </g>
           <circle cx="54" cy="88" r="4" fill="#ffbd83" opacity=".8"/>
           <circle cx="126" cy="88" r="4" fill="#ffbd83" opacity=".8"/>
           <path d="M67 43 Q90 30 113 43" fill="none" stroke="#efffff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
@@ -821,7 +886,6 @@
     const canvas = $('memoryCanvas');
     let current = 0;
     let timer = null;
-    let mentorTimer = null;
 
     const MENTOR_MESSAGES = [
       'Привет! Я Байт, твой помощник по Python. Нажимай «Играть» или листай шаги — я буду подсказывать, на что смотреть.',
@@ -962,22 +1026,25 @@
       });
     }
 
-    function updateMentor(index) {
+    function updateMentor(index, announce = true) {
       const message = MENTOR_MESSAGES[index] || MENTOR_MESSAGES[MENTOR_MESSAGES.length - 1];
       $('mentorMessage').textContent = message;
       $('mentorStepTag').textContent = `Шаг ${index + 1} / ${steps.length}`;
-      const avatar = $('mentorAvatar');
+
+      // Перестроение интерфейса (например, изменение высоты окна при скролле на телефоне)
+      // обновляет подсказку, но никогда само по себе не запускает и не прерывает речь.
+      if (!announce) return;
+
       if ($('autoSpeakSteps') && $('autoSpeakSteps').checked && speechSupported) {
         speakCurrentStep(index);
       } else {
         stopSpeech(false);
-        avatar.classList.add('is-speaking');
-        if (mentorTimer !== null) clearTimeout(mentorTimer);
-        mentorTimer = setTimeout(() => avatar.classList.remove('is-speaking'), 1050);
+        $('mentorAvatar').classList.remove('is-speaking');
+        $('mentorPanel').classList.remove('is-speaking');
       }
     }
 
-    function render(index) {
+    function render(index, options = {}) {
       current = Math.max(0, Math.min(steps.length - 1, index));
       const step = steps[current];
       const previous = current > 0 ? steps[current - 1].state : { globals: {}, local: null, heap: {}, output: [] };
@@ -993,7 +1060,7 @@
       $('stepTakeaway').textContent = step.takeaway;
       $('focusValue').textContent = step.focus;
       $('focusDetail').textContent = step.focusDetail;
-      updateMentor(current);
+      updateMentor(current, options.announce !== false);
       const output = step.state.output;
       $('consoleOutput').innerHTML = output.length ? output.map((line, i) => `<div class="console-line"><span>${String(i + 1).padStart(2, '0')}</span><code>${escapeHTML(line)}</code></div>`).join('') : '<div class="console-empty">Ожидает выполнения print()…</div>';
       $('prevBtn').disabled = current === 0;
@@ -1053,7 +1120,10 @@
       if (event.key === 'ArrowLeft') { stopPlayback(); go(current - 1); }
       if (event.code === 'Space') { event.preventDefault(); startPlayback(); }
     });
-    window.addEventListener('resize', () => requestAnimationFrame(() => render(current)));
+    window.addEventListener('resize', () => requestAnimationFrame(() => {
+      const previous = current > 0 ? steps[current - 1].state : { globals: {}, local: null, heap: {}, output: [] };
+      drawArrows(getCurrentArrows(steps[current].state, previous));
+    }));
     $('memoryScroll').addEventListener('scroll', () => requestAnimationFrame(() => drawArrows(getCurrentArrows(steps[current].state, current > 0 ? steps[current - 1].state : { globals: {}, local: null }))));
 
     // Консоль вынесена в отдельную карточку под объяснением.
@@ -1110,12 +1180,13 @@
       speechRunId++;
       if (speechSupported) window.speechSynthesis.cancel();
       $('mentorAvatar').classList.remove('is-speaking');
+      $('mentorPanel').classList.remove('is-speaking');
       if (updateStatus) setVoiceStatus('Озвучка остановлена.');
     }
 
     function buildStepSpeech(index) {
       const step = steps[index];
-      return `Байт. Шаг ${index + 1} из ${steps.length}. ${step.title}. ${step.description} Главное: ${step.takeaway}`;
+      return `Шаг ${index + 1}. ${step.title}. ${step.description} Главное: ${step.takeaway}`;
     }
 
     function speakCurrentStep(index = current) {
@@ -1146,11 +1217,13 @@
       utterance.onstart = () => {
         if (runId !== speechRunId) return;
         $('mentorAvatar').classList.add('is-speaking');
-        setVoiceStatus(`Байт озвучивает шаг ${index + 1}: «${steps[index].title}»`, true);
+        $('mentorPanel').classList.add('is-speaking');
+        setVoiceStatus(`Идёт озвучка шага ${index + 1}: «${steps[index].title}»`, true);
       };
       utterance.onend = () => {
         if (runId !== speechRunId) return;
         $('mentorAvatar').classList.remove('is-speaking');
+        $('mentorPanel').classList.remove('is-speaking');
         setVoiceStatus(`Шаг ${index + 1} озвучен.`, false);
         if (voicePlaybackActive) {
           if (voiceAdvanceTimer !== null) clearTimeout(voiceAdvanceTimer);
@@ -1168,6 +1241,7 @@
       utterance.onerror = event => {
         if (runId !== speechRunId || event.error === 'canceled' || event.error === 'interrupted') return;
         $('mentorAvatar').classList.remove('is-speaking');
+        $('mentorPanel').classList.remove('is-speaking');
         setVoiceStatus(`Не удалось озвучить этот шаг (${event.error || 'ошибка синтеза речи'}).`);
         if (voicePlaybackActive) stopPlayback();
       };

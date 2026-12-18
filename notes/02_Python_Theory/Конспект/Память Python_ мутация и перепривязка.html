@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Память Python: мутация и перепривязка</title>
+<meta name="claude:search" content="Интерактивная пошаговая анимация того, как Python хранит имена и объекты в памяти при вызове функций со списками. Показывает мутацию списка через append и перепривязку имени внутри функции, с кадрами стека, кучей и счётчиком ссылок. Учебная визуализация для новичков и подготовки к собеседованию.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef2f6;--sf:#fff;--ink:#16212b;--mut:#5b6b7a;--ln:#cfd8e1;--nm:#0f766e;--nmb:#d9f2ee;--ob:#3730a3;--obb:#e8e9fb;--ch:#b45309;--chb:#fdecc8;--cd:#13202b;--cdi:#dbe6ef;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e161e;--sf:#16212b;--ink:#e6edf3;--mut:#8fa1b3;--ln:#2a3a49;--nm:#5eead4;--nmb:#12332f;--ob:#a5b4fc;--obb:#1f2447;--ch:#fbbf24;--chb:#3a2d0b;--cd:#0b1218}}
+:root[data-theme="dark"]{--bg:#0e161e;--sf:#16212b;--ink:#e6edf3;--mut:#8fa1b3;--ln:#2a3a49;--nm:#5eead4;--nmb:#12332f;--ob:#a5b4fc;--obb:#1f2447;--ch:#fbbf24;--chb:#3a2d0b;--cd:#0b1218}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Onest,system-ui,"Segoe UI",sans-serif}
+.w{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:8px 0 6px}
+.lead{color:var(--mut);max-width:70ch;margin:0 0 18px}
+.mono,code,pre{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px}
+@media (max-width:900px){.stage{grid-template-columns:1fr}}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:12px}
+.card h2{font-size:14px;margin:0 0 8px;color:var(--mut);font-weight:600}
+.code{background:var(--cd);color:var(--cdi);border-radius:10px;padding:10px 0;font:13px/1.75 "JetBrains Mono",monospace;overflow-x:auto}
+.ln{display:flex;padding:0 12px;white-space:pre;border-left:3px solid transparent}
+.ln i{color:#5d7183;width:26px;font-style:normal;flex:none}
+.ln.on{background:#1f3a4d;border-left-color:#f59e0b}
+.k{color:#7dd3fc}.s{color:#fcd34d}.c{color:#7f93a5}
+.memw{overflow-x:auto}
+.mem{position:relative;display:grid;grid-template-columns:150px 1fr 150px;gap:0 44px;min-width:600px;padding:4px 2px}
+.col>h3{font-size:13px;margin:0 0 8px;color:var(--mut);font-weight:600;text-align:center}
+.slot{height:62px;margin-bottom:10px;display:flex;align-items:center}
+.chip{width:100%;padding:8px 10px;border-radius:8px;background:var(--nmb);color:var(--nm);border:2px solid var(--nm);font:600 13px "JetBrains Mono",monospace;text-align:center;position:relative;z-index:2}
+.chip.loc{background:var(--chb);color:var(--ch);border-color:var(--ch)}
+.chip.ghost,.obj.ghost,.frame.ghost{opacity:.3;border-style:dashed}
+.obj{width:100%;min-height:62px;padding:6px 8px;border-radius:8px;background:var(--obb);border:2px solid var(--ob);position:relative;z-index:2}
+.tag{font-size:11px;color:var(--ob);display:flex;justify-content:space-between;gap:6px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0}
+.cell{font:600 12px "JetBrains Mono",monospace;background:var(--sf);border:1px solid var(--ob);border-radius:5px;padding:1px 6px}
+.cell.new{background:var(--chb);border-color:var(--ch);color:var(--ch)}
+.rc{font-size:11px;color:var(--mut)}
+.frame{border:2px solid var(--ch);border-radius:10px;padding:8px;background:transparent}
+.frame .ft{font-size:12px;color:var(--ch);font-weight:600;margin-bottom:8px;text-align:center}
+.frame .slot{margin:0}
+.chg{animation:pl 1.1s ease-out 1}
+@keyframes pl{0%{box-shadow:0 0 0 0 var(--ch)}70%{box-shadow:0 0 0 9px transparent}}
+.obj.chg{border-color:var(--ch)}
+svg.ar{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:visible}
+svg.ar path{fill:none;stroke-width:2.4}
+.con{background:var(--cd);color:#bff3c9;border-radius:10px;padding:8px 12px;margin-top:12px;font:13px/1.6 "JetBrains Mono",monospace;min-height:84px}
+.con b{color:#7f93a5;font-weight:400}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+button{font:600 14px Onest,sans-serif;padding:9px 14px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);cursor:pointer}
+button.pri{background:var(--nm);color:var(--bg);border-color:var(--nm)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ch);outline-offset:2px}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--nm)}
+.cnt{color:var(--mut);font-size:14px;min-width:70px}
+.exp h2{font-size:20px;margin:0 0 6px;color:var(--ink)}
+.exp p{margin:0 0 8px;max-width:75ch}
+.exp .k2{border-left:4px solid var(--nm);padding:6px 12px;background:var(--nmb);border-radius:0 8px 8px 0;color:var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-bottom:10px}
+.leg span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:2px solid}
+.l1:before{background:var(--nmb);border-color:var(--nm)}.l2:before{background:var(--obb);border-color:var(--ob)}.l3:before{background:var(--chb);border-color:var(--ch)}
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:22px}
+.exs h3{margin:0 0 6px;font-size:17px}
+pre{background:var(--cd);color:var(--cdi);border-radius:8px;padding:10px;font-size:12.5px;line-height:1.6;overflow-x:auto;margin:8px 0}
+.exs p{margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){.chg{animation:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Что происходит в памяти Python</h1>
+<p class="lead">Нажмите «Играть» или листайте шаги кнопками (можно стрелками ← →). Слева код, справа память: имена, куча объектов и локальная область функции. Янтарный цвет показывает, что изменилось на этом шаге.</p>
+
+<div class="stage">
+  <div class="code" id="code" aria-label="Код"></div>
+  <div>
+    <div class="card">
+      <div class="leg"><span class="l1">имя (ярлык)</span><span class="l2">объект в куче</span><span class="l3">локальная область / изменение</span></div>
+      <div class="memw"><div class="mem" id="mem"></div></div>
+    </div>
+    <div class="con" id="con"></div>
+  </div>
+</div>
+
+<div class="ctrl">
+  <button id="first">⏮ Сначала</button>
+  <button id="prev">← Назад</button>
+  <button id="play" class="pri">▶ Играть</button>
+  <button id="next">Вперёд →</button>
+  <input type="range" id="rng" min="0" value="0" aria-label="Шаг">
+  <span class="cnt" id="cnt"></span>
+</div>
+
+<div class="card exp" id="exp" aria-live="polite"></div>
+
+<div class="exs">
+  <div class="card">
+    <h3>Пример 1. Ярлык и коробка</h3>
+    <p>Объект — коробка с вещами, имя — стикер на ней. Одну коробку могут держать сразу несколько стикеров.</p>
+    <p><b>append</b> — положить вещь в коробку: её увидят все, у кого есть стикер. <b>items = [...]</b> — снять свой стикер и приклеить к новой коробке: остальные ничего не заметят.</p>
+  </div>
+  <div class="card">
+    <h3>Пример 2. Проверка через id()</h3>
+<pre>a = ["Java"]
+def f(items):
+    print(id(items) == id(a))  # True
+    items = ["Go"]
+    print(id(items) == id(a))  # False
+f(a)
+print(a)  # ['Java']</pre>
+    <p>Пока items не перепривязали, это тот же объект. После присваивания адрес другой.</p>
+  </div>
+  <div class="card">
+    <h3>Пример 3. Ловушка += и + для списков</h3>
+<pre>def f(items): items += ["x"]
+def g(items): items = items + ["x"]
+a = [1]; f(a); print(a)  # [1, 'x']
+b = [1]; g(b); print(b)  # [1]</pre>
+    <p><code>+=</code> у списка меняет объект на месте (мутация). <code>items + [...]</code> создаёт новый список, и имя перепривязывается.</p>
+  </div>
+</div>
+<div class="card" style="margin-top:14px">
+  <h3 style="margin:0 0 6px">Что сказать на собеседовании</h3>
+  <p style="margin:0">Python передаёт в функцию ссылку на объект (иногда это называют call by sharing). Мутация изменяемого объекта видна снаружи. Присваивание внутри функции меняет только локальное имя и снаружи не видно. Копию объекта Python сам никогда не делает.</p>
+</div>
+</div>
+
+<script>
+const CODE=[
+'def add_element(items):',
+'    items.append("Python")',
+'',
+'def replace_element(items):',
+'    items = ["Selenium", "Pytest"]',
+'    items.append("QA")',
+'    return items',
+'',
+'first_list = ["Java"]',
+'second_list = ["JavaScript"]',
+'',
+'add_element(first_list)',
+'result = replace_element(second_list)',
+'',
+'print(first_list)',
+'print(second_list)',
+'print(result)'];
+const G=['add_element','replace_element','first_list','second_list','result'];
+const H=['F1','F2','L1','L2','L3'];
+const ADDR={F1:'0x7f10',F2:'0x7f48',L1:'0x8a20',L2:'0x8a90',L3:'0x8b30'};
+const steps=[];
+let st={g:{},l:null,o:{},out:[]};
+function P(line,fn,title,text,key){if(fn)fn(st);steps.push({line,title,text,key,s:JSON.parse(JSON.stringify(st))});}
+
+P(0,null,'Старт','Программа ещё не запущена. Слева в памяти будут имена (переменные), в центре куча (heap), где живут объекты, справа появится локальная область функции. Пока всё пусто: бледные пунктирные места ещё не заняты.','Главная идея: имя не хранит значение. Оно лишь ссылается на объект в куче.');
+P(1,s=>{s.g.add_element='F1';s.o.F1={fn:'add_element'}},'def add_element','Инструкция def создаёт объект-функцию в куче и привязывает к ней имя add_element. Тело функции пока не выполняется: Python его только запомнил.','Даже функция — это обычный объект, а её имя — ярлык.');
+P(4,s=>{s.g.replace_element='F2';s.o.F2={fn:'replace_element'}},'def replace_element','То же самое для второй функции: новый объект-функция и имя replace_element. Ни одна строка из тел функций ещё не запускалась.','');
+P(9,s=>{s.g.first_list='L1';s.o.L1=['Java']},'first_list = ["Java"]','Сначала справа от = создаётся объект: список ["Java"] в куче. Затем имя first_list привязывается к нему. Присваивание означает «повесить ярлык на объект». Счётчик ссылок объекта равен 1.','Пример: first_list → объект с адресом 0x8a20.');
+P(10,s=>{s.g.second_list='L2';s.o.L2=['JavaScript']},'second_list = ["JavaScript"]','Ещё один независимый объект и ещё один ярлык. Списки first_list и second_list никак не связаны друг с другом.','');
+P(11,s=>{s.l={fn:'add_element',t:'L1'}},'Вызов add_element(first_list)','Python создаёт локальную область (frame) функции, и параметр items становится ещё одним ярлыком на тот же самый объект, что и first_list. Копии списка нет. Теперь на объект две ссылки.','Передача аргумента — это присваивание items = first_list.');
+P(1,s=>{s.o.L1.push('Python')},'items.append("Python")','Метод append меняет сам объект в куче. Это мутация. Неважно, через какое имя мы к нему пришли: объект один, поэтому изменение увидят и items, и first_list.','Мутация изменяет объект. Видно всем, у кого есть на него ссылка.');
+P(11,s=>{s.l=null},'Функция завершилась','Return нет, поэтому функция вернула None. Локальная область удалена, имя items исчезло, счётчик ссылок объекта снова 1. Объект остался жить, ведь на него ссылается first_list. Изменение сохранилось.','Исчезают имена, а объект живёт, пока на него есть хоть одна ссылка.');
+P(12,s=>{s.l={fn:'replace_element',t:'L2'}},'Вызов replace_element(second_list)','Это ваш вопрос «хм, хороший вопрос». Параметру передаётся не копия и не имя second_list, а ссылка на объект, на который сейчас указывает second_list. Поэтому items указывает на ["JavaScript"], как и second_list.','items и second_list — два ярлыка на одну коробку.');
+P(4,s=>{s.o.L3=['Selenium','Pytest'];s.l.t='L3'},'items = ["Selenium", "Pytest"]','Здесь именно присваивание, а не мутация. Создаётся новый список, и локальный ярлык items переклеивается на него (перепривязка). Объект ["JavaScript"] никто не менял, second_list по-прежнему ссылается на него. Снаружи ничего не заметили.','Присваивание меняет только имя. Старый объект не затронут.');
+P(5,s=>{s.o.L3.push('QA')},'items.append("QA")','Теперь items указывает на новый объект, поэтому append мутирует именно его. Старый список ["JavaScript"] остаётся нетронутым.','');
+P(6,null,'return items','Return отдаёт наружу ссылку на новый список, а не его копию. Пока область функции жива, объект указан и через items, и как возвращаемое значение.','');
+P(12,s=>{s.l=null;s.g.result='L3'},'result = ...','Возвращённая ссылка присваивается имени result. Область функции уничтожена, имя items пропало, но новый список не удаляется: на него теперь ссылается result. А ["JavaScript"] по-прежнему за second_list.','Объект пережил функцию, потому что кто-то сохранил на него ссылку.');
+P(14,s=>{s.out.push("print(first_list)  →  ['Java', 'Python']")},'print(first_list)','Объект, на который ссылается first_list, был изменён внутри функции через ссылку items. Мутация видна снаружи.','Мутация: ['+"'Java', 'Python'"+'].');
+P(15,s=>{s.out.push("print(second_list) →  ['JavaScript']")},'print(second_list)','Внутри функции мы только перепривязали локальное имя items. Объект second_list не менялся, поэтому он остался прежним.','Перепривязка: ['+"'JavaScript'"+'].');
+P(16,s=>{s.out.push("print(result)      →  ['Selenium', 'Pytest', 'QA']")},'print(result)','Это новый объект, созданный внутри функции и возвращённый через return. Только result на него и ссылается.','');
+P(16,null,'Итог','Два разных поведения. add_element мутировала объект, переданный по ссылке, и изменение видно снаружи. replace_element перепривязала локальное имя, и снаружи изменений нет; наружу вышел только новый объект через return.','Правило: мутация видна всем, перепривязка видна только в своей области имён.');
+
+const $=id=>document.getElementById(id);
+const mem=$('mem');
+let html='<div class="col"><h3>Глобальные имена</h3>'+G.map(n=>`<div class="slot"><div class="chip" id="g-${n}">${n}</div></div>`).join('')+'</div>';
+html+='<div class="col"><h3>Куча (объекты)</h3>'+H.map(h=>`<div class="slot"><div class="obj" id="h-${h}"></div></div>`).join('')+'</div>';
+html+='<div class="col"><h3>Локальная область</h3><div class="frame" id="frame"><div class="ft" id="ft"></div><div class="slot"><div class="chip loc" id="l-items">items</div></div></div></div>';
+html+='<svg class="ar" id="ar"><defs><marker id="mA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--nm);stroke:none"/></marker><marker id="mB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ch);stroke:none"/></marker></defs><g id="ag"></g></svg>';
+mem.innerHTML=html;
+
+$('code').innerHTML=CODE.map((t,i)=>{
+ let e=t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ e=e.replace(/"[^"]*"/g,m=>'<span class="s">'+m+'</span>').replace(/\b(def|return)\b/g,'<span class="k">$1</span>');
+ return `<div class="ln" id="c${i+1}"><i>${i+1}</i>${e||' '}</div>`;}).join('');
+
+let cur=0,timer=null;
+const rng=$('rng');rng.max=steps.length-1;
+
+function rc(s,id){let n=0;for(const k in s.g)if(s.g[k]===id)n++;if(s.l&&s.l.t===id)n++;return n;}
+function render(i){
+ cur=i;rng.value=i;$('cnt').textContent=(i+1)+' / '+steps.length;
+ const S=steps[i],s=S.s,p=i>0?steps[i-1].s:{g:{},l:null,o:{},out:[]};
+ document.querySelectorAll('.ln').forEach(e=>e.classList.remove('on'));
+ if(S.line)$('c'+S.line).classList.add('on');
+ const arrows=[];
+ G.forEach(n=>{const el=$('g-'+n),has=n in s.g,ch=has&&s.g[n]!==p.g[n];
+  el.classList.toggle('ghost',!has);el.classList.remove('chg');if(ch){void el.offsetWidth;el.classList.add('chg');}
+  if(has)arrows.push({f:el,t:s.g[n],side:'L',ch});});
+ const fr=$('frame'),li=$('l-items');
+ fr.classList.toggle('ghost',!s.l);li.classList.toggle('ghost',!s.l);
+ $('ft').textContent=s.l?'Вызов '+s.l.fn+'()':'Вызова нет';
+ const lch=s.l&&(!p.l||p.l.t!==s.l.t||p.l.fn!==s.l.fn);
+ li.classList.remove('chg');if(lch){void li.offsetWidth;li.classList.add('chg');}
+ if(s.l)arrows.push({f:li,t:s.l.t,side:'R',ch:lch});
+ H.forEach(h=>{const el=$('h-'+h),o=s.o[h],po=p.o[h];
+  el.classList.remove('chg');
+  if(!o){el.className='obj ghost';el.innerHTML='<div class="tag">свободно</div>';return;}
+  const chg=!po||JSON.stringify(o)!==JSON.stringify(po);
+  el.className='obj'+(chg?' chg':'');
+  const badge=!po?'новый':(chg?'изменён':'');
+  if(Array.isArray(o)){
+   const pl=po?po.length:o.length;
+   el.innerHTML=`<div class="tag"><span>list ${ADDR[h]}</span><b style="color:var(--ch)">${badge}</b></div><div class="cells">${o.map((x,k)=>`<span class="cell${po&&k>=pl?' new':''}">'${x}'</span>`).join('')}</div><div class="rc">ссылок: ${rc(s,h)}</div>`;
+  }else{
+   el.innerHTML=`<div class="tag"><span>function ${ADDR[h]}</span><b style="color:var(--ch)">${badge}</b></div><div class="cells"><span class="cell">${o.fn}()</span></div><div class="rc">ссылок: ${rc(s,h)}</div>`;
+  }
+ });
+ drawArrows(arrows);
+ $('con').innerHTML='<b>Вывод в консоль:</b><br>'+(s.out.length?s.out.join('<br>'):'<b>(пока пусто)</b>');
+ $('exp').innerHTML=`<h2>Шаг ${i+1}. ${S.title}</h2><p>${S.text}</p>${S.key?`<p class="k2">${S.key}</p>`:''}`;
+}
+function drawArrows(list){
+ const g=$('ag');g.innerHTML='';
+ const r=mem.getBoundingClientRect();
+ $('ar').setAttribute('width',mem.scrollWidth);$('ar').setAttribute('height',r.height);
+ const cnt={};
+ list.forEach(a=>{const k=a.t+a.side;cnt[k]=(cnt[k]||0)+1;});
+ const used={};
+ list.forEach(a=>{
+  const k=a.t+a.side;used[k]=(used[k]||0)+1;
+  const fr=a.f.getBoundingClientRect(),to=$('h-'+a.t).getBoundingClientRect();
+  const off=(used[k]-(cnt[k]+1)/2)*10;
+  const y1=fr.top+fr.height/2-r.top,y2=to.top+to.height/2-r.top+off;
+  const x1=(a.side==='L'?fr.right:fr.left)-r.left,x2=(a.side==='L'?to.left:to.right)-r.left;
+  const dx=(x2-x1)*0.5;
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d',`M${x1} ${y1}C${x1+dx} ${y1},${x2-dx} ${y2},${x2} ${y2}`);
+  const loc=a.side==='R'||a.ch;
+  path.style.stroke=loc?'var(--ch)':'var(--nm)';
+  path.setAttribute('marker-end',loc?'url(#mB)':'url(#mA)');
+  g.appendChild(path);
+ });
+}
+function go(i){render(Math.max(0,Math.min(steps.length-1,i)));}
+function stop(){if(timer){clearInterval(timer);timer=null;}$('play').textContent='▶ Играть';}
+$('next').onclick=()=>{stop();go(cur+1)};
+$('prev').onclick=()=>{stop();go(cur-1)};
+$('first').onclick=()=>{stop();go(0)};
+rng.oninput=()=>{stop();go(+rng.value)};
+$('play').onclick=()=>{
+ if(timer){stop();return;}
+ if(cur>=steps.length-1)go(0);
+ $('play').textContent='⏸ Пауза';
+ timer=setInterval(()=>{if(cur>=steps.length-1){stop();return;}go(cur+1);},4200);
+};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();go(cur+1)}if(e.key==='ArrowLeft'){stop();go(cur-1)}});
+window.addEventListener('resize',()=>render(cur));
+render(0);
+</script>
+</body>
+</html>

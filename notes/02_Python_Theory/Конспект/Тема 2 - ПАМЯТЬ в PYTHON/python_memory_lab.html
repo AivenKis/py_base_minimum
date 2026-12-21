@@ -29,10 +29,12 @@
       --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; }
-    html { min-width: 320px; background: var(--bg); scroll-behavior: smooth; }
+    html { min-width: 320px; height:100%; background: var(--bg); scroll-behavior: smooth; overflow:hidden; }
     body {
       margin: 0;
-      min-height: 100vh;
+      height:100%;
+      min-height:0;
+      overflow:hidden;
       color: var(--text);
       font: 15px/1.55 var(--sans);
       background:
@@ -187,7 +189,7 @@
       .explain-side { min-height:auto; }
     }
     @media (max-width:560px) {
-      .app { padding:18px 11px 36px; }
+      .app-scroll-area { padding:18px 11px 36px; }
       .topline { margin-bottom:21px; }
       .status { display:none; }
       .brand { font-size:10px; }
@@ -384,7 +386,7 @@
 
     /* Телефоны: схема перестраивается в вертикальный маршрут без горизонтальной прокрутки. */
     @media (max-width:700px) {
-      .app { padding:15px 10px 30px; }
+      .app-scroll-area { padding:15px 10px 30px; }
       .topline { margin-bottom:17px; }
       .hero { gap:14px; margin-bottom:17px; }
       h1 { font-size:clamp(31px,9vw,42px); }
@@ -552,7 +554,7 @@
     /* Дополнительная мобильная доводка: удобные голосовые элементы и отсутствие вылезающих блоков. */
     @media (max-width:620px) {
       html, body { width:100%; max-width:100%; overflow-x:hidden; }
-      .app { width:100%; max-width:100%; padding:13px 10px 28px; }
+      .app-scroll-area { width:100%; max-width:100%; padding:13px 10px 28px; }
       .topline { align-items:center; gap:8px; margin-bottom:16px; }
       .brand { min-width:0; gap:7px; font-size:10px; letter-spacing:.08em; }
       .brand > span:last-child { overflow-wrap:anywhere; }
@@ -594,7 +596,7 @@
       .quiz-next { width:100%; min-height:44px; }
     }
     @media (max-width:420px) {
-      .app { padding-left:8px; padding-right:8px; }
+      .app-scroll-area { padding-left:8px; padding-right:8px; }
       h1 { font-size:clamp(28px,9vw,36px); }
       .mentor-panel { grid-template-columns:72px minmax(0,1fr); gap:7px; padding:10px; }
       .mentor-avatar { width:72px; height:88px; }
@@ -633,30 +635,69 @@
       overscroll-behavior:contain;
     }
 
-    /* Когда включена озвучка, транспортная панель закрепляется у верхнего края окна. */
+    /* Верхняя панель плеера живёт вне прокручиваемой области: она не закрывает код. */
+    .app {
+      height:100dvh;
+      min-height:0;
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+      padding:0;
+    }
+    .step-control-placeholder:empty { display:none; }
+    .app-scroll-area {
+      width:100%;
+      max-width:1480px;
+      flex:1 1 auto;
+      min-height:0;
+      margin:0 auto;
+      padding:28px clamp(14px, 3vw, 38px) 56px;
+      overflow-x:hidden;
+      overflow-y:auto;
+      overscroll-behavior:contain;
+      scrollbar-gutter:stable;
+    }
+    .player-dock {
+      display:none;
+      flex:0 0 auto;
+      width:100%;
+      max-width:1480px;
+      margin:0 auto;
+      padding:8px clamp(14px, 3vw, 38px);
+      position:relative;
+      z-index:2000;
+      background:linear-gradient(180deg,rgba(8,14,26,.98),rgba(8,14,26,.92));
+      border-bottom:1px solid rgba(98,229,208,.16);
+    }
+    body.light .player-dock {
+      background:linear-gradient(180deg,rgba(245,248,253,.99),rgba(245,248,253,.95));
+      border-bottom-color:rgba(8,127,117,.13);
+    }
+    body.has-voice-dock .player-dock { display:block; }
     .control-panel.voice-pinned {
-      position:fixed;
-      top:calc(env(safe-area-inset-top, 0px) + 8px);
-      left:50%;
-      transform:translateX(-50%);
-      width:min(1440px, calc(100vw - 28px));
+      position:static;
+      width:100%;
       margin:0;
-      z-index:1200;
-      background:rgba(13,21,37,.96);
+      transform:none;
+      z-index:auto;
+      grid-template-columns:auto minmax(0,1fr) auto auto;
+      gap:10px;
+      padding:9px 11px;
       border-color:rgba(98,229,208,.42);
-      box-shadow:0 18px 55px rgba(0,0,0,.36),0 0 0 1px rgba(98,229,208,.08);
+      background:rgba(13,21,37,.96);
+      box-shadow:0 8px 26px rgba(0,0,0,.22),0 0 0 1px rgba(98,229,208,.06);
       backdrop-filter:blur(18px) saturate(1.25);
       -webkit-backdrop-filter:blur(18px) saturate(1.25);
     }
     body.light .control-panel.voice-pinned {
-      background:rgba(255,255,255,.97);
+      background:rgba(255,255,255,.98);
       border-color:#a9ddd4;
-      box-shadow:0 18px 50px rgba(34,49,78,.18),0 0 0 1px rgba(8,127,117,.08);
+      box-shadow:0 8px 26px rgba(34,49,78,.12),0 0 0 1px rgba(8,127,117,.06);
     }
     .voice-quick-actions { display:none; align-items:center; gap:7px; }
     .control-panel.voice-pinned .voice-quick-actions { display:flex; }
-    .control-panel.voice-pinned .voice-quick-actions .voice-action { min-height:38px; }
-    body.has-voice-dock .lesson-memory { top:82px; }
+    .control-panel.voice-pinned .voice-quick-actions .voice-action { min-height:36px; }
+    body.has-voice-dock .lesson-memory { top:12px; }
 
     @media (max-width:1100px) {
       .lesson-layout { grid-template-columns:minmax(0,1fr) minmax(390px, .95fr); gap:13px; }
@@ -681,10 +722,10 @@
       .memory-column .nodes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
       .memory-column .node-row { min-height:48px; height:auto; }
       .memory-foot { font-size:9px; }
-      body.has-voice-dock .lesson-memory { top:calc(var(--voice-dock-height, 104px) + 8px); }
       body.has-voice-dock .memory-panel { max-height:min(39dvh, 360px); }
+      .player-dock { padding:6px 10px; }
       .control-panel.voice-pinned {
-        width:calc(100vw - 18px);
+        width:100%;
         grid-template-columns:minmax(0,1fr) auto;
         grid-template-areas:"buttons voice" "timeline timeline" "settings settings";
         gap:6px 9px;
@@ -697,10 +738,11 @@
       .control-panel.voice-pinned .settings select { min-width:150px; }
       .control-panel.voice-pinned .voice-quick-actions { grid-area:voice; display:flex; gap:5px; }
       .control-panel.voice-pinned .voice-quick-actions .voice-action { min-height:38px; padding:6px 8px; font-size:10px; }
-      body.has-voice-dock .lesson-memory { top:calc(var(--voice-dock-height, 126px) + 8px); }
     }
     @media (max-width:520px) {
+      .player-dock { padding:5px 8px; }
       .control-panel.voice-pinned {
+        width:100%;
         grid-template-columns:minmax(0,1fr) auto;
         grid-template-areas:"buttons voice" "timeline timeline";
         padding:7px;
@@ -712,7 +754,6 @@
       .control-panel.voice-pinned .settings { display:none; }
       .control-panel.voice-pinned .timeline-top { margin-bottom:4px; font-size:9px; }
       body.has-voice-dock { --voice-dock-height:94px; }
-      body.has-voice-dock .lesson-memory { top:102px; }
       body.has-voice-dock .memory-panel { max-height:38dvh; }
       .lesson-memory { top:6px; }
       .memory-panel { max-height:48dvh; border-radius:13px; }
@@ -1093,6 +1134,24 @@
       s => { s.output.push("['Selenium', 'Pytest', 'QA']"); });
 
     const $ = id => document.getElementById(id);
+
+    // Верхний плеер выносится из прокручиваемого содержимого в отдельную полосу.
+    // Когда озвучка выключена, он возвращается в исходное место после схемы/кода.
+    const appShell = document.querySelector('.app');
+    const stepControlPanel = $('stepControlPanel');
+    const stepControlPlaceholder = document.createElement('div');
+    stepControlPlaceholder.id = 'stepControlPlaceholder';
+    stepControlPlaceholder.className = 'step-control-placeholder';
+    stepControlPanel.replaceWith(stepControlPlaceholder);
+    const appScrollArea = document.createElement('div');
+    appScrollArea.id = 'appScrollArea';
+    appScrollArea.className = 'app-scroll-area';
+    const playerDock = document.createElement('div');
+    playerDock.id = 'playerDock';
+    playerDock.className = 'player-dock';
+    while (appShell.firstChild) appScrollArea.appendChild(appShell.firstChild);
+    appShell.append(playerDock, appScrollArea);
+    stepControlPlaceholder.appendChild(stepControlPanel);
     const codeEl = $('code');
     const globalNodes = $('globalNodes');
     const heapNodes = $('heapNodes');
@@ -1384,7 +1443,7 @@
       $('mentorContinueBtn').hidden = false;
       const reaction = mentorChallengeCorrect ? challenge.success : challenge.retry;
       reactMentor(reaction, mentorChallengeCorrect ? 'good' : 'try', false);
-      if (speechSupported && $('autoSpeakSteps').checked) {
+      if (speechSupported && $('autoSpeakSteps').checked && !playbackPaused) {
         speakMentorComment(`${mentorChallengeCorrect ? 'Верно.' : 'Давай разберёмся.'} ${challenge.explanation}`);
       } else if (voicePlaybackActive && voiceAwaitingChallenge && mentorChallengeCorrect) {
         scheduleVoiceAdvanceAfterChallenge();
@@ -1471,29 +1530,152 @@
       return arrows;
     }
     function go(index) { render(index); }
-    function stopPlayback() {
-      if (timer !== null) { clearInterval(timer); timer = null; }
-      voicePlaybackActive = false;
-      voiceAwaitingChallenge = false;
-      if (voiceAdvanceTimer !== null) { clearTimeout(voiceAdvanceTimer); voiceAdvanceTimer = null; }
-      $('playBtn').textContent = '▶ Играть';
+
+    let playbackMode = null; // 'narration' или 'steps'
+    let playbackPaused = false;
+    let silentTickStartedAt = 0;
+    let silentTickRemaining = 0;
+    let voiceAdvanceDueAt = 0;
+    let voiceAdvanceRemaining = 0;
+    let voiceAdvancePending = false;
+
+    function updatePlayButton() {
+      $('playBtn').textContent = playbackPaused ? '▶ Продолжить' : (voiceAwaitingChallenge ? 'Ⅱ Вопрос Байта' : 'Ⅱ Пауза');
     }
-    function startPlayback() {
-      if (timer !== null || voicePlaybackActive) { stopPlayback(); return; }
-      const useNarration = $('autoSpeakSteps') && $('autoSpeakSteps').checked && speechSupported;
-      if (useNarration) {
-        voicePlaybackActive = true;
-        $('playBtn').textContent = 'Ⅱ Пауза';
-        if (current >= steps.length - 1) go(0);
-        else speakCurrentStep(current);
+
+    function clearVoiceAdvanceTimer(preserveRemaining = false) {
+      if (voiceAdvanceTimer !== null) {
+        clearTimeout(voiceAdvanceTimer);
+        voiceAdvanceTimer = null;
+        if (preserveRemaining) {
+          voiceAdvanceRemaining = Math.max(0, voiceAdvanceDueAt - Date.now());
+          voiceAdvancePending = true;
+        }
+      }
+    }
+
+    function scheduleNarrationAdvance(delay = 650) {
+      voiceAdvancePending = true;
+      voiceAdvanceRemaining = Math.max(0, delay);
+      if (playbackPaused || !voicePlaybackActive || voiceAwaitingChallenge) return;
+      clearVoiceAdvanceTimer(false);
+      voiceAdvanceRemaining = Math.max(0, delay);
+      voiceAdvanceDueAt = Date.now() + voiceAdvanceRemaining;
+      voiceAdvanceTimer = setTimeout(() => {
+        voiceAdvanceTimer = null;
+        voiceAdvancePending = false;
+        voiceAdvanceRemaining = 0;
+        if (!voicePlaybackActive) return;
+        if (playbackPaused) {
+          voiceAdvancePending = true;
+          return;
+        }
+        if (current >= steps.length - 1) stopPlayback();
+        else go(current + 1);
+      }, voiceAdvanceRemaining);
+    }
+
+    function scheduleSilentTick(delay = Number($('speedSelect').value)) {
+      if (playbackPaused || playbackMode !== 'steps') return;
+      if (timer !== null) clearTimeout(timer);
+      silentTickRemaining = Math.max(0, delay);
+      silentTickStartedAt = Date.now();
+      timer = setTimeout(() => {
+        timer = null;
+        silentTickRemaining = 0;
+        if (playbackPaused || playbackMode !== 'steps') return;
+        if (current >= steps.length - 1) {
+          stopPlayback();
+          return;
+        }
+        go(current + 1);
+        scheduleSilentTick(Number($('speedSelect').value));
+      }, silentTickRemaining);
+    }
+
+    function pausePlayback() {
+      if (playbackMode === null || playbackPaused) return;
+      playbackPaused = true;
+      if (playbackMode === 'steps' && timer !== null) {
+        clearTimeout(timer);
+        timer = null;
+        const elapsed = Date.now() - silentTickStartedAt;
+        silentTickRemaining = Math.max(0, silentTickRemaining - elapsed);
+      } else if (playbackMode === 'narration') {
+        // Web Speech API сохраняет позицию внутри текущей фразы при pause()/resume().
+        if (speechSupported) window.speechSynthesis.pause();
+        clearVoiceAdvanceTimer(true);
+      }
+      updatePlayButton();
+      if (playbackMode === 'narration') setVoiceStatus('Пауза. Нажми «Продолжить», чтобы дослушать текущую фразу с того же места.');
+    }
+
+    function resumePlayback() {
+      if (!playbackPaused || playbackMode === null) return;
+      playbackPaused = false;
+      updatePlayButton();
+      if (playbackMode === 'steps') {
+        scheduleSilentTick(silentTickRemaining || Number($('speedSelect').value));
         return;
       }
-      if (current >= steps.length - 1) go(0);
-      $('playBtn').textContent = 'Ⅱ Пауза';
-      timer = setInterval(() => {
-        if (current >= steps.length - 1) { stopPlayback(); return; }
-        go(current + 1);
-      }, Number($('speedSelect').value));
+      if (speechSupported && window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+      if (voiceAdvancePending && !voiceAwaitingChallenge) {
+        scheduleNarrationAdvance(voiceAdvanceRemaining);
+      }
+      if (voiceAwaitingChallenge) {
+        updatePlayButton();
+        setVoiceStatus('Байт ждёт ответ на контрольный вопрос.');
+      } else if (speechSupported && !window.speechSynthesis.speaking && !voiceAdvancePending) {
+        // Страховка для браузеров, которые сбрасывают очередь синтеза после системного прерывания.
+        speakCurrentStep(current);
+      }
+    }
+
+    function stopPlayback() {
+      if (timer !== null) { clearTimeout(timer); timer = null; }
+      voicePlaybackActive = false;
+      voiceAwaitingChallenge = false;
+      playbackPaused = false;
+      playbackMode = null;
+      silentTickRemaining = 0;
+      voiceAdvancePending = false;
+      voiceAdvanceRemaining = 0;
+      clearVoiceAdvanceTimer(false);
+      $('playBtn').textContent = '▶ Играть';
+    }
+
+    function startPlayback() {
+      if (playbackPaused) {
+        resumePlayback();
+        return;
+      }
+      if (playbackMode !== null) {
+        pausePlayback();
+        return;
+      }
+
+      const useNarration = Boolean($('autoSpeakSteps') && $('autoSpeakSteps').checked && speechSupported);
+      const restartFromBeginning = current >= steps.length - 1;
+      playbackMode = useNarration ? 'narration' : 'steps';
+      playbackPaused = false;
+      if (useNarration) {
+        voicePlaybackActive = true;
+        updatePlayButton();
+        if (restartFromBeginning) {
+          // render() сам запускает озвучку через updateMentor — не вызываем её второй раз.
+          go(0);
+        } else {
+          speakCurrentStep(current);
+        }
+        return;
+      }
+
+      voicePlaybackActive = false;
+      if (restartFromBeginning) go(0);
+      updatePlayButton();
+      scheduleSilentTick(Number($('speedSelect').value));
     }
 
     $('stepRange').max = String(steps.length - 1);
@@ -1503,7 +1685,11 @@
     $('playBtn').addEventListener('click', startPlayback);
     $('stepRange').addEventListener('input', event => { stopPlayback(); go(Number(event.target.value)); });
     $('speedSelect').addEventListener('change', () => {
-      if (timer !== null) { stopPlayback(); startPlayback(); }
+      if (playbackMode === 'steps') {
+        const newDuration = Number($('speedSelect').value);
+        if (playbackPaused) silentTickRemaining = newDuration;
+        else scheduleSilentTick(newDuration);
+      }
     });
     $('themeBtn').addEventListener('click', () => {
       document.body.classList.toggle('light');
@@ -1591,13 +1777,8 @@
     function scheduleVoiceAdvanceAfterChallenge() {
       if (!voicePlaybackActive || !voiceAwaitingChallenge) return;
       voiceAwaitingChallenge = false;
-      if (voiceAdvanceTimer !== null) clearTimeout(voiceAdvanceTimer);
-      voiceAdvanceTimer = setTimeout(() => {
-        voiceAdvanceTimer = null;
-        if (!voicePlaybackActive) return;
-        if (current >= steps.length - 1) stopPlayback();
-        else go(current + 1);
-      }, 700);
+      scheduleNarrationAdvance(700);
+      updatePlayButton();
     }
 
     function speakMentorComment(text) {
@@ -1677,20 +1858,11 @@
         if (voicePlaybackActive) {
           if (MENTOR_CHALLENGES[index] && !mentorChallengeAnswered) {
             voiceAwaitingChallenge = true;
-            $('playBtn').textContent = 'Ⅱ Вопрос Байта';
+            updatePlayButton();
             setVoiceStatus('Байт задал контрольный вопрос. Выбери ответ, чтобы продолжить урок.', true);
             return;
           }
-          if (voiceAdvanceTimer !== null) clearTimeout(voiceAdvanceTimer);
-          voiceAdvanceTimer = setTimeout(() => {
-            voiceAdvanceTimer = null;
-            if (!voicePlaybackActive) return;
-            if (current >= steps.length - 1) {
-              stopPlayback();
-            } else {
-              go(current + 1);
-            }
-          }, 650);
+          scheduleNarrationAdvance(650);
         }
       };
       utterance.onerror = event => {
@@ -1732,13 +1904,12 @@
         return;
       }
 
-      const voiceDock = document.body.classList.contains('has-voice-dock');
-      const narrowPhone = window.matchMedia('(max-width: 520px)').matches;
-      const topOffset = voiceDock ? (narrowPhone ? 102 : 134) : 8;
+      const scrollViewportTop = appScrollArea.getBoundingClientRect().top;
+      const topOffset = Math.max(8, scrollViewportTop + 8);
       const slotRect = slot.getBoundingClientRect();
       const layoutRect = layout.getBoundingClientRect();
       const panelHeight = panel.getBoundingClientRect().height;
-      const canRemainPinned = layoutRect.bottom > panelHeight + 8;
+      const canRemainPinned = layoutRect.bottom > topOffset + panelHeight + 8;
       const shouldPin = slotRect.top <= topOffset && canRemainPinned;
 
       if (shouldPin) {
@@ -1746,7 +1917,7 @@
         slot.style.height = `${panelHeight}px`;
         panel.classList.add('mobile-memory-fixed');
         const fixedTop = Math.min(topOffset, layoutRect.bottom - panelHeight);
-        panel.style.setProperty('--mobile-memory-top', `${Math.max(8, fixedTop)}px`);
+        panel.style.setProperty('--mobile-memory-top', `${Math.max(scrollViewportTop + 8, fixedTop)}px`);
         panel.style.setProperty('--mobile-memory-left', `${slotRect.left}px`);
         panel.style.setProperty('--mobile-memory-width', `${slotRect.width}px`);
       } else {
@@ -1769,28 +1940,38 @@
 
     function syncVoiceDock() {
       const enabled = Boolean(speechSupported && $('autoSpeakSteps').checked);
-      $('stepControlPanel').classList.toggle('voice-pinned', enabled);
+      const panel = $('stepControlPanel');
+      const lessonLayout = $('lessonLayout');
+
+      if (enabled) {
+        if (panel.parentElement !== playerDock) playerDock.appendChild(panel);
+      } else if (panel.parentElement !== stepControlPlaceholder) {
+        stepControlPlaceholder.appendChild(panel);
+      }
+
+      panel.classList.toggle('voice-pinned', enabled);
       document.body.classList.toggle('has-voice-dock', enabled);
-      document.body.style.setProperty('--voice-dock-height', window.matchMedia('(max-width: 900px)').matches ? '126px' : '76px');
       if (enabled) {
         $('quickSpeakStepBtn').setAttribute('aria-label', 'Озвучить текущий шаг');
         $('quickStopVoiceBtn').setAttribute('aria-label', 'Остановить озвучку');
       }
       requestAnimationFrame(() => {
+        const dockHeight = enabled ? playerDock.getBoundingClientRect().height : 0;
+        document.body.style.setProperty('--voice-dock-height', `${dockHeight}px`);
         syncMobileMemoryPin();
         const previous = current > 0 ? steps[current - 1].state : { globals: {}, local: null, heap: {}, output: [] };
         drawArrows(getCurrentArrows(steps[current].state, previous));
       });
     }
 
-    window.addEventListener('scroll', scheduleMobileMemoryPin, { passive: true });
+    appScrollArea.addEventListener('scroll', scheduleMobileMemoryPin, { passive: true });
     $('autoSpeakSteps').addEventListener('change', event => {
       syncVoiceDock();
       if (event.target.checked) {
         if (timer !== null) stopPlayback();
         speakCurrentStep(current);
       } else {
-        if (voicePlaybackActive) stopPlayback();
+        stopPlayback();
         stopSpeech();
       }
     });
@@ -1798,15 +1979,15 @@
     $('quickSpeakStepBtn').addEventListener('click', () => speakCurrentStep(current));
     $('quickStopVoiceBtn').addEventListener('click', () => {
       $('autoSpeakSteps').checked = false;
+      stopPlayback();
       syncVoiceDock();
-      if (voicePlaybackActive) stopPlayback();
       stopSpeech();
     });
     $('speakStepBtn').addEventListener('click', () => speakCurrentStep(current));
     $('stopVoiceBtn').addEventListener('click', () => {
       $('autoSpeakSteps').checked = false;
+      stopPlayback();
       syncVoiceDock();
-      if (voicePlaybackActive) stopPlayback();
       stopSpeech();
     });
 

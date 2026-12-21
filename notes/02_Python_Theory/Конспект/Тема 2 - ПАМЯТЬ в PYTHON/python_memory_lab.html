@@ -604,6 +604,149 @@
       .voice-toggle { font-size:11px; }
       .control-buttons { grid-template-columns:38px 38px minmax(80px,1fr) 38px; }
     }
+  
+
+    /* Компоновка лаборатории: основная часть прокручивается, карта памяти закреплена сбоку. */
+    .lesson-layout {
+      display:grid;
+      grid-template-columns:minmax(0, .92fr) minmax(430px, 1.08fr);
+      align-items:start;
+      gap:18px;
+      min-width:0;
+    }
+    .lesson-main { min-width:0; }
+    .lesson-memory {
+      position:sticky;
+      top:12px;
+      align-self:start;
+      min-width:0;
+      z-index:30;
+    }
+    .memory-panel {
+      max-height:calc(100dvh - 24px);
+      min-height:0;
+    }
+    .memory-scroll {
+      flex:1 1 auto;
+      min-height:0;
+      overflow:auto;
+      overscroll-behavior:contain;
+    }
+
+    /* Когда включена озвучка, транспортная панель закрепляется у верхнего края окна. */
+    .control-panel.voice-pinned {
+      position:fixed;
+      top:calc(env(safe-area-inset-top, 0px) + 8px);
+      left:50%;
+      transform:translateX(-50%);
+      width:min(1440px, calc(100vw - 28px));
+      margin:0;
+      z-index:1200;
+      background:rgba(13,21,37,.96);
+      border-color:rgba(98,229,208,.42);
+      box-shadow:0 18px 55px rgba(0,0,0,.36),0 0 0 1px rgba(98,229,208,.08);
+      backdrop-filter:blur(18px) saturate(1.25);
+      -webkit-backdrop-filter:blur(18px) saturate(1.25);
+    }
+    body.light .control-panel.voice-pinned {
+      background:rgba(255,255,255,.97);
+      border-color:#a9ddd4;
+      box-shadow:0 18px 50px rgba(34,49,78,.18),0 0 0 1px rgba(8,127,117,.08);
+    }
+    .voice-quick-actions { display:none; align-items:center; gap:7px; }
+    .control-panel.voice-pinned .voice-quick-actions { display:flex; }
+    .control-panel.voice-pinned .voice-quick-actions .voice-action { min-height:38px; }
+    body.has-voice-dock .lesson-memory { top:82px; }
+
+    @media (max-width:1100px) {
+      .lesson-layout { grid-template-columns:minmax(0,1fr) minmax(390px, .95fr); gap:13px; }
+      .panel-note { font-size:9px; }
+      .memory-legend { gap:8px; font-size:10px; }
+      .memory-grid { grid-template-columns:135px minmax(210px,1fr) 135px; gap:0 18px; }
+      .memory-canvas { min-width:620px; }
+    }
+    @media (max-width:900px) {
+      .lesson-layout {
+        grid-template-columns:minmax(0,1fr);
+        grid-template-areas:"memory" "main";
+        gap:12px;
+      }
+      .lesson-main { grid-area:main; }
+      .lesson-memory { grid-area:memory; top:8px; }
+      .memory-panel { max-height:min(46dvh, 430px); }
+      .memory-scroll { overflow:auto; flex:1 1 auto; min-height:0; }
+      .memory-canvas { min-width:0; min-height:0; }
+      .memory-grid { grid-template-columns:minmax(0,1fr); gap:9px; min-height:0; }
+      .memory-column { padding:9px; }
+      .memory-column .nodes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+      .memory-column .node-row { min-height:48px; height:auto; }
+      .memory-foot { font-size:9px; }
+      body.has-voice-dock .lesson-memory { top:calc(var(--voice-dock-height, 104px) + 8px); }
+      body.has-voice-dock .memory-panel { max-height:min(39dvh, 360px); }
+      .control-panel.voice-pinned {
+        width:calc(100vw - 18px);
+        grid-template-columns:minmax(0,1fr) auto;
+        grid-template-areas:"buttons voice" "timeline timeline" "settings settings";
+        gap:6px 9px;
+        padding:8px;
+        border-radius:14px;
+      }
+      .control-panel.voice-pinned .control-buttons { grid-area:buttons; display:grid; grid-template-columns:38px 38px minmax(78px,1fr) 38px; gap:5px; }
+      .control-panel.voice-pinned .timeline { grid-area:timeline; min-width:0; }
+      .control-panel.voice-pinned .settings { grid-area:settings; justify-content:flex-end; gap:8px; }
+      .control-panel.voice-pinned .settings select { min-width:150px; }
+      .control-panel.voice-pinned .voice-quick-actions { grid-area:voice; display:flex; gap:5px; }
+      .control-panel.voice-pinned .voice-quick-actions .voice-action { min-height:38px; padding:6px 8px; font-size:10px; }
+      body.has-voice-dock .lesson-memory { top:calc(var(--voice-dock-height, 126px) + 8px); }
+    }
+    @media (max-width:520px) {
+      .control-panel.voice-pinned {
+        grid-template-columns:minmax(0,1fr) auto;
+        grid-template-areas:"buttons voice" "timeline timeline";
+        padding:7px;
+        gap:5px 7px;
+      }
+      .control-panel.voice-pinned .control-buttons { grid-template-columns:33px 33px minmax(68px,1fr) 33px; gap:4px; }
+      .control-panel.voice-pinned .control-btn { min-height:35px; height:35px; border-radius:9px; font-size:12px; }
+      .control-panel.voice-pinned .voice-quick-actions .voice-action { min-height:35px; padding:5px 7px; font-size:9px; }
+      .control-panel.voice-pinned .settings { display:none; }
+      .control-panel.voice-pinned .timeline-top { margin-bottom:4px; font-size:9px; }
+      body.has-voice-dock { --voice-dock-height:94px; }
+      body.has-voice-dock .lesson-memory { top:102px; }
+      body.has-voice-dock .memory-panel { max-height:38dvh; }
+      .lesson-memory { top:6px; }
+      .memory-panel { max-height:48dvh; border-radius:13px; }
+      .memory-panel .panel-head { padding:9px 11px; }
+      .memory-legend { padding:7px 11px 0; }
+      .memory-scroll { padding:7px 9px 3px; }
+      .memory-column { padding:7px; }
+      .memory-column .column-title { margin-bottom:6px; font-size:9px; }
+      .memory-column .nodes { gap:5px; }
+      .memory-column .node-row { min-height:41px; }
+      .memory-column .name-node { min-height:37px; padding:5px; font-size:9px; }
+      .memory-column .object-node { min-height:45px; padding:5px 6px; }
+      .memory-column .item-chip { font-size:8px; padding:2px 4px; }
+      .memory-foot { margin:2px 10px 8px; padding-top:6px; }
+    }
+
+  
+    @media (max-width:900px) {
+      .lesson-memory { position:relative; top:auto; }
+      .memory-panel.mobile-memory-fixed {
+        position:fixed !important;
+        background:linear-gradient(155deg,#17233a,#101a2d) !important;
+        top:var(--mobile-memory-top, 8px) !important;
+        left:var(--mobile-memory-left, 8px) !important;
+        width:var(--mobile-memory-width, calc(100vw - 16px)) !important;
+        z-index:1100;
+        box-shadow:0 18px 48px rgba(0,0,0,.32),0 0 0 1px rgba(98,229,208,.12);
+      }
+      body.light .memory-panel.mobile-memory-fixed {
+        background:#fff !important;
+        box-shadow:0 18px 48px rgba(34,49,78,.20),0 0 0 1px rgba(8,127,117,.08);
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -634,7 +777,8 @@
       </div>
     </section>
 
-    <section class="workspace" aria-label="Интерактивная визуализация">
+    <div class="lesson-layout" id="lessonLayout">
+      <div class="lesson-main">
       <section class="panel code-panel">
         <div class="panel-head">
           <div class="panel-title"><span class="section-no">01</span> Выполнение кода</div>
@@ -647,50 +791,10 @@
         </div>
       </section>
 
-      <section class="panel memory-panel">
-        <div class="panel-head">
-          <div class="panel-title"><span class="section-no">02</span> Карта памяти</div>
-          <span class="panel-note">схема объектов и ссылок</span>
-        </div>
-        <div class="memory-legend">
-          <span class="legend-item"><i class="legend-swatch name"></i>Имена</span>
-          <span class="legend-item"><i class="legend-swatch object"></i>Объекты</span>
-          <span class="legend-item"><i class="legend-swatch local"></i>Локальная область</span>
-        </div>
-        <div class="memory-scroll" id="memoryScroll">
-          <div class="memory-canvas" id="memoryCanvas">
-            <div class="memory-grid">
-              <div class="memory-column">
-                <div class="column-title"><span class="tiny-icon">⌗</span> Имена программы</div>
-                <div class="nodes" id="globalNodes"></div>
-              </div>
-              <div class="memory-column">
-                <div class="column-title"><span class="tiny-icon">▦</span> Куча · heap</div>
-                <div class="nodes" id="heapNodes"></div>
-              </div>
-              <div class="memory-column">
-                <div class="column-title"><span class="tiny-icon">▤</span> Стек · frame</div>
-                <div class="local-frame ghost" id="localFrame">
-                  <div class="frame-head"><span id="frameTitle">Вызова нет</span><span class="frame-status" id="frameStatus">inactive</span></div>
-                  <div class="local-name ghost" id="localItems">items</div>
-                  <div class="frame-caption" id="frameCaption">локальная переменная функции</div>
-                </div>
-              </div>
-            </div>
-            <svg class="arrow-layer" id="arrowLayer" aria-hidden="true">
-              <defs>
-                <marker id="arrowCyan" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#62e5d0"></path></marker>
-                <marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ffbd72"></path></marker>
-              </defs>
-              <g id="arrowPaths"></g>
-            </svg>
-          </div>
-        </div>
-        <div class="memory-foot"><span>Подпись <strong>ссылок в схеме</strong> показывает, сколько имён сейчас ведут к объекту.</span><span>ID объектов условные, не реальные адреса памяти.</span></div>
-      </section>
+      
     </section>
 
-    <section class="control-panel" aria-label="Управление шагами">
+    <section class="control-panel" id="stepControlPanel" aria-label="Управление шагами">
       <div class="control-buttons">
         <button class="control-btn" id="restartBtn" type="button" title="Сначала" aria-label="Сначала">↺</button>
         <button class="control-btn" id="prevBtn" type="button" title="Назад" aria-label="Назад">←</button>
@@ -702,6 +806,10 @@
         <input type="range" id="stepRange" min="0" max="15" value="0" step="1" aria-label="Выбрать шаг выполнения">
       </div>
       <div class="settings"><label for="speedSelect">Скорость</label><select id="speedSelect"><option value="5200">0.75× · медленно</option><option value="3800" selected>1× · обычно</option><option value="2300">1.5× · быстро</option><option value="1200">2× · очень быстро</option></select></div>
+      <div class="voice-quick-actions" id="voiceQuickActions" aria-label="Быстрое управление озвучкой">
+        <button class="voice-action primary" id="quickSpeakStepBtn" type="button" title="Озвучить текущий шаг">🔊 Шаг</button>
+        <button class="voice-action" id="quickStopVoiceBtn" type="button" title="Остановить озвучку">■ Стоп</button>
+      </div>
     </section>
 
     <section class="explanation" aria-live="polite">
@@ -839,6 +947,51 @@
       </article>
     </section>
     <p class="footer-note"><strong>Важно:</strong> это учебная модель. CPython использует более сложные внутренние структуры; условные ID и счётчики здесь нужны, чтобы наглядно объяснить принцип ссылок.</p>
+      </div>
+      <aside class="lesson-memory" aria-label="Закреплённая схема памяти">
+        <section class="panel memory-panel">
+        <div class="panel-head">
+          <div class="panel-title"><span class="section-no">02</span> Карта памяти</div>
+          <span class="panel-note">схема объектов и ссылок</span>
+        </div>
+        <div class="memory-legend">
+          <span class="legend-item"><i class="legend-swatch name"></i>Имена</span>
+          <span class="legend-item"><i class="legend-swatch object"></i>Объекты</span>
+          <span class="legend-item"><i class="legend-swatch local"></i>Локальная область</span>
+        </div>
+        <div class="memory-scroll" id="memoryScroll">
+          <div class="memory-canvas" id="memoryCanvas">
+            <div class="memory-grid">
+              <div class="memory-column">
+                <div class="column-title"><span class="tiny-icon">⌗</span> Имена программы</div>
+                <div class="nodes" id="globalNodes"></div>
+              </div>
+              <div class="memory-column">
+                <div class="column-title"><span class="tiny-icon">▦</span> Куча · heap</div>
+                <div class="nodes" id="heapNodes"></div>
+              </div>
+              <div class="memory-column">
+                <div class="column-title"><span class="tiny-icon">▤</span> Стек · frame</div>
+                <div class="local-frame ghost" id="localFrame">
+                  <div class="frame-head"><span id="frameTitle">Вызова нет</span><span class="frame-status" id="frameStatus">inactive</span></div>
+                  <div class="local-name ghost" id="localItems">items</div>
+                  <div class="frame-caption" id="frameCaption">локальная переменная функции</div>
+                </div>
+              </div>
+            </div>
+            <svg class="arrow-layer" id="arrowLayer" aria-hidden="true">
+              <defs>
+                <marker id="arrowCyan" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#62e5d0"></path></marker>
+                <marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ffbd72"></path></marker>
+              </defs>
+              <g id="arrowPaths"></g>
+            </svg>
+          </div>
+        </div>
+        <div class="memory-foot"><span>Подпись <strong>ссылок в схеме</strong> показывает, сколько имён сейчас ведут к объекту.</span><span>ID объектов условные, не реальные адреса памяти.</span></div>
+      </section>
+      </aside>
+    </div>
   </main>
 
   <script>
@@ -1363,6 +1516,7 @@
       if (event.code === 'Space') { event.preventDefault(); startPlayback(); }
     });
     window.addEventListener('resize', () => requestAnimationFrame(() => {
+      syncVoiceDock();
       const previous = current > 0 ? steps[current - 1].state : { globals: {}, local: null, heap: {}, output: [] };
       drawArrows(getCurrentArrows(steps[current].state, previous));
     }));
@@ -1563,7 +1717,75 @@
       setTimeout(refreshSpeechVoices, 500);
     }
 
+    function syncMobileMemoryPin() {
+      const slot = document.querySelector('.lesson-memory');
+      const panel = document.querySelector('.lesson-memory .memory-panel');
+      const layout = $('lessonLayout');
+      if (!slot || !panel || !layout) return;
+
+      if (!window.matchMedia('(max-width: 900px)').matches) {
+        panel.classList.remove('mobile-memory-fixed');
+        panel.style.removeProperty('--mobile-memory-top');
+        panel.style.removeProperty('--mobile-memory-left');
+        panel.style.removeProperty('--mobile-memory-width');
+        slot.style.height = '';
+        return;
+      }
+
+      const voiceDock = document.body.classList.contains('has-voice-dock');
+      const narrowPhone = window.matchMedia('(max-width: 520px)').matches;
+      const topOffset = voiceDock ? (narrowPhone ? 102 : 134) : 8;
+      const slotRect = slot.getBoundingClientRect();
+      const layoutRect = layout.getBoundingClientRect();
+      const panelHeight = panel.getBoundingClientRect().height;
+      const canRemainPinned = layoutRect.bottom > panelHeight + 8;
+      const shouldPin = slotRect.top <= topOffset && canRemainPinned;
+
+      if (shouldPin) {
+        // The aside remains as a placeholder, so the lesson content does not jump when the panel is fixed.
+        slot.style.height = `${panelHeight}px`;
+        panel.classList.add('mobile-memory-fixed');
+        const fixedTop = Math.min(topOffset, layoutRect.bottom - panelHeight);
+        panel.style.setProperty('--mobile-memory-top', `${Math.max(8, fixedTop)}px`);
+        panel.style.setProperty('--mobile-memory-left', `${slotRect.left}px`);
+        panel.style.setProperty('--mobile-memory-width', `${slotRect.width}px`);
+      } else {
+        panel.classList.remove('mobile-memory-fixed');
+        panel.style.removeProperty('--mobile-memory-top');
+        panel.style.removeProperty('--mobile-memory-left');
+        panel.style.removeProperty('--mobile-memory-width');
+        slot.style.height = '';
+      }
+    }
+
+    let mobileMemoryPinFrame = null;
+    function scheduleMobileMemoryPin() {
+      if (mobileMemoryPinFrame !== null) cancelAnimationFrame(mobileMemoryPinFrame);
+      mobileMemoryPinFrame = requestAnimationFrame(() => {
+        mobileMemoryPinFrame = null;
+        syncMobileMemoryPin();
+      });
+    }
+
+    function syncVoiceDock() {
+      const enabled = Boolean(speechSupported && $('autoSpeakSteps').checked);
+      $('stepControlPanel').classList.toggle('voice-pinned', enabled);
+      document.body.classList.toggle('has-voice-dock', enabled);
+      document.body.style.setProperty('--voice-dock-height', window.matchMedia('(max-width: 900px)').matches ? '126px' : '76px');
+      if (enabled) {
+        $('quickSpeakStepBtn').setAttribute('aria-label', 'Озвучить текущий шаг');
+        $('quickStopVoiceBtn').setAttribute('aria-label', 'Остановить озвучку');
+      }
+      requestAnimationFrame(() => {
+        syncMobileMemoryPin();
+        const previous = current > 0 ? steps[current - 1].state : { globals: {}, local: null, heap: {}, output: [] };
+        drawArrows(getCurrentArrows(steps[current].state, previous));
+      });
+    }
+
+    window.addEventListener('scroll', scheduleMobileMemoryPin, { passive: true });
     $('autoSpeakSteps').addEventListener('change', event => {
+      syncVoiceDock();
       if (event.target.checked) {
         if (timer !== null) stopPlayback();
         speakCurrentStep(current);
@@ -1572,9 +1794,18 @@
         stopSpeech();
       }
     });
+
+    $('quickSpeakStepBtn').addEventListener('click', () => speakCurrentStep(current));
+    $('quickStopVoiceBtn').addEventListener('click', () => {
+      $('autoSpeakSteps').checked = false;
+      syncVoiceDock();
+      if (voicePlaybackActive) stopPlayback();
+      stopSpeech();
+    });
     $('speakStepBtn').addEventListener('click', () => speakCurrentStep(current));
     $('stopVoiceBtn').addEventListener('click', () => {
       $('autoSpeakSteps').checked = false;
+      syncVoiceDock();
       if (voicePlaybackActive) stopPlayback();
       stopSpeech();
     });
@@ -1758,6 +1989,7 @@
       if (speechSupported) window.speechSynthesis.cancel();
     });
 
+    syncVoiceDock();
     render(0);
   </script>
 </body>

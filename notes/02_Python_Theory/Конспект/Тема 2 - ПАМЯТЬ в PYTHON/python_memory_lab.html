@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090d18">
-  <title>Python Memory Lab 6.0 — закреплённые код и карта памяти</title>
+  <title>Python Memory Lab 7.3 — постоянная рабочая область</title>
   <style>
     :root {
       color-scheme: dark;
@@ -953,6 +953,397 @@
       .lesson-visuals .memory-foot { margin:2px 8px 6px; padding-top:4px; }
     }
 
+  
+
+    /* ================================================================
+       FIXED WORKSPACE 7.0
+       Вся лаборатория помещается в viewport. Страница не прокручивается:
+       прокрутка доступна только в тексте урока, редакторе и карте памяти.
+       ================================================================ */
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden !important;
+      overscroll-behavior: none;
+    }
+    body { position: fixed; inset: 0; }
+    .app {
+      width: 100%;
+      max-width: none;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .player-dock {
+      display: block !important;
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 7px clamp(8px, 1.4vw, 20px);
+      position: relative;
+      z-index: 300;
+      border: 0;
+      border-bottom: 1px solid rgba(98,229,208,.18);
+      background: rgba(8,14,26,.97);
+    }
+    body.light .player-dock {
+      background: rgba(244,248,253,.98);
+      border-bottom-color: rgba(8,127,117,.15);
+    }
+    .control-panel.workspace-docked {
+      display: grid;
+      grid-template-columns: auto minmax(120px,1fr) auto auto;
+      grid-template-areas: "buttons timeline settings voice";
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      margin: 0;
+      padding: 7px 9px;
+      border-radius: 12px;
+      box-shadow: none;
+    }
+    .control-panel.workspace-docked .control-buttons { grid-area: buttons; }
+    .control-panel.workspace-docked .timeline { grid-area: timeline; min-width: 0; }
+    .control-panel.workspace-docked .settings { grid-area: settings; }
+    .control-panel.workspace-docked .voice-quick-actions { grid-area: voice; }
+    .control-panel.workspace-docked .voice-quick-actions { display: none; }
+    .control-panel.workspace-docked.voice-pinned .voice-quick-actions { display: flex; }
+    .control-panel.workspace-docked .control-btn { height: 34px; min-height: 34px; min-width: 35px; }
+    .control-panel.workspace-docked .control-btn.primary { min-width: 104px; }
+    .control-panel.workspace-docked .timeline-top { margin-bottom: 4px; }
+    .step-control-placeholder { display: none !important; }
+
+    .app-scroll-area {
+      width: 100%;
+      max-width: none;
+      flex: 1 1 auto;
+      min-height: 0;
+      margin: 0;
+      padding: 8px clamp(10px, 1.4vw, 20px) 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      overflow: hidden !important;
+      overscroll-behavior: none;
+      scrollbar-gutter: auto;
+    }
+    .topline {
+      flex: 0 0 30px;
+      min-height: 30px;
+      margin: 0;
+      padding: 0 3px;
+    }
+    .brand { font-size: 10px; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 9px; }
+    .top-actions { gap: 6px; }
+    .status { padding: 5px 9px; font-size: 10px; }
+    .theme-btn { width: 30px; height: 30px; }
+
+    .hero {
+      flex: 0 0 auto;
+      min-height: 42px;
+      grid-template-columns: minmax(0,1fr) auto;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      padding: 0 3px 4px;
+    }
+    .hero .eyebrow { margin: 0 0 2px; font-size: 8px; letter-spacing: .14em; }
+    .hero h1 {
+      font-size: clamp(18px, 2vw, 25px);
+      line-height: 1.08;
+      letter-spacing: -.025em;
+    }
+    .hero h1 br { display: none; }
+    .hero-copy { display: none; }
+    .hero-side { align-items: flex-end; gap: 4px; padding: 0; }
+    .topic-pills { gap: 4px; }
+    .topic-pill { padding: 4px 7px; font-size: 9px; }
+    .hero-tools { justify-content: flex-end; }
+    .feature-btn { padding: 6px 9px; font-size: 10px; }
+
+    .lesson-layout {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: grid !important;
+      grid-template-columns: minmax(260px, .82fr) minmax(0, 1.18fr) !important;
+      grid-template-rows: minmax(0,1fr);
+      grid-template-areas: "main visuals" !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+      overflow: hidden;
+    }
+    .lesson-main {
+      grid-area: main;
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+      align-self: stretch;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #34415d transparent;
+      padding-right: 3px;
+    }
+    .lesson-visuals {
+      grid-area: visuals;
+      position: relative !important;
+      inset: auto !important;
+      align-self: stretch !important;
+      width: 100%;
+      height: 100%;
+      max-height: none !important;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+      z-index: 2;
+      background: transparent;
+      box-shadow: none;
+    }
+    .lesson-visuals > .code-panel {
+      flex: 0 0 43%;
+      height: 43%;
+      max-height: 43%;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .lesson-visuals > .code-panel .panel-head { flex: 0 0 auto; padding: 10px 13px; }
+    .lesson-visuals > .code-panel .code-area {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 7px 9px 8px;
+    }
+    .lesson-visuals > .code-panel .code-top { flex: 0 0 auto; padding: 0 8px 5px; }
+    .lesson-visuals > .code-panel .code {
+      flex: 1 1 auto;
+      min-height: 0;
+      max-height: none;
+      overflow: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scroll-padding-block: 20px;
+    }
+    .lesson-visuals > .code-panel .code-hint { display: none; }
+    .lesson-visuals > .lesson-memory {
+      position: relative !important;
+      inset: auto !important;
+      flex: 1 1 0;
+      width: 100%;
+      height: auto;
+      max-height: none !important;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .lesson-visuals > .lesson-memory > .memory-panel {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      max-height: none !important;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .lesson-visuals .memory-legend { flex: 0 0 auto; padding-top: 7px; }
+    .lesson-visuals .memory-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+    .lesson-visuals .memory-foot { flex: 0 0 auto; margin-bottom: 8px; }
+
+    /* Content below the main lesson area remains reachable inside the left pane. */
+    .lesson-main > * { max-width: 100%; }
+    .lesson-main .control-panel { display: none !important; }
+
+    @media (max-width: 900px) {
+      .app-scroll-area { padding: 6px 8px 8px; gap: 5px; }
+      .topline { flex-basis: 27px; min-height: 27px; }
+      .hero { min-height: 35px; padding-bottom: 2px; }
+      .hero .eyebrow { display: none; }
+      .hero h1 { font-size: clamp(16px, 3.2vw, 21px); }
+      .topic-pill { display: none; }
+      .feature-btn { padding: 5px 8px; font-size: 9px; }
+      .lesson-layout {
+        grid-template-columns: minmax(0,1fr) !important;
+        grid-template-rows: minmax(0, 58%) minmax(0, 42%);
+        grid-template-areas: "visuals" "main" !important;
+        gap: 7px !important;
+      }
+      .lesson-visuals {
+        grid-area: visuals;
+        grid-column: 1;
+        grid-row: 1;
+        height: 100%;
+        max-height: none !important;
+        gap: 6px;
+      }
+      .lesson-main {
+        grid-area: main;
+        grid-column: 1;
+        grid-row: 2;
+        height: 100%;
+        overflow-y: auto;
+        padding-right: 2px;
+      }
+      .lesson-visuals > .code-panel {
+        flex: 0 0 42%;
+        height: 42%;
+        max-height: 42%;
+        min-height: 0;
+      }
+      .lesson-visuals > .code-panel .panel-head { padding: 7px 10px; }
+      .lesson-visuals > .code-panel .panel-title { font-size: 10px; }
+      .lesson-visuals > .code-panel .code-area { padding: 5px 7px; }
+      .lesson-visuals > .code-panel .code { font-size: 10px; line-height: 1.5; }
+      .lesson-visuals > .lesson-memory { flex: 1 1 0; min-height: 0; }
+      .lesson-visuals .memory-panel .panel-head { padding: 7px 9px; }
+      .lesson-visuals .memory-legend { padding: 4px 8px 0; gap: 7px; font-size: 8px; }
+      .lesson-visuals .memory-scroll { padding: 4px 6px 2px; }
+      .lesson-visuals .memory-canvas { min-width: 0; min-height: 0; }
+      .lesson-visuals .memory-grid {
+        grid-template-columns: minmax(74px, .8fr) minmax(0, 1.45fr) minmax(74px, .8fr);
+        gap: 0 5px;
+        min-height: 0;
+      }
+      .lesson-visuals .memory-column { min-width: 0; padding: 3px; border: 0; background: transparent; }
+      .lesson-visuals .memory-column .column-title {
+        height: auto;
+        min-height: 24px;
+        margin: 0 0 4px;
+        justify-content: center;
+        font-size: 7px;
+        letter-spacing: .025em;
+        text-align: center;
+      }
+      .lesson-visuals .memory-column .nodes { display: flex; flex-direction: column; gap: 4px; }
+      .lesson-visuals .memory-column .node-row { height: auto; min-height: 29px; }
+      .lesson-visuals .memory-column .name-node { min-height: 28px; padding: 3px; font-size: 7px; overflow-wrap: anywhere; }
+      .lesson-visuals .memory-column .object-node { min-height: 31px; padding: 3px 4px; border-radius: 7px; }
+      .lesson-visuals .memory-column .object-top { font-size: 7px; }
+      .lesson-visuals .memory-column .object-tag { font-size: 6px; }
+      .lesson-visuals .memory-column .object-items { gap: 2px; margin-top: 3px; }
+      .lesson-visuals .memory-column .item-chip { font-size: 7px; padding: 1px 3px; }
+      .lesson-visuals .memory-column .ref-count { margin-top: 2px; font-size: 6px; }
+      .lesson-visuals .local-frame { margin-top: 5px; padding: 5px; }
+      .lesson-visuals .frame-head { margin-bottom: 5px; font-size: 7px; }
+      .lesson-visuals .local-name { min-height: 30px; font-size: 8px; }
+      .lesson-visuals .frame-caption { font-size: 6px; }
+      .lesson-visuals .memory-foot { margin: 2px 7px 5px; padding-top: 4px; font-size: 6px; gap: 5px; }
+      .lesson-visuals .memory-foot span:last-child { display: none; }
+      .lesson-visuals .arrow-layer { overflow: visible; }
+      .control-panel.workspace-docked {
+        grid-template-columns: minmax(0,1fr) auto;
+        grid-template-areas: "buttons voice" "timeline timeline";
+        gap: 4px 7px;
+        padding: 6px 7px;
+      }
+      .control-panel.workspace-docked .control-buttons {
+        display: grid;
+        grid-template-columns: 31px 31px minmax(75px,1fr) 31px;
+        gap: 4px;
+      }
+      .control-panel.workspace-docked .control-btn { height: 31px; min-height: 31px; min-width: 0; padding: 0 4px; font-size: 11px; }
+      .control-panel.workspace-docked .control-btn.primary { min-width: 0; font-size: 11px; }
+      .control-panel.workspace-docked .timeline-top { margin-bottom: 2px; font-size: 8px; }
+      .control-panel.workspace-docked .settings { display: none; }
+      .control-panel.workspace-docked .voice-quick-actions { gap: 4px; }
+      .control-panel.workspace-docked .voice-quick-actions .voice-action { min-height: 31px; padding: 4px 6px; font-size: 8px; }
+      .player-dock { padding: 5px 7px; }
+      .explanation { margin-top: 0; }
+      .mentor-panel, .mentor-challenge, .voice-panel, .quiz-section, .bottom-grid { margin-top: 9px; }
+    }
+    @media (max-width: 520px) {
+      .lesson-layout { grid-template-rows: minmax(0, 60%) minmax(0, 40%); }
+      .lesson-visuals > .code-panel { flex-basis: 43%; height: 43%; max-height: 43%; }
+      .lesson-visuals > .code-panel .code { font-size: 9px; line-height: 1.42; }
+      .lesson-visuals .memory-column .column-title { font-size: 6px; }
+      .lesson-visuals .memory-column .name-node { font-size: 6.5px; }
+      .lesson-visuals .memory-column .object-top { font-size: 6px; }
+      .lesson-visuals .memory-column .item-chip { font-size: 6px; }
+      .hero { min-height: 32px; }
+      .hero h1 { font-size: 15px; }
+      .feature-btn { padding: 4px 6px; font-size: 8px; }
+      .mentor-panel { grid-template-columns: 68px minmax(0,1fr); }
+      .mentor-avatar { width: 66px; height: 76px; }
+      .mentor-visual { min-height: 90px; }
+      .mentor-message { font-size: 10px; }
+    }
+    @media (max-height: 650px) and (min-width: 901px) {
+      .app-scroll-area { padding-top: 5px; padding-bottom: 5px; gap: 4px; }
+      .topline { flex-basis: 25px; min-height: 25px; }
+      .hero { min-height: 32px; }
+      .lesson-visuals > .code-panel { flex-basis: 40%; height: 40%; max-height: 40%; }
+      .panel-head { padding-top: 7px; padding-bottom: 7px; }
+    }
+    @media (max-height: 560px) and (max-width: 900px) {
+      .hero { display: none; }
+      .lesson-layout { grid-template-rows: minmax(0, 64%) minmax(0, 36%); }
+      .lesson-visuals > .code-panel { flex-basis: 40%; height: 40%; max-height: 40%; }
+      .control-panel.workspace-docked .settings { display: none; }
+    }
+
+  
+
+    /* Landscape phones: use the same persistent two-column workspace as desktop. */
+    @media (max-height: 560px) and (max-width: 900px) {
+      .player-dock { padding: 3px 6px; }
+      .control-panel.workspace-docked {
+        grid-template-columns: auto minmax(100px,1fr) auto;
+        grid-template-areas: "buttons timeline voice";
+        gap: 5px;
+        padding: 4px 6px;
+      }
+      .control-panel.workspace-docked .control-buttons { grid-template-columns: 29px 29px minmax(72px,1fr) 29px; gap: 3px; }
+      .control-panel.workspace-docked .control-btn { height: 29px; min-height: 29px; font-size: 10px; }
+      .control-panel.workspace-docked .control-btn.primary { min-width: 72px; font-size: 10px; }
+      .control-panel.workspace-docked .timeline-top { font-size: 7px; margin-bottom: 2px; }
+      .control-panel.workspace-docked .voice-quick-actions .voice-action { min-height: 29px; padding: 3px 5px; font-size: 7px; }
+      .app-scroll-area { padding: 3px 6px 5px; gap: 3px; }
+      .topline { flex-basis: 23px; min-height: 23px; }
+      .hero { display: none; }
+      .lesson-layout {
+        grid-template-columns: minmax(0,1fr) !important;
+        grid-template-rows: minmax(0,1fr);
+        grid-template-areas: "visuals" !important;
+        gap: 6px !important;
+      }
+      /* В очень низком альбомном окне приоритет — код и память; текст урока
+         не сжимается до узкой колонки и остаётся доступен в портретном режиме. */
+      .lesson-main { display:none !important; }
+      .lesson-visuals { grid-column:1; grid-row:1; }
+      .lesson-visuals > .code-panel { flex-basis: 43%; height:43%; max-height:43%; }
+      .lesson-visuals > .code-panel .panel-head { padding: 5px 7px; }
+      .lesson-visuals > .code-panel .code-area { padding: 3px 5px; }
+      .lesson-visuals > .code-panel .code-top { padding-bottom: 2px; font-size: 7px; }
+      .lesson-visuals > .code-panel .code { font-size: 8px; line-height: 1.35; }
+      .lesson-visuals > .lesson-memory { flex:1 1 0; }
+      .lesson-visuals .memory-legend { font-size: 7px; }
+      .lesson-visuals .memory-grid { grid-template-columns: minmax(60px,.8fr) minmax(0,1.4fr) minmax(60px,.8fr); gap:0 3px; }
+      .lesson-visuals .memory-column .column-title { font-size: 6px; }
+      .lesson-visuals .memory-column .name-node,
+      .lesson-visuals .memory-column .item-chip { font-size: 6px; }
+      .lesson-visuals .memory-column .object-top { font-size: 6px; }
+      .lesson-visuals .memory-foot { display:none; }
+    }
+
   </style>
 </head>
 <body>
@@ -1678,23 +2069,37 @@
 
     // Scroll only the code editor, never the whole lesson/page, so the active
     // Python line is always brought into view when the step changes.
-    function revealActiveCodeLine(lineNumber, smooth = true) {
+    function revealActiveCodeLine(lineNumber, smooth = false) {
       if (!lineNumber || !codeEl) return;
       const activeLine = $(`line-${lineNumber}`);
       if (!activeLine) return;
       requestAnimationFrame(() => {
         const boxRect = codeEl.getBoundingClientRect();
         const lineRect = activeLine.getBoundingClientRect();
-        const topLimit = boxRect.top + 10;
-        const bottomLimit = boxRect.bottom - 10;
-        let delta = 0;
-        if (lineRect.top < topLimit) delta = lineRect.top - topLimit;
-        else if (lineRect.bottom > bottomLimit) delta = lineRect.bottom - bottomLimit;
-        if (delta) {
-          codeEl.scrollTo({
-            top: Math.max(0, codeEl.scrollTop + delta),
-            behavior: smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto'
-          });
+        const currentScroll = codeEl.scrollTop;
+        const padding = 8;
+
+        // Переводим позицию подсвеченной строки в координаты содержимого
+        // именно редактора. Не используем scrollIntoView(), чтобы браузер
+        // не прокручивал внешние контейнеры или всю страницу.
+        const lineTop = lineRect.top - boxRect.top + currentScroll;
+        const lineBottom = lineRect.bottom - boxRect.top + currentScroll;
+        const visibleTop = currentScroll;
+        const visibleBottom = currentScroll + codeEl.clientHeight;
+        let nextScroll = currentScroll;
+
+        if (lineTop < visibleTop + padding) {
+          nextScroll = lineTop - padding;
+        } else if (lineBottom > visibleBottom - padding) {
+          nextScroll = lineBottom - codeEl.clientHeight + padding;
+        }
+
+        const maxScroll = Math.max(0, codeEl.scrollHeight - codeEl.clientHeight);
+        nextScroll = Math.max(0, Math.min(maxScroll, nextScroll));
+        if (Math.abs(nextScroll - currentScroll) > 1) {
+          // Мгновенная внутренняя прокрутка гарантирует видимость строки
+          // даже при небольших мобильных редакторах.
+          codeEl.scrollTop = nextScroll;
         }
       });
     }
@@ -2237,22 +2642,20 @@
     function syncVoiceDock() {
       const enabled = Boolean(speechSupported && $('autoSpeakSteps').checked);
       const panel = $('stepControlPanel');
-      const lessonLayout = $('lessonLayout');
 
-      if (enabled) {
-        if (panel.parentElement !== playerDock) playerDock.appendChild(panel);
-      } else if (panel.parentElement !== stepControlPlaceholder) {
-        stepControlPlaceholder.appendChild(panel);
-      }
-
+      // Панель управления всегда находится в верхней полосе. Переключатель
+      // озвучки влияет только на появление быстрых кнопок голосового режима.
+      if (panel.parentElement !== playerDock) playerDock.appendChild(panel);
+      panel.classList.add('workspace-docked');
       panel.classList.toggle('voice-pinned', enabled);
       document.body.classList.toggle('has-voice-dock', enabled);
+
       if (enabled) {
         $('quickSpeakStepBtn').setAttribute('aria-label', 'Озвучить текущий шаг');
         $('quickStopVoiceBtn').setAttribute('aria-label', 'Остановить озвучку');
       }
       requestAnimationFrame(() => {
-        const dockHeight = enabled ? playerDock.getBoundingClientRect().height : 0;
+        const dockHeight = playerDock.getBoundingClientRect().height;
         document.body.style.setProperty('--voice-dock-height', `${dockHeight}px`);
         syncMobileMemoryPin();
         const previous = current > 0 ? steps[current - 1].state : { globals: {}, local: null, heap: {}, output: [] };

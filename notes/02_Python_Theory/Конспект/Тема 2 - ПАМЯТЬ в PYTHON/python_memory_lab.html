@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090d18">
-  <title>Python Memory Lab — мутация и перепривязка</title>
+  <title>Python Memory Lab 6.0 — закреплённые код и карта памяти</title>
   <style>
     :root {
       color-scheme: dark;
@@ -788,6 +788,154 @@
       }
     }
 
+  
+
+    /* Python Memory Lab 6.0 — код и карта закреплены вместе справа. */
+    .lesson-layout {
+      display:grid !important;
+      grid-template-columns:minmax(0, .92fr) minmax(500px, 1.08fr) !important;
+      align-items:start !important;
+      gap:18px !important;
+      min-width:0;
+    }
+    .lesson-main {
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      align-self:start;
+    }
+    .lesson-visuals {
+      grid-column:2;
+      grid-row:1;
+      position:sticky;
+      top:12px;
+      align-self:start;
+      z-index:40;
+      width:100%;
+      min-width:0;
+      background:var(--bg);
+      border-radius:19px;
+      height:calc(100dvh - var(--voice-dock-height, 0px) - 24px);
+      max-height:calc(100dvh - var(--voice-dock-height, 0px) - 24px);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .lesson-visuals > .code-panel {
+      flex:0 0 min(34%, 320px);
+      min-height:0;
+      display:flex;
+      flex-direction:column;
+    }
+    .lesson-visuals > .code-panel .panel-head { flex:none; }
+    .lesson-visuals > .code-panel .code-area {
+      display:flex;
+      flex:1 1 auto;
+      flex-direction:column;
+      min-height:0;
+      overflow:hidden;
+      padding:10px 10px 11px;
+    }
+    .lesson-visuals > .code-panel .code-top,
+    .lesson-visuals > .code-panel .code-hint { flex:none; }
+    .lesson-visuals > .code-panel .code {
+      flex:1 1 auto;
+      min-height:100px;
+      max-height:clamp(125px, 23dvh, 220px);
+      overflow:auto;
+      overscroll-behavior:contain;
+    }
+    .lesson-visuals > .lesson-memory {
+      position:static !important;
+      top:auto !important;
+      flex:1 1 0;
+      min-height:0;
+      width:100%;
+    }
+    .lesson-visuals > .lesson-memory > .memory-panel {
+      height:100%;
+      max-height:none;
+      min-height:0;
+    }
+    .lesson-visuals .memory-scroll {
+      flex:1 1 auto;
+      min-height:0;
+      overflow:auto;
+      overscroll-behavior:contain;
+    }
+
+    @media (max-width:1100px) and (min-width:901px) {
+      .lesson-layout {
+        grid-template-columns:minmax(0, .84fr) minmax(455px, 1.16fr) !important;
+        gap:13px !important;
+      }
+      .lesson-visuals { gap:9px; }
+      .lesson-visuals > .code-panel { flex-basis:min(33%, 285px); }
+      .lesson-visuals > .code-panel .code-hint { font-size:10px; }
+    }
+
+    @media (max-width:900px) {
+      .lesson-layout {
+        grid-template-columns:minmax(0,1fr) !important;
+        grid-template-areas:"visuals" "main" !important;
+        gap:14px !important;
+      }
+      .lesson-main { grid-area:main; }
+      .lesson-visuals {
+        grid-area:visuals;
+        grid-column:1;
+        grid-row:1;
+        top:8px;
+        height:min(50dvh, 440px);
+        max-height:min(50dvh, 440px);
+        gap:8px;
+        z-index:80;
+        background:var(--bg);
+        border-radius:16px;
+        box-shadow:0 12px 30px rgba(0,0,0,.24);
+      }
+      body.light .lesson-visuals { box-shadow:0 12px 30px rgba(34,49,78,.12); }
+      .lesson-visuals > .code-panel { flex:0 0 42%; max-height:42%; }
+      .lesson-visuals > .code-panel .panel-head { padding:9px 11px; }
+      .lesson-visuals > .code-panel .code-area { padding:7px 8px; }
+      .lesson-visuals > .code-panel .code-top { padding-bottom:5px; }
+      .lesson-visuals > .code-panel .code {
+        min-height:58px;
+        max-height:clamp(64px, 15dvh, 118px);
+        font-size:10px;
+        line-height:1.55;
+      }
+      .lesson-visuals > .code-panel .code-hint { display:none; }
+      .lesson-visuals > .lesson-memory { flex:1 1 0; min-height:0; }
+      .lesson-visuals > .lesson-memory > .memory-panel { height:100%; max-height:none; }
+      .lesson-visuals .memory-scroll { min-height:0; overflow:auto; }
+      .memory-canvas { min-width:0; min-height:0; }
+      .memory-grid { min-height:0; }
+      .memory-foot { font-size:8px; }
+    }
+    @media (max-width:520px) {
+      .lesson-visuals {
+        height:min(48dvh, 400px);
+        max-height:min(48dvh, 400px);
+        top:6px;
+      }
+      .lesson-visuals > .code-panel { flex-basis:40%; max-height:40%; border-radius:13px; }
+      .lesson-visuals > .code-panel .panel-head { padding:7px 9px; }
+      .lesson-visuals > .code-panel .panel-title { font-size:11px; }
+      .lesson-visuals > .code-panel .code-top { font-size:9px; }
+      .lesson-visuals > .code-panel .code { min-height:54px; font-size:9px; }
+      .lesson-visuals > .lesson-memory > .memory-panel { border-radius:13px; }
+      .lesson-visuals .memory-legend { padding:5px 9px 0; gap:7px; font-size:9px; }
+      .lesson-visuals .memory-scroll { padding:5px 7px 2px; }
+      .lesson-visuals .memory-column { padding:5px; }
+      .lesson-visuals .memory-column .column-title { height:22px; font-size:8px; }
+      .lesson-visuals .memory-column .node-row { min-height:34px; }
+      .lesson-visuals .memory-column .name-node { min-height:32px; font-size:8px; }
+      .lesson-visuals .memory-column .object-node { min-height:38px; padding:4px; }
+      .lesson-visuals .memory-foot { margin:2px 8px 6px; padding-top:4px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1152,6 +1300,20 @@
     while (appShell.firstChild) appScrollArea.appendChild(appShell.firstChild);
     appShell.append(playerDock, appScrollArea);
     stepControlPlaceholder.appendChild(stepControlPanel);
+
+    // Правая закреплённая колонка: редактор кода располагается над картой памяти.
+    // Левая колонка остаётся свободной для объяснения, Байта, вопросов и викторины.
+    const lessonLayout = $('lessonLayout');
+    const lessonMain = lessonLayout.querySelector('.lesson-main');
+    const codePanel = lessonMain.querySelector('.code-panel');
+    const memoryAside = lessonLayout.querySelector('.lesson-memory');
+    const lessonVisuals = document.createElement('aside');
+    lessonVisuals.className = 'lesson-visuals';
+    lessonVisuals.setAttribute('aria-label', 'Закреплённые редактор кода и карта памяти');
+    if (codePanel) lessonVisuals.appendChild(codePanel);
+    if (memoryAside) lessonVisuals.appendChild(memoryAside);
+    lessonLayout.appendChild(lessonVisuals);
+
     const codeEl = $('code');
     const globalNodes = $('globalNodes');
     const heapNodes = $('heapNodes');
@@ -1621,14 +1783,21 @@
       if (speechSupported && window.speechSynthesis.paused) {
         window.speechSynthesis.resume();
       }
-      if (voiceAdvancePending && !voiceAwaitingChallenge) {
-        scheduleNarrationAdvance(voiceAdvanceRemaining);
-      }
       if (voiceAwaitingChallenge) {
         updatePlayButton();
         setVoiceStatus('Байт ждёт ответ на контрольный вопрос.');
-      } else if (speechSupported && !window.speechSynthesis.speaking && !voiceAdvancePending) {
-        // Страховка для браузеров, которые сбрасывают очередь синтеза после системного прерывания.
+      } else if (voiceAdvancePending) {
+        scheduleNarrationAdvance(voiceAdvanceRemaining);
+      } else if (activeStepSpeech && activeStepSpeech.waiting) {
+        // Если пауза пришлась между короткими фразами, продолжаем со следующей,
+        // не перечитывая уже завершённые части текущего шага.
+        const pendingQueue = activeStepSpeech;
+        setTimeout(() => {
+          if (pendingQueue === activeStepSpeech && !playbackPaused && !window.speechSynthesis.speaking) {
+            startNextStepSpeechChunk(pendingQueue);
+          }
+        }, 120);
+      } else if (speechSupported && !window.speechSynthesis.speaking && !activeStepSpeech) {
         speakCurrentStep(current);
       }
     }
@@ -1726,6 +1895,7 @@
     let voicePlaybackActive = false;
     let voiceAdvanceTimer = null;
     let voiceAwaitingChallenge = false;
+    let activeStepSpeech = null; // последовательность коротких фрагментов одного шага
 
     function setVoiceStatus(message, active = false) {
       const status = $('voiceStatus');
@@ -1761,6 +1931,10 @@
 
     function stopSpeech(updateStatus = true) {
       speechRunId++;
+      if (activeStepSpeech && activeStepSpeech.gapTimer !== null) {
+        clearTimeout(activeStepSpeech.gapTimer);
+      }
+      activeStepSpeech = null;
       if (speechSupported) window.speechSynthesis.cancel();
       $('mentorAvatar').classList.remove('is-speaking');
       $('mentorPanel').classList.remove('is-speaking');
@@ -1784,6 +1958,10 @@
     function speakMentorComment(text) {
       if (!speechSupported) return;
       const runId = ++speechRunId;
+      if (activeStepSpeech && activeStepSpeech.gapTimer !== null) {
+        clearTimeout(activeStepSpeech.gapTimer);
+      }
+      activeStepSpeech = null;
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'ru-RU';
@@ -1819,60 +1997,162 @@
       window.speechSynthesis.speak(utterance);
     }
 
+    function createSpeechChunks(text, maxLength = 175) {
+      // Разбиваем длинное объяснение на короткие законченные фразы.
+      // Chromium/Edge надёжнее воспроизводит цепочку коротких utterance,
+      // чем одну длинную реплику на весь шаг.
+      let sentences = [];
+      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+        const segmenter = new Intl.Segmenter('ru', { granularity: 'sentence' });
+        sentences = Array.from(segmenter.segment(text), item => item.segment.trim()).filter(Boolean);
+      } else {
+        sentences = text.split(/(?<=[.!?…])\s+/u).map(part => part.trim()).filter(Boolean);
+      }
+
+      const chunks = [];
+      let currentChunk = '';
+      const pushWords = part => {
+        const words = part.split(/\s+/);
+        let local = '';
+        words.forEach(word => {
+          const candidate = local ? `${local} ${word}` : word;
+          if (candidate.length > maxLength && local) {
+            chunks.push(local);
+            local = word;
+          } else {
+            local = candidate;
+          }
+        });
+        if (local) chunks.push(local);
+      };
+
+      sentences.forEach(sentence => {
+        if (sentence.length > maxLength) {
+          if (currentChunk) {
+            chunks.push(currentChunk);
+            currentChunk = '';
+          }
+          pushWords(sentence);
+          return;
+        }
+        const candidate = currentChunk ? `${currentChunk} ${sentence}` : sentence;
+        if (candidate.length > maxLength && currentChunk) {
+          chunks.push(currentChunk);
+          currentChunk = sentence;
+        } else {
+          currentChunk = candidate;
+        }
+      });
+      if (currentChunk) chunks.push(currentChunk);
+      return chunks.length ? chunks : [text];
+    }
+
+    function configureUtterance(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ru-RU';
+      utterance.rate = Number($('voiceRate').value) || 0.95;
+      utterance.pitch = 1.03;
+      const selectedIndex = $('voiceSelect').value;
+      const selectedVoice = selectedIndex !== ''
+        ? speechVoices[Number(selectedIndex)]
+        : speechVoices.find(voice => voice.lang && voice.lang.toLowerCase().startsWith('ru'));
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+        utterance.lang = selectedVoice.lang || 'ru-RU';
+      }
+      return utterance;
+    }
+
+    function startNextStepSpeechChunk(queue) {
+      if (!queue || queue !== activeStepSpeech || queue.runId !== speechRunId) return;
+      if (playbackPaused) {
+        queue.waiting = true;
+        return;
+      }
+      if (queue.gapTimer !== null) {
+        clearTimeout(queue.gapTimer);
+        queue.gapTimer = null;
+      }
+      queue.waiting = false;
+      queue.queued = true;
+
+      const partNumber = queue.chunkIndex + 1;
+      const utterance = configureUtterance(queue.chunks[queue.chunkIndex]);
+      queue.utterance = utterance;
+      utterance.onstart = () => {
+        if (queue !== activeStepSpeech || queue.runId !== speechRunId) return;
+        $('mentorAvatar').classList.add('is-speaking');
+        $('mentorPanel').classList.add('is-speaking');
+        setVoiceStatus(`Байт озвучивает шаг ${queue.stepIndex + 1} · фраза ${partNumber} из ${queue.chunks.length}`, true);
+      };
+      utterance.onend = () => {
+        if (queue !== activeStepSpeech || queue.runId !== speechRunId) return;
+        queue.queued = false;
+        queue.utterance = null;
+
+        if (queue.chunkIndex < queue.chunks.length - 1) {
+          queue.chunkIndex++;
+          queue.waiting = true;
+          // Короткий технический зазор между фразами. Новый шаг пока не запускается.
+          if (!playbackPaused) {
+            queue.gapTimer = setTimeout(() => startNextStepSpeechChunk(queue), 110);
+          }
+          return;
+        }
+
+        activeStepSpeech = null;
+        $('mentorAvatar').classList.remove('is-speaking');
+        $('mentorPanel').classList.remove('is-speaking');
+        setVoiceStatus(`Шаг ${queue.stepIndex + 1} полностью озвучен.`, false);
+        if (!voicePlaybackActive) return;
+
+        if (MENTOR_CHALLENGES[queue.stepIndex] && !mentorChallengeAnswered) {
+          voiceAwaitingChallenge = true;
+          updatePlayButton();
+          setVoiceStatus('Байт задал контрольный вопрос. Выбери ответ, чтобы продолжить урок.', true);
+          return;
+        }
+        // Следующий шаг запускается только после onend последнего фрагмента.
+        scheduleNarrationAdvance(650);
+      };
+      utterance.onerror = event => {
+        if (queue !== activeStepSpeech || queue.runId !== speechRunId) return;
+        if (event.error === 'canceled' || event.error === 'interrupted') return;
+        activeStepSpeech = null;
+        $('mentorAvatar').classList.remove('is-speaking');
+        $('mentorPanel').classList.remove('is-speaking');
+        setVoiceStatus(`Не удалось завершить озвучку шага (${event.error || 'ошибка синтеза речи'}). Автопереход остановлен.`);
+        if (voicePlaybackActive) stopPlayback();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
     function speakCurrentStep(index = current) {
       if (!speechSupported) {
         setVoiceStatus('В этом браузере нет поддержки синтеза речи. Попробуй актуальную версию Chrome или Edge.');
         return;
       }
       const runId = ++speechRunId;
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(buildStepSpeech(index));
-      utterance.lang = 'ru-RU';
-      utterance.rate = Number($('voiceRate').value) || 0.95;
-      utterance.pitch = 1.03;
-      const selectedIndex = $('voiceSelect').value;
-      if (selectedIndex !== '') {
-        const selectedVoice = speechVoices[Number(selectedIndex)];
-        if (selectedVoice) {
-          utterance.voice = selectedVoice;
-          utterance.lang = selectedVoice.lang || 'ru-RU';
-        }
-      } else {
-        const russianVoice = speechVoices.find(voice => voice.lang && voice.lang.toLowerCase().startsWith('ru'));
-        if (russianVoice) {
-          utterance.voice = russianVoice;
-          utterance.lang = russianVoice.lang;
-        }
+      if (activeStepSpeech && activeStepSpeech.gapTimer !== null) {
+        clearTimeout(activeStepSpeech.gapTimer);
       }
-      utterance.onstart = () => {
-        if (runId !== speechRunId) return;
-        $('mentorAvatar').classList.add('is-speaking');
-        $('mentorPanel').classList.add('is-speaking');
-        setVoiceStatus(`Идёт озвучка шага ${index + 1}: «${steps[index].title}»`, true);
+      activeStepSpeech = null;
+      window.speechSynthesis.cancel();
+      const chunks = createSpeechChunks(buildStepSpeech(index));
+      const queue = {
+        runId,
+        stepIndex: index,
+        chunks,
+        chunkIndex: 0,
+        utterance: null,
+        gapTimer: null,
+        queued: false,
+        waiting: false
       };
-      utterance.onend = () => {
-        if (runId !== speechRunId) return;
-        $('mentorAvatar').classList.remove('is-speaking');
-        $('mentorPanel').classList.remove('is-speaking');
-        setVoiceStatus(`Шаг ${index + 1} озвучен.`, false);
-        if (voicePlaybackActive) {
-          if (MENTOR_CHALLENGES[index] && !mentorChallengeAnswered) {
-            voiceAwaitingChallenge = true;
-            updatePlayButton();
-            setVoiceStatus('Байт задал контрольный вопрос. Выбери ответ, чтобы продолжить урок.', true);
-            return;
-          }
-          scheduleNarrationAdvance(650);
-        }
-      };
-      utterance.onerror = event => {
-        if (runId !== speechRunId || event.error === 'canceled' || event.error === 'interrupted') return;
-        $('mentorAvatar').classList.remove('is-speaking');
-        $('mentorPanel').classList.remove('is-speaking');
-        setVoiceStatus(`Не удалось озвучить этот шаг (${event.error || 'ошибка синтеза речи'}).`);
-        if (voicePlaybackActive) stopPlayback();
-      };
-      window.speechSynthesis.speak(utterance);
+      activeStepSpeech = queue;
+      setVoiceStatus(`Подготовка озвучки шага ${index + 1} · ${chunks.length} фраза(ы)…`);
+      startNextStepSpeechChunk(queue);
     }
 
     if (!speechSupported) {
@@ -1890,43 +2170,16 @@
     }
 
     function syncMobileMemoryPin() {
+      // На всех размерах экрана закрепляется общая колонка с кодом и картой.
+      // Снимаем устаревшие inline-стили предыдущей версии, чтобы карта не отделялась от редактора.
       const slot = document.querySelector('.lesson-memory');
       const panel = document.querySelector('.lesson-memory .memory-panel');
-      const layout = $('lessonLayout');
-      if (!slot || !panel || !layout) return;
-
-      if (!window.matchMedia('(max-width: 900px)').matches) {
-        panel.classList.remove('mobile-memory-fixed');
-        panel.style.removeProperty('--mobile-memory-top');
-        panel.style.removeProperty('--mobile-memory-left');
-        panel.style.removeProperty('--mobile-memory-width');
-        slot.style.height = '';
-        return;
-      }
-
-      const scrollViewportTop = appScrollArea.getBoundingClientRect().top;
-      const topOffset = Math.max(8, scrollViewportTop + 8);
-      const slotRect = slot.getBoundingClientRect();
-      const layoutRect = layout.getBoundingClientRect();
-      const panelHeight = panel.getBoundingClientRect().height;
-      const canRemainPinned = layoutRect.bottom > topOffset + panelHeight + 8;
-      const shouldPin = slotRect.top <= topOffset && canRemainPinned;
-
-      if (shouldPin) {
-        // The aside remains as a placeholder, so the lesson content does not jump when the panel is fixed.
-        slot.style.height = `${panelHeight}px`;
-        panel.classList.add('mobile-memory-fixed');
-        const fixedTop = Math.min(topOffset, layoutRect.bottom - panelHeight);
-        panel.style.setProperty('--mobile-memory-top', `${Math.max(scrollViewportTop + 8, fixedTop)}px`);
-        panel.style.setProperty('--mobile-memory-left', `${slotRect.left}px`);
-        panel.style.setProperty('--mobile-memory-width', `${slotRect.width}px`);
-      } else {
-        panel.classList.remove('mobile-memory-fixed');
-        panel.style.removeProperty('--mobile-memory-top');
-        panel.style.removeProperty('--mobile-memory-left');
-        panel.style.removeProperty('--mobile-memory-width');
-        slot.style.height = '';
-      }
+      if (!slot || !panel) return;
+      panel.classList.remove('mobile-memory-fixed');
+      panel.style.removeProperty('--mobile-memory-top');
+      panel.style.removeProperty('--mobile-memory-left');
+      panel.style.removeProperty('--mobile-memory-width');
+      slot.style.height = '';
     }
 
     let mobileMemoryPinFrame = null;

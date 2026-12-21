@@ -823,8 +823,10 @@
       gap:12px;
     }
     .lesson-visuals > .code-panel {
-      flex:0 0 min(34%, 320px);
-      min-height:0;
+      /* The editor gets the larger share of the fixed workspace so the active
+         line is usually visible without scrolling the whole page. */
+      flex:0 0 min(58%, 520px);
+      min-height:clamp(340px, 42vh, 500px);
       display:flex;
       flex-direction:column;
     }
@@ -841,10 +843,12 @@
     .lesson-visuals > .code-panel .code-hint { flex:none; }
     .lesson-visuals > .code-panel .code {
       flex:1 1 auto;
-      min-height:100px;
-      max-height:clamp(125px, 23dvh, 220px);
+      min-height:0;
+      max-height:none;
       overflow:auto;
       overscroll-behavior:contain;
+      scroll-padding-block:18px;
+      scrollbar-gutter:stable;
     }
     .lesson-visuals > .lesson-memory {
       position:static !important;
@@ -871,7 +875,10 @@
         gap:13px !important;
       }
       .lesson-visuals { gap:9px; }
-      .lesson-visuals > .code-panel { flex-basis:min(33%, 285px); }
+      .lesson-visuals > .code-panel {
+        flex-basis:min(58%, 500px);
+        min-height:clamp(320px, 40vh, 460px);
+      }
       .lesson-visuals > .code-panel .code-hint { font-size:10px; }
     }
 
@@ -887,8 +894,8 @@
         grid-column:1;
         grid-row:1;
         top:8px;
-        height:min(50dvh, 440px);
-        max-height:min(50dvh, 440px);
+        height:min(58dvh, 520px);
+        max-height:min(58dvh, 520px);
         gap:8px;
         z-index:80;
         background:var(--bg);
@@ -896,13 +903,18 @@
         box-shadow:0 12px 30px rgba(0,0,0,.24);
       }
       body.light .lesson-visuals { box-shadow:0 12px 30px rgba(34,49,78,.12); }
-      .lesson-visuals > .code-panel { flex:0 0 42%; max-height:42%; }
+      .lesson-visuals > .code-panel {
+        flex:0 0 52%;
+        max-height:52%;
+        min-height:0;
+      }
       .lesson-visuals > .code-panel .panel-head { padding:9px 11px; }
       .lesson-visuals > .code-panel .code-area { padding:7px 8px; }
       .lesson-visuals > .code-panel .code-top { padding-bottom:5px; }
       .lesson-visuals > .code-panel .code {
-        min-height:58px;
-        max-height:clamp(64px, 15dvh, 118px);
+        flex:1 1 auto;
+        min-height:92px;
+        max-height:none;
         font-size:10px;
         line-height:1.55;
       }
@@ -916,15 +928,20 @@
     }
     @media (max-width:520px) {
       .lesson-visuals {
-        height:min(48dvh, 400px);
-        max-height:min(48dvh, 400px);
+        height:min(56dvh, 480px);
+        max-height:min(56dvh, 480px);
         top:6px;
       }
-      .lesson-visuals > .code-panel { flex-basis:40%; max-height:40%; border-radius:13px; }
+      .lesson-visuals > .code-panel {
+        flex-basis:52%;
+        max-height:52%;
+        min-height:0;
+        border-radius:13px;
+      }
       .lesson-visuals > .code-panel .panel-head { padding:7px 9px; }
       .lesson-visuals > .code-panel .panel-title { font-size:11px; }
       .lesson-visuals > .code-panel .code-top { font-size:9px; }
-      .lesson-visuals > .code-panel .code { min-height:54px; font-size:9px; }
+      .lesson-visuals > .code-panel .code { min-height:88px; font-size:9.5px; line-height:1.5; }
       .lesson-visuals > .lesson-memory > .memory-panel { border-radius:13px; }
       .lesson-visuals .memory-legend { padding:5px 9px 0; gap:7px; font-size:9px; }
       .lesson-visuals .memory-scroll { padding:5px 7px 2px; }
@@ -1659,6 +1676,29 @@
       }
     }
 
+    // Scroll only the code editor, never the whole lesson/page, so the active
+    // Python line is always brought into view when the step changes.
+    function revealActiveCodeLine(lineNumber, smooth = true) {
+      if (!lineNumber || !codeEl) return;
+      const activeLine = $(`line-${lineNumber}`);
+      if (!activeLine) return;
+      requestAnimationFrame(() => {
+        const boxRect = codeEl.getBoundingClientRect();
+        const lineRect = activeLine.getBoundingClientRect();
+        const topLimit = boxRect.top + 10;
+        const bottomLimit = boxRect.bottom - 10;
+        let delta = 0;
+        if (lineRect.top < topLimit) delta = lineRect.top - topLimit;
+        else if (lineRect.bottom > bottomLimit) delta = lineRect.bottom - bottomLimit;
+        if (delta) {
+          codeEl.scrollTo({
+            top: Math.max(0, codeEl.scrollTop + delta),
+            behavior: smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto'
+          });
+        }
+      });
+    }
+
     function render(index, options = {}) {
       current = Math.max(0, Math.min(steps.length - 1, index));
       const step = steps[current];
@@ -1667,7 +1707,10 @@
       $('stepLabel').textContent = `Шаг ${current + 1} из ${steps.length}`;
       $('stepPercent').textContent = `${Math.round((current / (steps.length - 1)) * 100)}%`;
       document.querySelectorAll('.code-line').forEach(line => line.classList.remove('active'));
-      if (step.line) $(`line-${step.line}`).classList.add('active');
+      if (step.line) {
+        $(`line-${step.line}`).classList.add('active');
+        revealActiveCodeLine(step.line, true);
+      }
       renderObjects(step.state, previous);
       $('stepKicker').textContent = `Этап ${String(current + 1).padStart(2, '0')} · ${current < 3 ? 'Подготовка' : current < 8 ? 'Мутация' : current < 13 ? 'Перепривязка' : 'Проверка результата'}`;
       $('stepTitle').textContent = step.title;

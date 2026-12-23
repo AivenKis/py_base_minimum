@@ -1,0 +1,2957 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <title>Python Memory Lab — Джей Питерс</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d18;
+      --bg-soft: #0e1423;
+      --panel: rgba(18, 26, 44, .88);
+      --panel-2: #111a2c;
+      --line: rgba(160, 179, 216, .15);
+      --text: #edf3ff;
+      --muted: #91a0bd;
+      --subtle: #64728e;
+      --cyan: #62e5d0;
+      --cyan-soft: rgba(98, 229, 208, .12);
+      --violet: #a99aff;
+      --violet-soft: rgba(169, 154, 255, .13);
+      --orange: #ffbd72;
+      --orange-soft: rgba(255, 189, 114, .13);
+      --pink: #ff8fbd;
+      --green: #9ce7a4;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      --mono: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; height:100%; background: var(--bg); scroll-behavior: smooth; overflow:hidden; }
+    body {
+      margin: 0;
+      height:100%;
+      min-height:0;
+      overflow:hidden;
+      color: var(--text);
+      font: 15px/1.55 var(--sans);
+      background:
+        radial-gradient(900px 520px at 8% -10%, rgba(86, 116, 255, .20), transparent 62%),
+        radial-gradient(760px 480px at 100% 8%, rgba(82, 226, 205, .11), transparent 60%),
+        radial-gradient(650px 500px at 50% 110%, rgba(151, 105, 255, .12), transparent 65%),
+        var(--bg);
+    }
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    .app { width: min(1480px, 100%); margin: 0 auto; padding: 28px clamp(14px, 3vw, 38px) 56px; }
+    .topline { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:26px; }
+    .brand { display:flex; align-items:center; gap:11px; color:#dce7ff; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .brand-mark { width:34px; height:34px; display:grid; place-items:center; border-radius:11px; color:#08131c; background:linear-gradient(135deg,var(--cyan),#99a6ff); box-shadow:0 6px 24px rgba(98,229,208,.18); font-size:16px; }
+    .top-actions { display:flex; align-items:center; gap:9px; }
+    .status { display:flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.025); color:var(--muted); font-size:12px; }
+    .status-dot { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 12px var(--green); }
+    .theme-btn { width:36px; height:36px; display:grid; place-items:center; border:1px solid var(--line); border-radius:11px; background:rgba(255,255,255,.04); color:var(--text); cursor:pointer; }
+    .hero { display:grid; grid-template-columns:1fr auto; align-items:end; gap:24px; margin-bottom:24px; }
+    .eyebrow { color:var(--cyan); font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; margin-bottom:10px; }
+    h1 { margin:0; max-width:900px; font-size:clamp(30px,5vw,54px); line-height:1.04; letter-spacing:-.045em; font-weight:850; }
+    h1 .accent { color:transparent; background:linear-gradient(90deg,var(--cyan),#a9a0ff 65%,#ffb87a); -webkit-background-clip:text; background-clip:text; }
+    .hero-copy { max-width:760px; margin:14px 0 0; color:var(--muted); font-size:clamp(14px,1.5vw,16px); }
+    .hero-side { display:flex; flex-direction:column; align-items:flex-end; gap:10px; padding-bottom:4px; }
+    .topic-pills { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:7px; }
+    .topic-pill { padding:7px 10px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.035); color:#c7d4ee; font-size:11px; white-space:nowrap; }
+    .topic-pill.cyan { border-color:rgba(98,229,208,.25); color:var(--cyan); background:var(--cyan-soft); }
+    .topic-pill.violet { border-color:rgba(169,154,255,.25); color:var(--violet); background:var(--violet-soft); }
+    .workspace { display:grid; grid-template-columns:minmax(330px,.82fr) minmax(0,1.38fr); gap:16px; align-items:stretch; }
+    .panel { min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:19px; background:linear-gradient(155deg,rgba(23,33,55,.94),rgba(12,18,32,.96)); box-shadow:var(--shadow); }
+    .panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 18px; border-bottom:1px solid var(--line); background:rgba(255,255,255,.018); }
+    .panel-title { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:800; letter-spacing:.02em; }
+    .section-no { display:grid; place-items:center; width:27px; height:27px; border-radius:8px; color:var(--cyan); background:var(--cyan-soft); font:700 11px var(--mono); }
+    .panel-note { color:var(--subtle); font-size:11px; }
+    .code-area { padding:13px 10px 15px; }
+    .code-top { display:flex; align-items:center; gap:6px; padding:0 9px 12px; color:var(--subtle); font:11px var(--mono); }
+    .window-dot { width:7px; height:7px; border-radius:50%; background:#ff7f87; }
+    .window-dot:nth-child(2) { background:#ffc36f; }
+    .window-dot:nth-child(3) { background:#80d9a1; }
+    .file-name { margin-left:7px; }
+    .code { overflow-x:auto; padding:6px 0 8px; border:1px solid rgba(255,255,255,.055); border-radius:12px; background:#090f1d; font:12px/1.9 var(--mono); scrollbar-width:thin; scrollbar-color:#34415d transparent; }
+    .code-line { display:flex; min-width:max-content; padding:1px 14px 1px 0; color:#d5def2; border-left:3px solid transparent; transition:background .22s,border-color .22s; white-space:pre; }
+    .code-line.active { color:#fff; border-left-color:var(--orange); background:linear-gradient(90deg,rgba(255,189,114,.17),rgba(255,189,114,.035)); }
+    .line-no { display:inline-block; width:39px; padding-right:13px; color:#52617d; text-align:right; user-select:none; }
+    .code-line.active .line-no { color:var(--orange); }
+    .kw { color:#c4a8ff; }
+    .fn { color:#7fddf2; }
+    .str { color:#b4e6a5; }
+    .var { color:#f2d18a; }
+    .op { color:#ff9eae; }
+    .code-hint { display:flex; align-items:flex-start; gap:9px; margin:13px 4px 0; color:var(--muted); font-size:12px; }
+    .hint-icon { flex:none; color:var(--orange); }
+
+    .memory-panel { display:flex; flex-direction:column; }
+    .memory-legend { display:flex; flex-wrap:wrap; align-items:center; gap:13px; padding:11px 18px 0; color:var(--muted); font-size:11px; }
+    .legend-item { display:flex; align-items:center; gap:7px; }
+    .legend-swatch { width:9px; height:9px; border-radius:3px; }
+    .legend-swatch.name { background:var(--cyan); }
+    .legend-swatch.object { background:var(--violet); }
+    .legend-swatch.local { background:var(--orange); }
+    .memory-scroll { overflow-x:auto; padding:13px 15px 3px; scrollbar-width:thin; scrollbar-color:#34415d transparent; }
+    .memory-canvas { position:relative; min-width:690px; min-height:422px; }
+    .memory-grid { position:relative; z-index:2; display:grid; grid-template-columns:164px minmax(240px,1fr) 164px; gap:0 34px; min-height:422px; }
+    .memory-column { min-width:0; }
+    .column-title { display:flex; align-items:center; justify-content:center; gap:7px; height:30px; margin-bottom:8px; color:#aab8d2; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .column-title .tiny-icon { color:var(--subtle); font-size:13px; }
+    .nodes { display:flex; flex-direction:column; gap:8px; }
+    .node-row { height:64px; display:flex; align-items:center; }
+    .name-node { position:relative; width:100%; min-height:48px; display:flex; align-items:center; justify-content:center; padding:8px 7px; border:1px solid rgba(98,229,208,.33); border-radius:11px; background:linear-gradient(140deg,rgba(98,229,208,.14),rgba(98,229,208,.055)); color:#8ef0df; font:700 11px var(--mono); text-align:center; box-shadow:inset 0 1px rgba(255,255,255,.04); transition:opacity .25s,transform .25s,border-color .25s,box-shadow .25s; }
+    .name-node.ghost { opacity:.16; border-style:dashed; background:transparent; box-shadow:none; }
+    .name-node.changed { border-color:var(--orange); box-shadow:0 0 0 3px rgba(255,189,114,.09),0 0 22px rgba(255,189,114,.10); transform:translateX(2px); }
+    .object-node { position:relative; width:100%; min-height:55px; padding:7px 10px; border:1px solid rgba(169,154,255,.30); border-radius:12px; background:linear-gradient(140deg,rgba(169,154,255,.13),rgba(169,154,255,.045)); transition:opacity .25s,transform .25s,border-color .25s,box-shadow .25s; }
+    .object-node.ghost { opacity:.13; border-style:dashed; background:transparent; }
+    .object-node.changed { border-color:var(--orange); box-shadow:0 0 0 3px rgba(255,189,114,.09),0 0 25px rgba(255,189,114,.10); transform:scale(1.012); }
+    .object-top { display:flex; justify-content:space-between; align-items:center; gap:8px; color:#b9afff; font:10px var(--mono); }
+    .object-tag { color:var(--subtle); font:9px var(--sans); }
+    .object-items { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+    .item-chip { display:inline-flex; padding:3px 6px; border:1px solid rgba(169,154,255,.25); border-radius:6px; background:rgba(9,14,27,.56); color:#e7e2ff; font:10px var(--mono); }
+    .item-chip.new { border-color:rgba(255,189,114,.55); background:var(--orange-soft); color:#ffd09a; animation:pop .4s ease both; }
+    .ref-count { margin-top:5px; color:#71809e; font-size:9px; }
+    .empty-label { color:#65728c; font-size:10px; text-align:center; }
+    .local-frame { margin-top:12px; padding:10px; border:1px solid rgba(255,189,114,.34); border-radius:14px; background:linear-gradient(145deg,rgba(255,189,114,.095),rgba(255,189,114,.025)); transition:opacity .25s,border-color .25s,box-shadow .25s; }
+    .local-frame.ghost { opacity:.28; border-style:dashed; }
+    .frame-head { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:10px; color:#ffc98f; font-size:10px; font-weight:800; }
+    .frame-status { color:#9b846c; font-size:9px; font-weight:500; }
+    .local-name { min-height:45px; display:grid; place-items:center; padding:6px; border:1px solid rgba(255,189,114,.4); border-radius:9px; background:rgba(255,189,114,.10); color:#ffd19e; font:700 12px var(--mono); transition:all .22s; }
+    .local-name.ghost { opacity:.22; border-style:dashed; }
+    .frame-caption { margin-top:8px; color:#a18a70; font-size:9px; text-align:center; }
+    .arrow-layer { position:absolute; inset:0; z-index:3; width:100%; height:100%; overflow:visible; pointer-events:none; }
+    .arrow-layer path { fill:none; stroke-width:2.2; stroke-linecap:round; opacity:.9; stroke-dasharray:6 5; animation:flow 1.1s linear infinite; }
+    .arrow-layer path.global-arrow { stroke:var(--cyan); }
+    .arrow-layer path.local-arrow { stroke:var(--orange); }
+    .arrow-layer path.changed-arrow { stroke:var(--orange); stroke-width:2.8; }
+    .memory-foot { display:flex; justify-content:space-between; gap:12px; margin:4px 18px 16px; padding-top:11px; border-top:1px solid rgba(255,255,255,.06); color:var(--subtle); font-size:10px; }
+    .memory-foot strong { color:#b8c5df; font-weight:700; }
+
+    .control-panel { display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center; margin-top:16px; padding:13px 15px; border:1px solid var(--line); border-radius:17px; background:rgba(16,24,41,.78); box-shadow:var(--shadow); }
+    .control-buttons { display:flex; align-items:center; gap:7px; }
+    .control-btn { display:grid; place-items:center; min-width:39px; height:39px; padding:0 12px; border:1px solid var(--line); border-radius:11px; background:rgba(255,255,255,.045); color:#d6e0f5; cursor:pointer; transition:transform .15s,background .15s,border-color .15s; }
+    .control-btn:hover { background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.22); }
+    .control-btn:active { transform:scale(.96); }
+    .control-btn.primary { min-width:112px; border-color:rgba(98,229,208,.32); background:linear-gradient(110deg,rgba(98,229,208,.19),rgba(133,151,255,.18)); color:#a8f4e8; font-weight:800; }
+    .control-btn:disabled { opacity:.35; cursor:not-allowed; }
+    .timeline { min-width:100px; }
+    .timeline-top { display:flex; justify-content:space-between; gap:12px; margin-bottom:7px; color:var(--muted); font-size:11px; }
+    .timeline-top strong { color:#e6eeff; font:700 11px var(--mono); }
+    input[type="range"] { display:block; width:100%; height:5px; margin:0; border-radius:999px; accent-color:var(--cyan); cursor:pointer; }
+    .settings { display:flex; align-items:center; gap:9px; color:var(--muted); font-size:11px; white-space:nowrap; }
+    select { padding:8px 9px; border:1px solid var(--line); border-radius:9px; outline:none; background:#111a2b; color:var(--text); font-size:11px; }
+    select:focus-visible,button:focus-visible,input:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+    .explanation { display:grid; grid-template-columns:minmax(0,1fr) 250px; gap:15px; margin-top:16px; }
+    .explain-main, .explain-side { border:1px solid var(--line); border-radius:17px; background:linear-gradient(145deg,rgba(18,27,46,.92),rgba(12,18,31,.94)); box-shadow:var(--shadow); }
+    .explain-main { padding:19px 21px; }
+    .step-kicker { display:flex; align-items:center; gap:8px; margin-bottom:8px; color:var(--cyan); font-size:10px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    .step-kicker::before { content:""; width:17px; height:1px; background:var(--cyan); }
+    .explain-main h2 { margin:0 0 8px; font-size:clamp(19px,2.4vw,25px); line-height:1.2; letter-spacing:-.025em; }
+    .explain-main p { max-width:900px; margin:0; color:#aebbd3; font-size:14px; }
+    .takeaway { display:flex; align-items:flex-start; gap:10px; margin-top:14px; padding:10px 12px; border:1px solid rgba(98,229,208,.18); border-radius:11px; background:var(--cyan-soft); color:#c9f8ef; font-size:12px; }
+    .takeaway-icon { color:var(--cyan); font-size:15px; line-height:1.2; }
+    .explain-side { display:flex; flex-direction:column; justify-content:center; padding:17px; }
+    .side-label { margin-bottom:7px; color:var(--subtle); font-size:10px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+    .side-value { color:#e6edff; font-size:13px; font-weight:700; }
+    .side-value code { color:var(--orange); font:700 12px var(--mono); }
+    .side-detail { margin-top:6px; color:var(--muted); font-size:11px; }
+
+    .bottom-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:18px; }
+    .concept-card { padding:17px; border:1px solid var(--line); border-radius:16px; background:rgba(16,24,41,.72); }
+    .concept-top { display:flex; align-items:center; gap:9px; margin-bottom:8px; }
+    .concept-icon { display:grid; place-items:center; width:28px; height:28px; border-radius:9px; font-size:13px; }
+    .concept-icon.mutation { color:var(--cyan); background:var(--cyan-soft); }
+    .concept-icon.rebind { color:var(--orange); background:var(--orange-soft); }
+    .concept-icon.output { color:var(--violet); background:var(--violet-soft); }
+    .concept-card h3 { margin:0; font-size:13px; }
+    .concept-card p { margin:0; color:var(--muted); font-size:12px; }
+    .concept-card code { color:#e5dcff; font:11px var(--mono); }
+    .footer-note { margin-top:17px; color:#687692; font-size:10px; text-align:center; }
+    .footer-note strong { color:#9aa8c3; }
+    @keyframes flow { to { stroke-dashoffset:-22; } }
+    @keyframes pop { 0% { transform:scale(.72); opacity:.2; } 100% { transform:scale(1); opacity:1; } }
+    @media (max-width:1100px) {
+      .workspace { grid-template-columns:minmax(300px,.78fr) minmax(0,1.22fr); }
+      .memory-grid { grid-template-columns:145px minmax(220px,1fr) 145px; gap:0 23px; }
+      .control-panel { grid-template-columns:auto 1fr; }
+      .settings { grid-column:1 / -1; justify-content:flex-end; }
+    }
+    @media (max-width:820px) {
+      .hero { grid-template-columns:1fr; }
+      .hero-side { align-items:flex-start; }
+      .topic-pills { justify-content:flex-start; }
+      .workspace { grid-template-columns:1fr; }
+      .explanation { grid-template-columns:1fr; }
+      .explain-side { min-height:auto; }
+    }
+    @media (max-width:560px) {
+      .app-scroll-area { padding:18px 11px 36px; }
+      .topline { margin-bottom:21px; }
+      .status { display:none; }
+      .brand { font-size:10px; }
+      h1 { font-size:34px; }
+      .panel { border-radius:15px; }
+      .panel-head { padding:13px 14px; }
+      .control-panel { grid-template-columns:1fr; gap:12px; padding:12px; }
+      .control-buttons { justify-content:space-between; }
+      .control-btn.primary { flex:1; }
+      .settings { grid-column:auto; justify-content:space-between; }
+      .explain-main { padding:16px; }
+      .bottom-grid { grid-template-columns:1fr; }
+      .memory-foot { flex-direction:column; gap:4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+    /* Светлая тема включается кнопкой в шапке. */
+    body.light {
+      color-scheme:light;
+      --bg:#edf2fa; --panel:rgba(255,255,255,.9); --panel-2:#fff; --line:rgba(45,63,97,.14);
+      --text:#19243a; --muted:#60708f; --subtle:#8996ae; --shadow:0 20px 55px rgba(36,52,84,.10);
+      background:radial-gradient(800px 460px at 0% 0%,rgba(111,137,255,.13),transparent 65%),radial-gradient(700px 420px at 100% 0%,rgba(66,196,177,.12),transparent 60%),#edf2fa;
+    }
+    body.light .panel, body.light .explain-main, body.light .explain-side, body.light .concept-card, body.light .control-panel { background:rgba(255,255,255,.88); }
+    body.light .panel-head { background:rgba(39,59,96,.025); }
+    body.light .brand { color:#354565; }
+    body.light .topic-pill { color:#52617d; background:rgba(32,54,94,.035); }
+    body.light .code { background:#172238; }
+    body.light .hint-icon { color:#9a5c1e; }
+    body.light .code-hint, body.light .explain-main p, body.light .concept-card p, body.light .side-detail { color:#5f6e8b; }
+    body.light .memory-foot strong, body.light .side-value, body.light .explain-main h2 { color:#22304b; }
+    body.light .memory-grid .column-title { color:#62718d; }
+    body.light select { background:#fff; color:#23314c; }
+
+
+    /* Контрастная светлая тема: оттенки текста подобраны отдельно для каждого слоя интерфейса. */
+    body.light {
+      color-scheme: light;
+      --bg:#edf2fa; --panel:rgba(255,255,255,.96); --panel-2:#fff;
+      --line:rgba(38,55,88,.16); --text:#19243a; --muted:#52627e; --subtle:#687894;
+      --cyan:#087f75; --cyan-soft:rgba(8,127,117,.10); --violet:#6554b6; --violet-soft:rgba(101,84,182,.10);
+      --orange:#9a5c1e; --orange-soft:rgba(154,92,30,.10); --pink:#b34f7c; --green:#237e57;
+      --shadow:0 18px 48px rgba(34,49,78,.10);
+      background:radial-gradient(850px 460px at 0% 0%,rgba(111,137,255,.13),transparent 65%),radial-gradient(700px 420px at 100% 0%,rgba(66,196,177,.13),transparent 60%),#edf2fa;
+    }
+    body.light .brand { color:#263653; }
+    body.light .status { color:#53627d; background:rgba(255,255,255,.72); border-color:#d5deeb; }
+    body.light .theme-btn { color:#34435f; background:#fff; border-color:#d3ddec; }
+    body.light .hero-copy { color:#52627e; }
+    body.light .topic-pill { color:#465775; background:rgba(255,255,255,.72); border-color:#d7dfed; }
+    body.light .topic-pill.cyan { color:#08786f; background:#e4f8f4; border-color:#b9e8df; }
+    body.light .topic-pill.violet { color:#6253ad; background:#f0edff; border-color:#d6cff8; }
+    body.light .panel, body.light .explain-main, body.light .explain-side,
+    body.light .concept-card, body.light .control-panel { background:rgba(255,255,255,.96); border-color:#d6dfec; }
+    body.light .panel-head { background:#f7f9fd; border-bottom-color:#e0e6f0; }
+    body.light .panel-title { color:#253451; }
+    body.light .panel-note { color:#65748e; }
+    body.light .code-hint { color:#53627d; }
+    body.light .memory-legend { color:#53627d; }
+    body.light .column-title { color:#52617d; }
+    body.light .column-title .tiny-icon { color:#7785a0; }
+    body.light .name-node { color:#08766d; background:linear-gradient(140deg,#e1f8f3,#f3fffc); border-color:#8bd5c8; }
+    body.light .name-node.ghost { color:#7889a1; border-color:#bcc8d8; background:#f8fafd; opacity:.72; }
+    body.light .name-node.changed { border-color:#dc9448; color:#92510e; background:#fff2df; }
+    body.light .object-node { background:linear-gradient(140deg,#f0edff,#faf9ff); border-color:#c7bdf3; }
+    body.light .object-node.ghost { background:#fafaff; border-color:#d3cdee; opacity:.75; }
+    body.light .object-node.changed { border-color:#df9a4f; background:#fff8eb; }
+    body.light .object-top { color:#5f50ad; }
+    body.light .object-tag { color:#65728b; }
+    body.light .item-chip { color:#392c79; background:#fff; border-color:#d8d1f6; }
+    body.light .item-chip.new { color:#8b4e10; background:#fff0d9; border-color:#e4b16f; }
+    body.light .ref-count { color:#65738d; }
+    body.light .empty-label { color:#65738d; }
+    body.light .local-frame { background:linear-gradient(145deg,#fff3e3,#fffaf3); border-color:#e6c18f; }
+    body.light .local-frame.ghost { opacity:.7; }
+    body.light .frame-head { color:#895316; }
+    body.light .frame-status { color:#946123; }
+    body.light .local-name { color:#965713; background:#fff0d9; border-color:#e6bd84; }
+    body.light .frame-caption { color:#795b39; }
+    body.light .memory-foot { color:#64738d; border-top-color:#e1e7f0; }
+    body.light .memory-foot strong { color:#34435f; }
+    body.light #arrowCyan path { fill:#087f75; }
+    body.light #arrowOrange path { fill:#9a5c1e; }
+    body.light .control-panel { background:rgba(255,255,255,.96); }
+    body.light .control-btn { color:#34435f; background:#f6f8fc; border-color:#d6dfec; }
+    body.light .control-btn:hover { background:#edf2fa; border-color:#b8c5d8; }
+    body.light .control-btn.primary { color:#075d57; background:linear-gradient(110deg,#d9f7f0,#e7eaff); border-color:#a9ddd4; }
+    body.light .control-btn:disabled { color:#93a0b3; }
+    body.light .timeline-top { color:#5b6b85; }
+    body.light .timeline-top strong { color:#283752; }
+    body.light .settings { color:#53627d; }
+    body.light select { background:#fff; color:#283752; border-color:#d2dceb; }
+    body.light .explain-main h2 { color:#253451; }
+    body.light .explain-main p { color:#42516c; }
+    body.light .step-kicker { color:#087c72; }
+    body.light .step-kicker::before { background:#20a897; }
+    body.light .takeaway { color:#225b54; background:#e8f8f4; border-color:#c2e9e1; }
+    body.light .takeaway-icon { color:#0d8c7e; }
+    body.light .side-label { color:#687894; }
+    body.light .side-value { color:#263653; }
+    body.light .side-value code { color:#a05a16; }
+    body.light .side-detail { color:#53627d; }
+    body.light .concept-card h3 { color:#263653; }
+    body.light .concept-card p { color:#53627d; }
+    body.light .concept-card code { color:#5b4aa6; }
+    body.light .footer-note { color:#64738d; }
+    body.light .footer-note strong { color:#34435f; }
+    body.light .console-card { background:#172238 !important; border-color:#263956; }
+    body.light .console-card > div:first-child { color:#c0cce2 !important; }
+    body.light .console-empty { color:#a4b2cb; }
+
+    /* Наставник Джей Питерс: человеческий персонаж в мантии. */
+    .mentor-panel { position:relative; display:grid; grid-template-columns:minmax(132px, 190px) minmax(0,1fr) auto; align-items:center; gap:18px; margin-top:16px; padding:16px 21px; min-height:190px; overflow:hidden; border:1px solid rgba(98,229,208,.22); border-radius:19px; background:linear-gradient(115deg,rgba(18,31,53,.97),rgba(22,28,51,.96) 58%,rgba(33,28,62,.94)); box-shadow:var(--shadow); }
+    .mentor-panel::before { content:""; position:absolute; width:330px; height:230px; left:-120px; top:-140px; border-radius:50%; background:rgba(98,229,208,.10); filter:blur(20px); pointer-events:none; }
+    .mentor-visual { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; min-height:154px; width:100%; }
+    .mentor-avatar { position:relative; z-index:1; display:block; width:clamp(116px,13vw,176px); max-width:100%; height:auto; aspect-ratio:836 / 900; object-fit:contain; object-position:center bottom; filter:drop-shadow(0 10px 16px rgba(0,0,0,.24)); animation:mentor-float 4.2s ease-in-out infinite; transform-origin:center bottom; }
+    .mentor-avatar.is-speaking { animation:mentor-human-speaking .8s ease-in-out infinite alternate; filter:drop-shadow(0 10px 16px rgba(0,0,0,.22)) drop-shadow(0 0 15px rgba(98,229,208,.28)); }
+    .mentor-panel.is-speaking { border-color:rgba(98,229,208,.68); box-shadow:var(--shadow),0 0 0 1px rgba(98,229,208,.12),0 0 28px rgba(98,229,208,.15); }
+    .mentor-panel.is-speaking .mentor-caption::after { content:' · ГОВОРИТ'; color:#78ead8; }
+    @keyframes mentor-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
+    @keyframes mentor-human-speaking { from { transform:translateY(0) scale(1); } to { transform:translateY(-3px) scale(1.012); } }
+    .mentor-caption { position:relative; z-index:2; margin-top:2px; color:#9bb2d0; font-size:9px; font-weight:900; letter-spacing:.11em; text-align:center; }
+    .mentor-online-dot { display:inline-block; width:6px; height:6px; margin-right:5px; border-radius:50%; background:#63e5bb; box-shadow:0 0 9px #63e5bb; vertical-align:1px; }
+    .mentor-orbit { position:absolute; border:1px dashed rgba(125,216,220,.19); border-radius:50%; width:145px; height:125px; top:10px; left:50%; transform:translateX(-50%) rotate(-12deg); }
+    .mentor-orbit.orbit-two { width:160px; height:135px; transform:translateX(-50%) rotate(18deg); border-color:rgba(169,154,255,.16); }
+    .mentor-message-wrap { position:relative; z-index:1; min-width:0; }
+    .mentor-message-head { display:flex; align-items:center; gap:8px; margin-bottom:7px; color:#77e6d6; font-size:10px; font-weight:900; letter-spacing:.13em; text-transform:uppercase; }
+    .mentor-spark { font-size:15px; color:#ffbf78; }
+    .mentor-step-tag { margin-left:auto; padding:4px 8px; border:1px solid rgba(169,154,255,.25); border-radius:999px; background:rgba(169,154,255,.10); color:#c2b9ff; font:10px var(--mono); letter-spacing:0; white-space:nowrap; }
+    .mentor-message { min-height:44px; margin:0; color:#e7edff; font-size:14px; line-height:1.55; overflow-wrap:anywhere; }
+    .mentor-footnote { display:flex; align-items:center; gap:7px; margin-top:9px; color:#8e9db9; font-size:10px; }
+    .mentor-bubble-decoration { display:flex; align-items:center; gap:7px; padding-right:4px; color:#a99aff; font:700 12px var(--mono); opacity:.72; }
+    .mentor-bubble-decoration span { display:grid; place-items:center; width:30px; height:30px; border:1px solid rgba(169,154,255,.25); border-radius:9px; background:rgba(169,154,255,.08); }
+    body.light .mentor-panel { background:linear-gradient(115deg,#f5fffd,#f6f7ff 62%,#f7f4ff); border-color:#cbdedb; }
+    body.light .mentor-panel::before { background:rgba(98,200,190,.13); }
+    body.light .mentor-caption { color:#546784; }
+    body.light .mentor-message-head { color:#087c72; }
+    body.light .mentor-message { color:#2b3a56; }
+    body.light .mentor-step-tag { color:#5c4ba7; background:#efedff; border-color:#dad4fa; }
+    body.light .mentor-footnote { color:#5d6d87; }
+    body.light .mentor-bubble-decoration span { color:#6655b5; border-color:#d8d0f7; background:#f1efff; }
+
+    .mentor-panel.is-reacting { animation:mentor-react .52s ease; }
+    .mentor-panel.reaction-good { border-color:rgba(105,220,165,.55); }
+    .mentor-panel.reaction-try { border-color:rgba(255,189,114,.48); }
+    @keyframes mentor-react { 0% { transform:translateY(0) scale(1); } 38% { transform:translateY(-3px) scale(1.006); } 72% { transform:translateY(1px) scale(.998); } 100% { transform:translateY(0) scale(1); } }
+
+    /* Телефоны: схема перестраивается в вертикальный маршрут без горизонтальной прокрутки. */
+    @media (max-width:700px) {
+      .app-scroll-area { padding:15px 10px 30px; }
+      .topline { margin-bottom:17px; }
+      .hero { gap:14px; margin-bottom:17px; }
+      h1 { font-size:clamp(31px,9vw,42px); }
+      .hero-copy { font-size:14px; line-height:1.55; }
+      .workspace { grid-template-columns:minmax(0,1fr); gap:12px; }
+      .panel { border-radius:15px; }
+      .panel-head { padding:12px 13px; }
+      .code-area { padding:10px 8px 12px; }
+      .code { font-size:11px; line-height:1.85; }
+      .code-line { padding-right:10px; }
+      .line-no { width:32px; padding-right:9px; }
+      .memory-legend { padding:10px 13px 0; gap:9px; }
+      .memory-scroll { overflow:visible; padding:10px 11px 5px; }
+      .memory-canvas { min-width:0; min-height:0; }
+      .memory-grid { grid-template-columns:minmax(0,1fr); gap:11px; min-height:0; }
+      .memory-column { padding:10px; border:1px solid rgba(150,170,210,.16); border-radius:12px; background:rgba(255,255,255,.025); }
+      .column-title { justify-content:flex-start; height:auto; margin:0 0 8px; font-size:10px; }
+      .nodes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+      .node-row { height:auto; min-height:54px; }
+      .name-node { min-height:45px; font-size:10px; overflow-wrap:anywhere; }
+      .object-node { min-height:55px; padding:7px; }
+      .item-chip { font-size:9px; padding:3px 5px; }
+      .local-frame { margin-top:0; }
+      .memory-foot { margin:3px 13px 13px; font-size:9px; }
+      .arrow-layer { overflow:visible; }
+      .control-panel { grid-template-columns:minmax(0,1fr); gap:11px; padding:11px; }
+      .control-buttons { display:grid; grid-template-columns:42px 42px minmax(100px,1fr) 42px; gap:6px; }
+      .control-btn { min-width:0; min-height:42px; padding:0 8px; }
+      .control-btn.primary { min-width:0; }
+      .settings { grid-column:auto; justify-content:space-between; }
+      .settings select { min-width:150px; }
+      .timeline-top { font-size:10px; }
+      .explanation { grid-template-columns:minmax(0,1fr); gap:10px; margin-top:12px; }
+      .explain-main { padding:15px; }
+      .explain-main p { font-size:13px; }
+      .explain-side { padding:14px; }
+      .mentor-panel { grid-template-columns:94px minmax(0,1fr); gap:9px; padding:12px; border-radius:15px; }
+      .mentor-visual { min-height:112px; }
+      .mentor-avatar { width:88px; height:100px; }
+      .mentor-orbit.orbit-one { width:99px; height:76px; }
+      .mentor-orbit.orbit-two { width:110px; height:84px; }
+      .mentor-caption { font-size:7px; letter-spacing:.09em; }
+      .mentor-message-head { font-size:9px; letter-spacing:.08em; }
+      .mentor-message { font-size:12px; min-height:0; }
+      .mentor-footnote { font-size:9px; }
+      .mentor-bubble-decoration { display:none; }
+      .bottom-grid { grid-template-columns:minmax(0,1fr); gap:10px; margin-top:13px; }
+      .concept-card { padding:14px; }
+      .console-card { margin-top:12px !important; padding:12px !important; }
+    }
+    @media (max-width:390px) {
+      .brand { font-size:9px; letter-spacing:.1em; }
+      .brand-mark { width:30px; height:30px; }
+      .topic-pill { font-size:10px; padding:6px 8px; }
+      .nodes { grid-template-columns:minmax(0,1fr); }
+      .mentor-panel { grid-template-columns:78px minmax(0,1fr); }
+      .mentor-avatar { width:76px; }
+      .mentor-caption { font-size:6px; }
+      .mentor-message { font-size:11px; }
+      .control-buttons { grid-template-columns:38px 38px minmax(90px,1fr) 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mentor-avatar, .mentor-avatar.is-speaking { animation:none !important; }
+    }
+
+  
+    /* Викторина и озвучка Джея Питерса */
+    .hero-tools { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:9px; }
+    .feature-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border:1px solid rgba(98,229,208,.34); border-radius:11px; background:linear-gradient(110deg,rgba(98,229,208,.16),rgba(169,154,255,.15)); color:#b9f4e9; font-size:12px; font-weight:800; cursor:pointer; transition:transform .16s,border-color .16s,background .16s; }
+    .feature-btn:hover { transform:translateY(-1px); border-color:rgba(98,229,208,.6); }
+    .voice-panel, .quiz-section { margin-top:16px; border:1px solid var(--line); border-radius:18px; background:linear-gradient(145deg,rgba(18,27,46,.93),rgba(12,18,31,.96)); box-shadow:var(--shadow); }
+    .voice-panel { padding:16px 18px; }
+    .voice-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:13px; }
+    .voice-title { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:850; }
+    .voice-title-icon { display:grid; place-items:center; width:30px; height:30px; border-radius:9px; color:var(--cyan); background:var(--cyan-soft); font-size:15px; }
+    .voice-description { color:var(--muted); font-size:11px; }
+    .voice-controls { display:grid; grid-template-columns:minmax(220px,1.4fr) minmax(160px,1fr) minmax(120px,.65fr) auto auto; align-items:center; gap:9px; }
+    .voice-toggle { display:flex; align-items:center; gap:9px; min-height:38px; color:var(--text); font-size:12px; font-weight:650; cursor:pointer; }
+    .voice-toggle input { width:17px; height:17px; accent-color:var(--cyan); flex:none; }
+    .voice-control-select { width:100%; min-width:0; padding:9px 10px; border:1px solid var(--line); border-radius:10px; background:#111a2b; color:var(--text); font-size:11px; }
+    .voice-action { min-height:38px; padding:8px 11px; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.045); color:var(--text); font-size:11px; font-weight:750; cursor:pointer; white-space:nowrap; }
+    .voice-action.primary { border-color:rgba(98,229,208,.3); background:var(--cyan-soft); color:var(--cyan); }
+    .voice-action:hover { border-color:rgba(98,229,208,.45); }
+    .voice-status { display:flex; align-items:center; gap:8px; min-height:20px; margin:11px 1px 0; color:var(--muted); font-size:10px; }
+    .voice-status::before { content:""; width:6px; height:6px; flex:none; border-radius:50%; background:var(--subtle); }
+    .voice-status.active::before { background:var(--green); box-shadow:0 0 9px var(--green); }
+    body.light .feature-btn { color:#08786f; background:linear-gradient(110deg,#e4f8f4,#f0edff); border-color:#b9e8df; }
+    body.light .feature-btn:hover { border-color:#83cfc2; background:linear-gradient(110deg,#d9f4ee,#e9e5ff); }
+    body.light .voice-panel, body.light .quiz-section { background:rgba(255,255,255,.97); border-color:#d6dfec; }
+    body.light .voice-title { color:#263653; }
+    body.light .voice-toggle { color:#34435f; }
+    body.light .voice-control-select { color:#263653; background:#fff; border-color:#d2dceb; }
+    body.light .voice-action { color:#34435f; background:#f7f9fd; border-color:#d2dceb; }
+    body.light .voice-action.primary { color:#08786f; background:#e4f8f4; border-color:#b9e8df; }
+    body.light .voice-status { color:#52627e; }
+    .quiz-section { padding:19px; }
+    .quiz-section[hidden] { display:none !important; }
+    .quiz-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:14px; }
+    .quiz-eyebrow { margin-bottom:5px; color:var(--cyan); font-size:10px; font-weight:900; letter-spacing:.15em; text-transform:uppercase; }
+    .quiz-heading h2 { margin:0; color:var(--text); font-size:clamp(19px,2.4vw,25px); letter-spacing:-.025em; }
+    .quiz-subtitle { margin:5px 0 0; color:var(--muted); font-size:12px; }
+    .quiz-close { display:grid; place-items:center; width:34px; height:34px; flex:none; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.04); color:var(--muted); font-size:18px; cursor:pointer; }
+    .quiz-progress-wrap { display:flex; align-items:center; gap:12px; margin:14px 0 18px; }
+    .quiz-progress-label { color:var(--muted); font:700 10px var(--mono); white-space:nowrap; }
+    .quiz-progress { height:7px; flex:1; overflow:hidden; border-radius:99px; background:rgba(130,150,185,.15); }
+    .quiz-progress-fill { height:100%; width:0; border-radius:inherit; background:linear-gradient(90deg,var(--cyan),var(--violet)); transition:width .25s ease; }
+    .quiz-question-card { padding:clamp(15px,2.2vw,22px); border:1px solid var(--line); border-radius:15px; background:rgba(255,255,255,.025); }
+    .quiz-question-meta { display:flex; align-items:center; gap:8px; margin-bottom:9px; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .quiz-question-meta span:last-child { padding:3px 7px; border:1px solid rgba(169,154,255,.2); border-radius:99px; color:var(--violet); background:var(--violet-soft); letter-spacing:0; }
+    .quiz-question { margin:0 0 15px; color:var(--text); font-size:clamp(16px,2vw,20px); line-height:1.4; }
+    .quiz-options { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .quiz-option { display:flex; align-items:flex-start; gap:10px; width:100%; min-height:53px; padding:12px; border:1px solid var(--line); border-radius:11px; background:rgba(255,255,255,.035); color:var(--text); text-align:left; font-size:12px; line-height:1.45; cursor:pointer; transition:border-color .16s,background .16s,transform .16s; }
+    .quiz-option:hover:not(:disabled) { transform:translateY(-1px); border-color:rgba(98,229,208,.45); background:var(--cyan-soft); }
+    .quiz-option:disabled { cursor:default; }
+    .quiz-option-letter { display:grid; place-items:center; width:23px; height:23px; flex:none; border:1px solid var(--line); border-radius:7px; color:var(--muted); font:700 10px var(--mono); }
+    .quiz-option.correct { border-color:rgba(80,190,135,.62); background:rgba(80,190,135,.12); }
+    .quiz-option.correct .quiz-option-letter { color:#75dfa4; border-color:rgba(80,190,135,.5); }
+    .quiz-option.incorrect { border-color:rgba(238,117,129,.62); background:rgba(238,117,129,.10); }
+    .quiz-option.incorrect .quiz-option-letter { color:#ff9da7; border-color:rgba(238,117,129,.5); }
+    .quiz-feedback { margin-top:13px; padding:12px 13px; border:1px solid var(--line); border-radius:11px; color:var(--muted); background:rgba(255,255,255,.025); font-size:12px; line-height:1.55; }
+    .quiz-feedback.good { border-color:rgba(80,190,135,.35); background:rgba(80,190,135,.09); color:#b8f0cd; }
+    .quiz-feedback.bad { border-color:rgba(238,117,129,.32); background:rgba(238,117,129,.08); color:#ffd0d3; }
+    body.light .quiz-heading h2, body.light .quiz-question { color:#263653; }
+    body.light .quiz-question-card { background:#fbfcff; border-color:#dbe3ef; }
+    body.light .quiz-option { color:#2c3b57; background:#fff; border-color:#d5deeb; }
+    body.light .quiz-option-letter { color:#64738d; border-color:#d5deeb; }
+    body.light .quiz-option.correct { background:#eaf8ef; border-color:#9dd8b2; color:#215d3b; }
+    body.light .quiz-option.correct .quiz-option-letter { color:#237e57; border-color:#9dd8b2; }
+    body.light .quiz-option.incorrect { background:#fff0f0; border-color:#e8b3b7; color:#863f48; }
+    body.light .quiz-option.incorrect .quiz-option-letter { color:#a74652; border-color:#e8b3b7; }
+    body.light .quiz-feedback { color:#53627d; background:#f7f9fd; border-color:#dbe3ef; }
+    body.light .quiz-feedback.good { color:#245d3b; background:#edf9f1; border-color:#b9e5c7; }
+    body.light .quiz-feedback.bad { color:#813e47; background:#fff2f2; border-color:#edc4c7; }
+    .quiz-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:13px; }
+    .quiz-score-hint { color:var(--muted); font-size:11px; }
+    .quiz-next { min-height:39px; padding:9px 15px; border:1px solid rgba(98,229,208,.32); border-radius:10px; background:linear-gradient(110deg,rgba(98,229,208,.18),rgba(169,154,255,.17)); color:var(--cyan); font-size:12px; font-weight:850; cursor:pointer; }
+    .quiz-next:disabled { opacity:.35; cursor:not-allowed; }
+    .quiz-result { padding:24px 12px 17px; text-align:center; }
+    .quiz-result-mark { display:grid; place-items:center; width:64px; height:64px; margin:0 auto 13px; border:1px solid rgba(98,229,208,.3); border-radius:20px; background:var(--cyan-soft); color:var(--cyan); font-size:29px; }
+    .quiz-result h3 { margin:0 0 8px; color:var(--text); font-size:24px; }
+    .quiz-result-score { margin:0 0 8px; color:var(--cyan); font:800 30px var(--mono); }
+    .quiz-result p { max-width:540px; margin:0 auto 16px; color:var(--muted); font-size:13px; }
+    .quiz-result-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; }
+    body.light .quiz-result h3 { color:#263653; }
+    body.light .quiz-next { color:#08786f; }
+    @media (max-width:980px) {
+      .voice-controls { grid-template-columns:1fr 1fr; }
+      .voice-toggle { grid-column:1 / -1; }
+    }
+    @media (max-width:620px) {
+      .hero-tools { justify-content:flex-start; }
+      .voice-panel { padding:14px; }
+      .voice-top { align-items:flex-start; flex-direction:column; gap:4px; }
+      .voice-controls { grid-template-columns:1fr 1fr; }
+      .voice-toggle { grid-column:1 / -1; }
+      .voice-control-select:first-of-type { grid-column:1 / -1; }
+      .voice-action { width:100%; }
+      .quiz-section { padding:13px; }
+      .quiz-options { grid-template-columns:1fr; }
+      .quiz-footer { align-items:stretch; flex-direction:column; }
+      .quiz-next { width:100%; }
+    }
+
+
+    /* Дополнительная мобильная доводка: удобные голосовые элементы и отсутствие вылезающих блоков. */
+    @media (max-width:620px) {
+      html, body { width:100%; max-width:100%; overflow-x:hidden; }
+      .app-scroll-area { width:100%; max-width:100%; padding:13px 10px 28px; }
+      .topline { align-items:center; gap:8px; margin-bottom:16px; }
+      .brand { min-width:0; gap:7px; font-size:10px; letter-spacing:.08em; }
+      .brand > span:last-child { overflow-wrap:anywhere; }
+      .top-actions { flex:none; }
+      .hero { grid-template-columns:minmax(0,1fr); gap:12px; }
+      .hero-side { min-width:0; align-items:flex-start; }
+      .topic-pills { justify-content:flex-start; flex-wrap:wrap; }
+      .hero-tools { width:100%; justify-content:stretch; }
+      .feature-btn { width:100%; min-height:44px; }
+      .workspace { grid-template-columns:minmax(0,1fr); }
+      .panel, .mentor-panel, .voice-panel, .quiz-section, .explain-main, .explain-side { min-width:0; }
+      .mentor-panel { grid-template-columns:82px minmax(0,1fr); gap:9px; padding:12px; }
+      .mentor-visual { min-width:0; min-height:106px; }
+      .mentor-avatar { width:82px; height:98px; max-width:100%; }
+      .mentor-caption { font-size:6.5px; letter-spacing:.06em; white-space:nowrap; }
+      .mentor-message-wrap { min-width:0; }
+      .mentor-message-head { flex-wrap:wrap; gap:5px; font-size:8px; letter-spacing:.06em; }
+      .mentor-step-tag { margin-left:auto; }
+      .mentor-message { font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+      .mentor-footnote { align-items:flex-start; font-size:9px; line-height:1.4; }
+      .mentor-challenge { padding:12px; }
+      .mentor-challenge-options { grid-template-columns:minmax(0,1fr); }
+      .mentor-challenge-option { min-height:43px; font-size:12px; }
+      .mentor-challenge-actions { flex-direction:column; }
+      .mentor-challenge-action { width:100%; min-height:42px; }
+      .voice-panel { padding:13px; }
+      .voice-top { align-items:flex-start; flex-direction:column; gap:5px; }
+      .voice-controls { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; }
+      .voice-toggle { grid-column:1; min-height:44px; align-items:center; padding:10px; line-height:1.4; }
+      .voice-control-select, .voice-action { grid-column:1; width:100%; min-width:0; min-height:46px; }
+      .voice-action { display:flex; align-items:center; justify-content:center; }
+      .voice-status { font-size:11px; line-height:1.5; overflow-wrap:anywhere; }
+      .quiz-section { padding:13px; }
+      .quiz-heading { gap:8px; }
+      .quiz-heading > div { min-width:0; }
+      .quiz-heading h2 { font-size:19px; line-height:1.25; }
+      .quiz-option { min-height:48px; padding:10px; }
+      .quiz-footer { align-items:stretch; flex-direction:column; }
+      .quiz-next { width:100%; min-height:44px; }
+    }
+    @media (max-width:420px) {
+      .app-scroll-area { padding-left:8px; padding-right:8px; }
+      h1 { font-size:clamp(28px,9vw,36px); }
+      .mentor-panel { grid-template-columns:72px minmax(0,1fr); gap:7px; padding:10px; }
+      .mentor-avatar { width:72px; height:88px; }
+      .mentor-caption { font-size:5.8px; }
+      .mentor-message { font-size:11px; }
+      .voice-title { font-size:12px; }
+      .voice-toggle { font-size:11px; }
+      .control-buttons { grid-template-columns:38px 38px minmax(80px,1fr) 38px; }
+    }
+  
+
+    /* Компоновка лаборатории: основная часть прокручивается, карта памяти закреплена сбоку. */
+    .lesson-layout {
+      display:grid;
+      grid-template-columns:minmax(0, .92fr) minmax(430px, 1.08fr);
+      align-items:start;
+      gap:18px;
+      min-width:0;
+    }
+    .lesson-main { min-width:0; }
+    .lesson-memory {
+      position:sticky;
+      top:12px;
+      align-self:start;
+      min-width:0;
+      z-index:30;
+    }
+    .memory-panel {
+      max-height:calc(100dvh - 24px);
+      min-height:0;
+    }
+    .memory-scroll {
+      flex:1 1 auto;
+      min-height:0;
+      overflow:auto;
+      overscroll-behavior:contain;
+    }
+
+    /* Верхняя панель плеера живёт вне прокручиваемой области: она не закрывает код. */
+    .app {
+      height:100dvh;
+      min-height:0;
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+      padding:0;
+    }
+    .step-control-placeholder:empty { display:none; }
+    .app-scroll-area {
+      width:100%;
+      max-width:1480px;
+      flex:1 1 auto;
+      min-height:0;
+      margin:0 auto;
+      padding:28px clamp(14px, 3vw, 38px) 56px;
+      overflow-x:hidden;
+      overflow-y:auto;
+      overscroll-behavior:contain;
+      scrollbar-gutter:stable;
+    }
+    .player-dock {
+      display:none;
+      flex:0 0 auto;
+      width:100%;
+      max-width:1480px;
+      margin:0 auto;
+      padding:8px clamp(14px, 3vw, 38px);
+      position:relative;
+      z-index:2000;
+      background:linear-gradient(180deg,rgba(8,14,26,.98),rgba(8,14,26,.92));
+      border-bottom:1px solid rgba(98,229,208,.16);
+    }
+    body.light .player-dock {
+      background:linear-gradient(180deg,rgba(245,248,253,.99),rgba(245,248,253,.95));
+      border-bottom-color:rgba(8,127,117,.13);
+    }
+    body.has-voice-dock .player-dock { display:block; }
+    .control-panel.voice-pinned {
+      position:static;
+      width:100%;
+      margin:0;
+      transform:none;
+      z-index:auto;
+      grid-template-columns:auto minmax(0,1fr) auto auto;
+      gap:10px;
+      padding:9px 11px;
+      border-color:rgba(98,229,208,.42);
+      background:rgba(13,21,37,.96);
+      box-shadow:0 8px 26px rgba(0,0,0,.22),0 0 0 1px rgba(98,229,208,.06);
+      backdrop-filter:blur(18px) saturate(1.25);
+      -webkit-backdrop-filter:blur(18px) saturate(1.25);
+    }
+    body.light .control-panel.voice-pinned {
+      background:rgba(255,255,255,.98);
+      border-color:#a9ddd4;
+      box-shadow:0 8px 26px rgba(34,49,78,.12),0 0 0 1px rgba(8,127,117,.06);
+    }
+    .voice-quick-actions { display:none; align-items:center; gap:7px; }
+    .control-panel.voice-pinned .voice-quick-actions { display:flex; }
+    .control-panel.voice-pinned .voice-quick-actions .voice-action { min-height:36px; }
+    body.has-voice-dock .lesson-memory { top:12px; }
+
+    @media (max-width:1100px) {
+      .lesson-layout { grid-template-columns:minmax(0,1fr) minmax(390px, .95fr); gap:13px; }
+      .panel-note { font-size:9px; }
+      .memory-legend { gap:8px; font-size:10px; }
+      .memory-grid { grid-template-columns:135px minmax(210px,1fr) 135px; gap:0 18px; }
+      .memory-canvas { min-width:620px; }
+    }
+    @media (max-width:900px) {
+      .lesson-layout {
+        grid-template-columns:minmax(0,1fr);
+        grid-template-areas:"memory" "main";
+        gap:12px;
+      }
+      .lesson-main { grid-area:main; }
+      .lesson-memory { grid-area:memory; top:8px; }
+      .memory-panel { max-height:min(46dvh, 430px); }
+      .memory-scroll { overflow:auto; flex:1 1 auto; min-height:0; }
+      .memory-canvas { min-width:0; min-height:0; }
+      .memory-grid { grid-template-columns:minmax(0,1fr); gap:9px; min-height:0; }
+      .memory-column { padding:9px; }
+      .memory-column .nodes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+      .memory-column .node-row { min-height:48px; height:auto; }
+      .memory-foot { font-size:9px; }
+      body.has-voice-dock .memory-panel { max-height:min(39dvh, 360px); }
+      .player-dock { padding:6px 10px; }
+      .control-panel.voice-pinned {
+        width:100%;
+        grid-template-columns:minmax(0,1fr) auto;
+        grid-template-areas:"buttons voice" "timeline timeline" "settings settings";
+        gap:6px 9px;
+        padding:8px;
+        border-radius:14px;
+      }
+      .control-panel.voice-pinned .control-buttons { grid-area:buttons; display:grid; grid-template-columns:38px 38px minmax(78px,1fr) 38px; gap:5px; }
+      .control-panel.voice-pinned .timeline { grid-area:timeline; min-width:0; }
+      .control-panel.voice-pinned .settings { grid-area:settings; justify-content:flex-end; gap:8px; }
+      .control-panel.voice-pinned .settings select { min-width:150px; }
+      .control-panel.voice-pinned .voice-quick-actions { grid-area:voice; display:flex; gap:5px; }
+      .control-panel.voice-pinned .voice-quick-actions .voice-action { min-height:38px; padding:6px 8px; font-size:10px; }
+    }
+    @media (max-width:520px) {
+      .player-dock { padding:5px 8px; }
+      .control-panel.voice-pinned {
+        width:100%;
+        grid-template-columns:minmax(0,1fr) auto;
+        grid-template-areas:"buttons voice" "timeline timeline";
+        padding:7px;
+        gap:5px 7px;
+      }
+      .control-panel.voice-pinned .control-buttons { grid-template-columns:33px 33px minmax(68px,1fr) 33px; gap:4px; }
+      .control-panel.voice-pinned .control-btn { min-height:35px; height:35px; border-radius:9px; font-size:12px; }
+      .control-panel.voice-pinned .voice-quick-actions .voice-action { min-height:35px; padding:5px 7px; font-size:9px; }
+      .control-panel.voice-pinned .settings { display:none; }
+      .control-panel.voice-pinned .timeline-top { margin-bottom:4px; font-size:9px; }
+      body.has-voice-dock { --voice-dock-height:94px; }
+      body.has-voice-dock .memory-panel { max-height:38dvh; }
+      .lesson-memory { top:6px; }
+      .memory-panel { max-height:48dvh; border-radius:13px; }
+      .memory-panel .panel-head { padding:9px 11px; }
+      .memory-legend { padding:7px 11px 0; }
+      .memory-scroll { padding:7px 9px 3px; }
+      .memory-column { padding:7px; }
+      .memory-column .column-title { margin-bottom:6px; font-size:9px; }
+      .memory-column .nodes { gap:5px; }
+      .memory-column .node-row { min-height:41px; }
+      .memory-column .name-node { min-height:37px; padding:5px; font-size:9px; }
+      .memory-column .object-node { min-height:45px; padding:5px 6px; }
+      .memory-column .item-chip { font-size:8px; padding:2px 4px; }
+      .memory-foot { margin:2px 10px 8px; padding-top:6px; }
+    }
+
+  
+    @media (max-width:900px) {
+      .lesson-memory { position:relative; top:auto; }
+      .memory-panel.mobile-memory-fixed {
+        position:fixed !important;
+        background:linear-gradient(155deg,#17233a,#101a2d) !important;
+        top:var(--mobile-memory-top, 8px) !important;
+        left:var(--mobile-memory-left, 8px) !important;
+        width:var(--mobile-memory-width, calc(100vw - 16px)) !important;
+        z-index:1100;
+        box-shadow:0 18px 48px rgba(0,0,0,.32),0 0 0 1px rgba(98,229,208,.12);
+      }
+      body.light .memory-panel.mobile-memory-fixed {
+        background:#fff !important;
+        box-shadow:0 18px 48px rgba(34,49,78,.20),0 0 0 1px rgba(8,127,117,.08);
+      }
+    }
+
+  
+
+    /* Python Memory Lab 6.0 — код и карта закреплены вместе справа. */
+    .lesson-layout {
+      display:grid !important;
+      grid-template-columns:minmax(0, .92fr) minmax(500px, 1.08fr) !important;
+      align-items:start !important;
+      gap:18px !important;
+      min-width:0;
+    }
+    .lesson-main {
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      align-self:start;
+    }
+    .lesson-visuals {
+      grid-column:2;
+      grid-row:1;
+      position:sticky;
+      top:12px;
+      align-self:start;
+      z-index:40;
+      width:100%;
+      min-width:0;
+      background:var(--bg);
+      border-radius:19px;
+      height:calc(100dvh - var(--voice-dock-height, 0px) - 24px);
+      max-height:calc(100dvh - var(--voice-dock-height, 0px) - 24px);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .lesson-visuals > .code-panel {
+      /* The editor gets the larger share of the fixed workspace so the active
+         line is usually visible without scrolling the whole page. */
+      flex:0 0 min(58%, 520px);
+      min-height:clamp(340px, 42vh, 500px);
+      display:flex;
+      flex-direction:column;
+    }
+    .lesson-visuals > .code-panel .panel-head { flex:none; }
+    .lesson-visuals > .code-panel .code-area {
+      display:flex;
+      flex:1 1 auto;
+      flex-direction:column;
+      min-height:0;
+      overflow:hidden;
+      padding:10px 10px 11px;
+    }
+    .lesson-visuals > .code-panel .code-top,
+    .lesson-visuals > .code-panel .code-hint { flex:none; }
+    .lesson-visuals > .code-panel .code {
+      flex:1 1 auto;
+      min-height:0;
+      max-height:none;
+      overflow:auto;
+      overscroll-behavior:contain;
+      scroll-padding-block:18px;
+      scrollbar-gutter:stable;
+    }
+    .lesson-visuals > .lesson-memory {
+      position:static !important;
+      top:auto !important;
+      flex:1 1 0;
+      min-height:0;
+      width:100%;
+    }
+    .lesson-visuals > .lesson-memory > .memory-panel {
+      height:100%;
+      max-height:none;
+      min-height:0;
+    }
+    .lesson-visuals .memory-scroll {
+      flex:1 1 auto;
+      min-height:0;
+      overflow:auto;
+      overscroll-behavior:contain;
+    }
+
+    @media (max-width:1100px) and (min-width:901px) {
+      .lesson-layout {
+        grid-template-columns:minmax(0, .84fr) minmax(455px, 1.16fr) !important;
+        gap:13px !important;
+      }
+      .lesson-visuals { gap:9px; }
+      .lesson-visuals > .code-panel {
+        flex-basis:min(58%, 500px);
+        min-height:clamp(320px, 40vh, 460px);
+      }
+      .lesson-visuals > .code-panel .code-hint { font-size:10px; }
+    }
+
+    @media (max-width:900px) {
+      .lesson-layout {
+        grid-template-columns:minmax(0,1fr) !important;
+        grid-template-areas:"visuals" "main" !important;
+        gap:14px !important;
+      }
+      .lesson-main { grid-area:main; }
+      .lesson-visuals {
+        grid-area:visuals;
+        grid-column:1;
+        grid-row:1;
+        top:8px;
+        height:min(58dvh, 520px);
+        max-height:min(58dvh, 520px);
+        gap:8px;
+        z-index:80;
+        background:var(--bg);
+        border-radius:16px;
+        box-shadow:0 12px 30px rgba(0,0,0,.24);
+      }
+      body.light .lesson-visuals { box-shadow:0 12px 30px rgba(34,49,78,.12); }
+      .lesson-visuals > .code-panel {
+        flex:0 0 52%;
+        max-height:52%;
+        min-height:0;
+      }
+      .lesson-visuals > .code-panel .panel-head { padding:9px 11px; }
+      .lesson-visuals > .code-panel .code-area { padding:7px 8px; }
+      .lesson-visuals > .code-panel .code-top { padding-bottom:5px; }
+      .lesson-visuals > .code-panel .code {
+        flex:1 1 auto;
+        min-height:92px;
+        max-height:none;
+        font-size:10px;
+        line-height:1.55;
+      }
+      .lesson-visuals > .code-panel .code-hint { display:none; }
+      .lesson-visuals > .lesson-memory { flex:1 1 0; min-height:0; }
+      .lesson-visuals > .lesson-memory > .memory-panel { height:100%; max-height:none; }
+      .lesson-visuals .memory-scroll { min-height:0; overflow:auto; }
+      .memory-canvas { min-width:0; min-height:0; }
+      .memory-grid { min-height:0; }
+      .memory-foot { font-size:8px; }
+    }
+    @media (max-width:520px) {
+      .lesson-visuals {
+        height:min(56dvh, 480px);
+        max-height:min(56dvh, 480px);
+        top:6px;
+      }
+      .lesson-visuals > .code-panel {
+        flex-basis:52%;
+        max-height:52%;
+        min-height:0;
+        border-radius:13px;
+      }
+      .lesson-visuals > .code-panel .panel-head { padding:7px 9px; }
+      .lesson-visuals > .code-panel .panel-title { font-size:11px; }
+      .lesson-visuals > .code-panel .code-top { font-size:9px; }
+      .lesson-visuals > .code-panel .code { min-height:88px; font-size:9.5px; line-height:1.5; }
+      .lesson-visuals > .lesson-memory > .memory-panel { border-radius:13px; }
+      .lesson-visuals .memory-legend { padding:5px 9px 0; gap:7px; font-size:9px; }
+      .lesson-visuals .memory-scroll { padding:5px 7px 2px; }
+      .lesson-visuals .memory-column { padding:5px; }
+      .lesson-visuals .memory-column .column-title { height:22px; font-size:8px; }
+      .lesson-visuals .memory-column .node-row { min-height:34px; }
+      .lesson-visuals .memory-column .name-node { min-height:32px; font-size:8px; }
+      .lesson-visuals .memory-column .object-node { min-height:38px; padding:4px; }
+      .lesson-visuals .memory-foot { margin:2px 8px 6px; padding-top:4px; }
+    }
+
+  
+
+/* RESTORED STABLE WORKSPACE — compact fixed viewport layout */
+html, body { height:100%; min-height:0; overflow:hidden !important; }
+body { min-width:320px; }
+.app {
+  width:100%; max-width:none; height:100dvh; min-height:0; margin:0; padding:0;
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.player-dock {
+  display:block !important; position:relative; flex:0 0 auto; width:100%; max-width:none;
+  margin:0; padding:6px clamp(8px,1.5vw,20px); z-index:2000;
+}
+.step-control-placeholder { display:none !important; }
+.app-scroll-area {
+  width:100%; max-width:none; flex:1 1 0; min-height:0; margin:0;
+  display:flex; flex-direction:column; overflow:hidden !important;
+  padding:8px clamp(10px,1.5vw,20px) 10px;
+  overscroll-behavior:none;
+}
+.topline { flex:0 0 34px; min-height:34px; margin:0 0 6px; }
+.brand { font-size:10px; }
+.brand-mark { width:29px; height:29px; }
+.status { padding:5px 9px; font-size:10px; }
+.theme-btn { width:30px; height:30px; }
+.hero { flex:0 0 auto; margin:0 0 8px; gap:12px; align-items:center; }
+.hero-copy { display:none !important; }
+.eyebrow { margin-bottom:4px; font-size:9px; }
+h1 { font-size:clamp(22px,2.4vw,32px); line-height:1.04; }
+.hero-side { gap:5px; }
+.topic-pills { gap:5px; }
+.topic-pill { padding:4px 7px; font-size:9px; }
+.hero-tools .feature-btn { padding:6px 9px; font-size:10px; }
+.lesson-layout {
+  flex:1 1 0; min-height:0; height:100%; overflow:hidden;
+  display:grid !important; grid-template-columns:minmax(300px,.78fr) minmax(0,1.22fr) !important;
+  grid-template-areas:"main visuals" !important; gap:12px !important; align-items:stretch !important;
+}
+.lesson-main {
+  grid-area:main; min-width:0; min-height:0; height:100%; overflow-y:auto; overflow-x:hidden;
+  overscroll-behavior:contain; scrollbar-width:thin; scrollbar-gutter:stable;
+  display:flex; flex-direction:column; align-items:stretch; gap:10px; padding:0 4px 10px 0;
+}
+.lesson-main > * { flex:0 0 auto; }
+.lesson-main > #mentorPanel { order:0; margin-top:0; }
+.lesson-main > .explanation { order:1; }
+.lesson-main > .console-card { order:2; }
+.lesson-main > .voice-panel { order:4; }
+.lesson-main > #quizSection { order:5; }
+.lesson-main > .bottom-grid { order:6; }
+.lesson-main > .footer-note { order:7; }
+.lesson-visuals {
+  grid-area:visuals; grid-column:2; grid-row:1; position:relative !important; inset:auto !important;
+  align-self:stretch !important; width:100%; height:100% !important; max-height:100% !important;
+  min-width:0; min-height:0; overflow:hidden; display:flex; flex-direction:column; gap:10px;
+  background:transparent; border-radius:16px; z-index:3;
+}
+.lesson-visuals > .code-panel {
+  flex:0 0 40%; height:40%; min-height:180px; max-height:46%;
+  display:flex; flex-direction:column; min-width:0; overflow:hidden;
+}
+.lesson-visuals > .code-panel .panel-head { flex:0 0 auto; padding:10px 13px; }
+.lesson-visuals > .code-panel .code-area {
+  display:flex; flex:1 1 auto; flex-direction:column; min-height:0; overflow:hidden; padding:8px 9px;
+}
+.lesson-visuals > .code-panel .code-top,
+.lesson-visuals > .code-panel .code-hint { flex:0 0 auto; }
+.lesson-visuals > .code-panel .code {
+  flex:1 1 auto; min-height:0; max-height:none; overflow:auto; overscroll-behavior:contain;
+  scroll-padding-block:20px; scrollbar-gutter:stable;
+}
+.lesson-visuals > .lesson-memory {
+  position:relative !important; inset:auto !important; flex:1 1 0; width:100%; min-width:0; min-height:0;
+}
+.lesson-visuals > .lesson-memory > .memory-panel {
+  display:flex; flex-direction:column; height:100% !important; max-height:none !important; min-height:0;
+}
+.lesson-visuals .memory-scroll { flex:1 1 auto; min-height:0; overflow:auto; overscroll-behavior:contain; }
+body.has-voice-dock .lesson-memory { top:auto !important; }
+.control-panel.voice-pinned {
+  position:static; width:100%; margin:0; transform:none; z-index:auto;
+  display:grid; grid-template-columns:auto minmax(150px,1fr) auto auto; gap:8px;
+  padding:6px 8px; border-radius:12px; background:rgba(13,21,37,.96);
+}
+.control-panel.voice-pinned .control-buttons { display:flex; gap:5px; }
+.control-panel.voice-pinned .control-btn { min-height:34px; height:34px; padding:5px 9px; }
+.control-panel.voice-pinned .timeline { min-width:0; }
+.control-panel.voice-pinned .timeline-top { margin-bottom:2px; font-size:9px; }
+.control-panel.voice-pinned .settings { display:flex; align-items:center; gap:6px; font-size:9px; }
+.control-panel.voice-pinned .settings select { min-width:105px; padding:5px 7px; font-size:10px; }
+.control-panel.voice-pinned .voice-quick-actions { display:flex; gap:5px; }
+.control-panel.voice-pinned .voice-quick-actions .voice-action { min-height:34px; padding:5px 8px; font-size:10px; }
+
+@media (max-width:900px) {
+  .app-scroll-area { padding:5px 8px 7px; }
+  .topline { flex-basis:28px; min-height:28px; margin-bottom:4px; }
+  .brand { font-size:9px; letter-spacing:.09em; }
+  .brand-mark { width:25px; height:25px; }
+  .top-actions .status { display:none; }
+  .theme-btn { width:27px; height:27px; }
+  .hero { margin:0 0 5px; min-height:25px; }
+  .hero > div:first-child { display:none; }
+  .hero-side { width:100%; flex-direction:row; justify-content:space-between; align-items:center; }
+  .topic-pills { display:none; }
+  .lesson-layout {
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:minmax(0,7fr) minmax(110px,3fr) !important;
+    grid-template-areas:"visuals" "main" !important; gap:8px !important;
+  }
+  .lesson-visuals { grid-column:1; grid-row:1; gap:6px; }
+  .lesson-visuals > .code-panel { flex-basis:39%; height:39%; max-height:43%; min-height:0; }
+  .lesson-visuals > .code-panel .panel-head { padding:7px 9px; }
+  .lesson-visuals > .code-panel .panel-title { font-size:11px; }
+  .lesson-visuals > .code-panel .code-area { padding:5px 7px; }
+  .lesson-visuals > .code-panel .code-top { padding-bottom:4px; font-size:9px; }
+  .lesson-visuals > .code-panel .code { font-size:10px; line-height:1.55; }
+  .lesson-visuals > .code-panel .code-hint { display:none; }
+  .lesson-visuals > .lesson-memory { flex:1 1 0; min-height:0; }
+  .lesson-visuals > .lesson-memory > .memory-panel { height:100% !important; max-height:none !important; }
+  .lesson-visuals .memory-scroll { overflow:auto; }
+  .memory-canvas { min-width:0; min-height:0; }
+  .memory-grid { grid-template-columns:minmax(0,1fr); gap:5px; min-height:0; }
+  .memory-column { padding:4px; }
+  .memory-column .column-title { height:19px; margin-bottom:3px; font-size:8px; }
+  .memory-column .nodes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
+  .memory-column .node-row { height:auto; min-height:29px; }
+  .memory-column .name-node { min-height:28px; padding:3px; font-size:8px; }
+  .memory-column .object-node { min-height:34px; padding:3px 4px; }
+  .memory-column .object-top { font-size:8px; }
+  .memory-column .item-chip { font-size:8px; padding:1px 3px; }
+  .memory-column .ref-count { margin-top:2px; font-size:7px; }
+  .local-frame { margin-top:4px; padding:5px; }
+  .local-frame .frame-title { margin-bottom:3px; font-size:8px; }
+  .memory-legend { padding:4px 8px 0; gap:7px; font-size:8px; }
+  .memory-foot { margin:2px 8px 4px; padding-top:3px; font-size:7px; }
+  .lesson-main { grid-area:main; height:100%; padding:0 2px 5px 0; gap:6px; }
+  .mentor-panel { grid-template-columns:76px minmax(0,1fr); padding:7px 9px; gap:8px; }
+  .mentor-avatar { width:72px; height:82px; }
+  .mentor-message { font-size:11px; line-height:1.35; }
+  .mentor-caption { font-size:6px; }
+  .explanation { padding:10px 12px; }
+  .explanation h2 { font-size:16px; }
+  .explanation p { font-size:11px; }
+  .player-dock { padding:4px 6px; }
+  .control-panel.voice-pinned {
+    grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"buttons voice" "timeline timeline";
+    gap:4px 6px; padding:5px 6px; border-radius:10px;
+  }
+  .control-panel.voice-pinned .control-buttons { grid-area:buttons; display:grid; grid-template-columns:31px 31px minmax(76px,1fr) 31px; gap:3px; }
+  .control-panel.voice-pinned .control-btn { min-height:30px; height:30px; padding:3px; font-size:11px; }
+  .control-panel.voice-pinned .timeline { grid-area:timeline; }
+  .control-panel.voice-pinned .timeline-top { font-size:8px; }
+  .control-panel.voice-pinned .settings { display:none; }
+  .control-panel.voice-pinned .voice-quick-actions { grid-area:voice; display:flex; gap:3px; }
+  .control-panel.voice-pinned .voice-quick-actions .voice-action { min-height:30px; padding:3px 5px; font-size:8px; }
+}
+@media (max-width:520px) {
+  .control-panel.voice-pinned .voice-quick-actions .voice-action { min-width:42px; }
+  .lesson-visuals > .code-panel .code { font-size:9.5px; }
+  .mentor-panel { grid-template-columns:66px minmax(0,1fr); }
+  .mentor-avatar { width:64px; height:74px; }
+}
+@media (max-height:700px) and (min-width:901px) {
+  .hero { margin-bottom:4px; }
+  .hero h1 { font-size:23px; }
+  .lesson-visuals > .code-panel { flex-basis:38%; height:38%; min-height:155px; }
+}
+@media (orientation:landscape) and (max-width:900px) {
+  .lesson-layout { grid-template-rows:minmax(0,1fr) minmax(88px, .26fr) !important; }
+  .lesson-visuals > .code-panel { flex-basis:36%; height:36%; }
+  .mentor-panel { grid-template-columns:62px minmax(0,1fr); padding:5px 8px; }
+  .mentor-avatar { width:58px; height:58px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-visuals *, .lesson-main * { scroll-behavior:auto !important; transition:none !important; }
+}
+
+/* Final layout balance: keep the mentor visible and give the editor enough space. */
+.lesson-main { grid-area:main; }
+.lesson-visuals { grid-area:visuals; grid-column:auto; grid-row:auto; }
+.lesson-main > #mentorPanel { position:sticky; top:0; z-index:6; }
+.lesson-visuals > .code-panel { flex-basis:46%; height:46%; min-height:215px; max-height:50%; }
+@media (max-width:900px) {
+  .lesson-layout { grid-template-rows:minmax(0,7fr) minmax(125px,3fr) !important; }
+  .lesson-visuals > .code-panel { flex-basis:42%; height:42%; max-height:46%; min-height:0; }
+  .lesson-main > #mentorPanel { position:sticky; top:0; }
+}
+@media (max-width:390px) {
+  .lesson-layout { grid-template-rows:minmax(0,7fr) minmax(125px,3.2fr) !important; }
+}
+@media (orientation:landscape) and (max-width:900px) {
+  .topline, .hero { display:none !important; }
+  .app-scroll-area { padding:4px 6px 6px; }
+  .lesson-layout {
+    grid-template-rows:minmax(0,1fr) 58px !important;
+    grid-template-areas:"visuals" "main" !important;
+    gap:6px !important;
+  }
+  .lesson-visuals {
+    display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+    grid-template-rows:minmax(0,1fr); gap:6px;
+  }
+  .lesson-visuals > .code-panel {
+    grid-column:1; grid-row:1; width:100%; height:100%; max-height:none; min-height:0;
+    flex:none;
+  }
+  .lesson-visuals > .lesson-memory { grid-column:2; grid-row:1; height:100%; }
+  .lesson-main { overflow:hidden; padding:0; }
+  .lesson-main > * { display:none !important; }
+  .lesson-main > #mentorPanel {
+    display:grid !important; position:relative; top:auto; grid-template-columns:52px minmax(0,1fr);
+    width:100%; height:100%; min-height:0; padding:4px 8px; gap:7px; align-items:center;
+  }
+  .mentor-panel { display:block !important; position:relative; height:58px; min-height:58px; padding:4px 8px; overflow:hidden; }
+  .mentor-visual { position:absolute; left:7px; top:50%; transform:translateY(-50%); min-height:0; height:40px; width:40px; display:block; }
+  .mentor-avatar, .mentor-avatar.is-speaking { position:absolute; left:50%; top:50%; width:36px; height:36px; transform:translate(-50%,-50%) !important; animation:none !important; }
+  .mentor-message-wrap { position:absolute; left:55px; right:8px; top:50%; transform:translateY(-50%); max-height:49px; overflow:hidden; }
+  .mentor-message-head { gap:4px; margin:0 0 2px; font-size:8px; line-height:1; }
+  .mentor-message { min-height:0; margin:0; font-size:8px; line-height:1.18; }
+  .mentor-footnote, .mentor-caption, .mentor-step-tag, .mentor-bubble-decoration { display:none !important; }
+  .player-dock { padding:3px 6px; }
+  .control-panel.voice-pinned { grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:"buttons timeline voice"; gap:4px; padding:4px; }
+  .control-panel.voice-pinned .settings { display:none; }
+  .control-panel.voice-pinned .control-btn { height:30px; min-height:30px; }
+  .control-panel.voice-pinned .voice-quick-actions .voice-action { min-height:30px; padding:3px 5px; }
+}
+
+  
+
+/* Memory map follows the same step-driven focus pattern as the code editor. */
+.lesson-visuals > .code-panel,
+.lesson-visuals > .lesson-memory { display:flex !important; }
+
+.name-node.step-focus,
+.object-node.step-focus,
+.local-frame.step-focus {
+  position:relative;
+  z-index:4;
+  border-color:var(--orange) !important;
+  box-shadow:0 0 0 3px rgba(255,189,114,.14), 0 0 26px rgba(255,189,114,.18) !important;
+  animation:memory-step-focus 1.1s ease-out 1;
+}
+@keyframes memory-step-focus {
+  0% { box-shadow:0 0 0 0 rgba(255,189,114,.0), 0 0 0 rgba(255,189,114,.0); }
+  35% { box-shadow:0 0 0 5px rgba(255,189,114,.20), 0 0 30px rgba(255,189,114,.22); }
+  100% { box-shadow:0 0 0 3px rgba(255,189,114,.14), 0 0 26px rgba(255,189,114,.18); }
+}
+body.light .name-node.step-focus,
+body.light .object-node.step-focus,
+body.light .local-frame.step-focus {
+  box-shadow:0 0 0 3px rgba(180,111,34,.13), 0 0 20px rgba(180,111,34,.15) !important;
+}
+
+/* Keep the active stack frame compact enough to fit in the memory viewport. */
+.lesson-visuals .local-frame { margin-top:6px !important; padding:7px !important; }
+.lesson-visuals .frame-head { margin-bottom:5px !important; font-size:9px !important; }
+.lesson-visuals .local-name { min-height:36px !important; padding:5px !important; font-size:10px !important; }
+.lesson-visuals .frame-caption { margin-top:4px !important; font-size:8px !important; }
+
+/* Tablet widths: keep all three memory columns visible without horizontal clipping. */
+@media (max-width:1100px) and (min-width:901px) {
+  .lesson-visuals > .lesson-memory { min-width:0; }
+  .lesson-visuals .memory-scroll { overflow:auto; }
+  .lesson-visuals .memory-canvas { min-width:0; }
+  .lesson-visuals .memory-grid {
+    grid-template-columns:minmax(96px,.78fr) minmax(135px,1.18fr) minmax(100px,.82fr);
+    gap:0 9px;
+  }
+  .lesson-visuals .memory-column .column-title { font-size:9px; letter-spacing:.04em; }
+  .lesson-visuals .memory-column .name-node { font-size:9px; }
+  .lesson-visuals .memory-column .object-node { padding:6px; }
+  .lesson-visuals .memory-column .item-chip { font-size:9px; }
+}
+
+/* Phones/tablets: code and memory stay visible one above the other; only their
+   own contents scroll. The whole browser page does not jump between steps. */
+@media (max-width:900px) {
+  .lesson-layout {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:minmax(0,7fr) minmax(108px,3fr) !important;
+    grid-template-areas:"visuals" "main" !important;
+    gap:8px !important;
+  }
+  .lesson-main { grid-area:main; min-height:0; overflow-y:auto; }
+  .lesson-visuals {
+    grid-area:visuals;
+    display:flex !important;
+    flex-direction:column !important;
+    gap:6px !important;
+    min-height:0;
+    height:100% !important;
+    max-height:100% !important;
+    overflow:hidden !important;
+  }
+  .lesson-visuals > .code-panel {
+    display:flex !important;
+    flex:0 0 40% !important;
+    height:40% !important;
+    min-height:0 !important;
+    max-height:44% !important;
+  }
+  .lesson-visuals > .lesson-memory {
+    display:block !important;
+    flex:1 1 0 !important;
+    min-height:0 !important;
+    height:auto !important;
+    overflow:hidden !important;
+  }
+  .lesson-visuals > .lesson-memory > .memory-panel {
+    display:flex !important;
+    flex-direction:column !important;
+    height:100% !important;
+    min-height:0 !important;
+    max-height:none !important;
+  }
+  .lesson-visuals .memory-scroll {
+    flex:1 1 auto !important;
+    min-height:0 !important;
+    overflow:auto !important;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  .lesson-visuals .memory-canvas { min-width:0 !important; min-height:0 !important; }
+  .lesson-visuals .memory-grid {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:7px !important;
+    min-height:0 !important;
+  }
+  .lesson-visuals .memory-column {
+    min-width:0;
+    padding:6px !important;
+    border:1px solid rgba(150,170,210,.14);
+    border-radius:10px;
+    background:rgba(255,255,255,.022);
+  }
+  .lesson-visuals .memory-column .column-title {
+    justify-content:flex-start;
+    height:auto !important;
+    min-height:20px;
+    margin:0 0 5px !important;
+    font-size:9px !important;
+  }
+  .lesson-visuals .memory-column .nodes {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:5px !important;
+  }
+  .lesson-visuals .memory-column .node-row {
+    height:auto !important;
+    min-height:0 !important;
+  }
+  .lesson-visuals .memory-column .name-node {
+    min-height:35px !important;
+    padding:5px !important;
+    font-size:9px !important;
+    overflow-wrap:anywhere;
+  }
+  .lesson-visuals .memory-column .object-node {
+    min-height:42px !important;
+    padding:5px !important;
+  }
+  .lesson-visuals .memory-column .object-top { font-size:8px !important; }
+  .lesson-visuals .memory-column .item-chip { padding:2px 4px !important; font-size:8px !important; }
+  .lesson-visuals .memory-column:nth-child(3) { grid-column:1 / -1; }
+  .lesson-visuals .local-frame { margin-top:2px !important; padding:7px !important; }
+  .lesson-visuals .memory-foot { margin:3px 9px 6px !important; padding-top:5px !important; font-size:8px !important; }
+  .lesson-visuals > .code-panel .panel-head,
+  .lesson-visuals > .lesson-memory .panel-head { padding:8px 10px !important; }
+  .lesson-visuals > .code-panel .code-area { min-height:0 !important; padding:6px 7px !important; }
+  .lesson-visuals > .code-panel .code { min-height:0 !important; max-height:none !important; font-size:10px !important; line-height:1.55 !important; }
+  .lesson-visuals > .code-panel .code-hint { display:none !important; }
+}
+
+@media (max-width:520px) {
+  .lesson-layout { grid-template-rows:minmax(0,6.6fr) minmax(100px,3.4fr) !important; }
+  .lesson-visuals > .code-panel { flex-basis:39% !important; height:39% !important; max-height:43% !important; }
+  .lesson-visuals > .code-panel .panel-head,
+  .lesson-visuals > .lesson-memory .panel-head { padding:7px 9px !important; }
+  .lesson-visuals > .code-panel .panel-title,
+  .lesson-visuals > .lesson-memory .panel-title { font-size:10px !important; }
+  .lesson-visuals .memory-legend { padding:5px 9px 0 !important; gap:7px !important; font-size:8px !important; }
+  .lesson-visuals .memory-column { padding:5px !important; }
+  .lesson-visuals .memory-column .nodes { gap:4px !important; }
+  .lesson-visuals .memory-column .name-node { min-height:31px !important; font-size:8px !important; }
+  .lesson-visuals .memory-column .object-node { min-height:37px !important; }
+  .lesson-visuals .memory-foot { font-size:7px !important; }
+}
+
+/* In phone landscape, give code and memory equal side-by-side work areas. */
+@media (orientation:landscape) and (max-width:900px) {
+  .lesson-layout {
+    grid-template-rows:minmax(0,1fr) 58px !important;
+    grid-template-areas:"visuals" "main" !important;
+    gap:6px !important;
+  }
+  .lesson-visuals {
+    display:grid !important;
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr) !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    gap:6px !important;
+  }
+  .lesson-visuals > .code-panel {
+    grid-column:1; grid-row:1;
+    width:100%; height:100% !important; max-height:none !important;
+    min-height:0 !important; flex:none !important;
+  }
+  .lesson-visuals > .lesson-memory {
+    grid-column:2; grid-row:1;
+    width:100%; height:100% !important; min-height:0 !important;
+  }
+  .lesson-visuals .memory-column .nodes { grid-template-columns:minmax(0,1fr) !important; }
+  .lesson-main { overflow:hidden !important; padding:0 !important; }
+  .lesson-main > * { display:none !important; }
+  .lesson-main > #mentorPanel {
+    display:grid !important;
+    position:relative !important;
+    top:auto !important;
+    grid-template-columns:48px minmax(0,1fr) !important;
+    width:100%; height:58px !important; min-height:58px !important;
+    padding:4px 8px !important; gap:7px; align-items:center;
+  }
+  .mentor-visual { position:absolute; left:7px; top:50%; transform:translateY(-50%); height:40px; width:40px; min-height:0; }
+  .mentor-avatar, .mentor-avatar.is-speaking { position:absolute; left:50%; top:50%; width:36px; height:36px; transform:translate(-50%,-50%) !important; }
+  .mentor-message-wrap { position:absolute; left:55px; right:8px; top:50%; transform:translateY(-50%); max-height:49px; overflow:hidden; }
+  .mentor-message-head { gap:4px; margin:0 0 2px; font-size:8px; line-height:1; }
+  .mentor-message { min-height:0; margin:0; font-size:8px; line-height:1.18; }
+  .mentor-footnote, .mentor-caption, .mentor-step-tag, .mentor-bubble-decoration { display:none !important; }
+  .lesson-visuals > .code-panel .code-hint { display:none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name-node.step-focus, .object-node.step-focus, .local-frame.step-focus { animation:none !important; }
+}
+
+
+/* Jay Peters layout safety: portrait and message always occupy separate grid cells. */
+.lesson-main > #mentorPanel {
+  position:relative !important;
+  inset:auto !important;
+  display:grid !important;
+  grid-template-columns:minmax(128px,180px) minmax(0,1fr) auto !important;
+  align-items:center !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:190px !important;
+  max-height:none !important;
+  margin:12px 0 !important;
+  padding:15px 18px !important;
+  gap:15px !important;
+  overflow:hidden !important;
+  z-index:1 !important;
+}
+.lesson-main > #mentorPanel .mentor-visual {
+  position:relative !important;
+  inset:auto !important;
+  display:flex !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:150px !important;
+  transform:none !important;
+  overflow:visible !important;
+}
+.lesson-main > #mentorPanel .mentor-avatar,
+.lesson-main > #mentorPanel .mentor-avatar.is-speaking {
+  position:relative !important;
+  inset:auto !important;
+  display:block !important;
+  width:clamp(118px,13vw,170px) !important;
+  max-width:100% !important;
+  height:auto !important;
+  transform:none !important;
+  object-fit:contain !important;
+}
+.lesson-main > #mentorPanel .mentor-message-wrap {
+  position:relative !important;
+  inset:auto !important;
+  max-height:none !important;
+  height:auto !important;
+  overflow:visible !important;
+  transform:none !important;
+  min-width:0 !important;
+}
+.lesson-main > #mentorPanel .mentor-message {
+  display:block !important;
+  min-height:0 !important;
+  max-height:none !important;
+  overflow:visible !important;
+  font-size:clamp(12px,1vw,14px) !important;
+  line-height:1.5 !important;
+}
+@media (max-width:900px) {
+  .lesson-main > #mentorPanel {
+    position:relative !important;
+    display:grid !important;
+    grid-template-columns:minmax(92px,116px) minmax(0,1fr) !important;
+    min-height:148px !important;
+    padding:11px !important;
+    gap:10px !important;
+  }
+  .lesson-main > #mentorPanel .mentor-visual { min-height:122px !important; }
+  .lesson-main > #mentorPanel .mentor-avatar,
+  .lesson-main > #mentorPanel .mentor-avatar.is-speaking { width:112px !important; }
+  .lesson-main > #mentorPanel .mentor-message-wrap { min-width:0 !important; }
+  .lesson-main > #mentorPanel .mentor-message-head { flex-wrap:wrap; font-size:9px !important; letter-spacing:.07em !important; }
+  .lesson-main > #mentorPanel .mentor-message { font-size:12px !important; line-height:1.4 !important; }
+  .lesson-main > #mentorPanel .mentor-bubble-decoration { display:none !important; }
+  .lesson-main > #mentorPanel .mentor-footnote { font-size:9px !important; }
+  .lesson-main { overflow-y:auto !important; }
+}
+@media (max-width:520px) {
+  .lesson-main > #mentorPanel {
+    grid-template-columns:82px minmax(0,1fr) !important;
+    min-height:132px !important;
+    padding:9px !important;
+    gap:8px !important;
+  }
+  .lesson-main > #mentorPanel .mentor-visual { min-height:108px !important; }
+  .lesson-main > #mentorPanel .mentor-avatar,
+  .lesson-main > #mentorPanel .mentor-avatar.is-speaking { width:84px !important; }
+  .lesson-main > #mentorPanel .mentor-caption { font-size:6px !important; letter-spacing:.04em !important; }
+  .lesson-main > #mentorPanel .mentor-message-head { gap:5px !important; font-size:8px !important; }
+  .lesson-main > #mentorPanel .mentor-step-tag { font-size:8px !important; padding:3px 6px !important; }
+  .lesson-main > #mentorPanel .mentor-message { font-size:11px !important; line-height:1.35 !important; }
+  .lesson-main > #mentorPanel .mentor-footnote { font-size:8px !important; margin-top:5px !important; }
+}
+@media (orientation:landscape) and (max-width:900px) {
+  .lesson-main { min-height:0 !important; height:auto !important; overflow-y:auto !important; }
+  .lesson-main > .explanation,
+  .lesson-main > #mentorPanel,
+  .lesson-main > .console-card,
+  .lesson-main > .voice-panel,
+  .lesson-main > .bottom-grid,
+  .lesson-main > .footer-note { display:block !important; }
+  .lesson-main > #mentorPanel {
+    display:grid !important;
+    grid-template-columns:76px minmax(0,1fr) !important;
+    height:auto !important;
+    min-height:110px !important;
+    padding:7px !important;
+  }
+  .lesson-main > #mentorPanel .mentor-visual { min-height:92px !important; }
+  .lesson-main > #mentorPanel .mentor-avatar,
+  .lesson-main > #mentorPanel .mentor-avatar.is-speaking { width:74px !important; }
+  .lesson-main > #mentorPanel .mentor-message-wrap { position:relative !important; max-height:none !important; overflow:visible !important; }
+  .lesson-main > #mentorPanel .mentor-message { font-size:10px !important; line-height:1.25 !important; }
+}
+
+
+    /* Персонажи наставников, Python-мантия и реквизит */
+    .mentor-avatar { width:clamp(116px,13vw,176px); height:auto; aspect-ratio:220/230; overflow:visible; }
+    #mentorPanel[data-mentor="helena"] .mentor-hair { fill:#d7a35f; }
+    #mentorPanel[data-mentor="helena"] .python-emblem { filter:hue-rotate(18deg); }
+    .mentor-notebook { transform-origin:160px 180px; }
+    .mentor-pen { transform-origin:185px 166px; }
+    .mentor-panel.is-stepping .mentor-notebook { animation:notebook-write .55s ease-in-out infinite alternate; }
+    .mentor-panel.is-stepping .mentor-pen { animation:pen-write .28s ease-in-out infinite alternate; }
+    @keyframes notebook-write { from { transform:rotate(-2deg) translateY(0); } to { transform:rotate(3deg) translateY(-3px); } }
+    @keyframes pen-write { from { transform:rotate(-8deg) translate(-2px,2px); } to { transform:rotate(9deg) translate(2px,-2px); } }
+    .mentor-picker-label { margin-left:auto; color:var(--muted); font-size:9px; letter-spacing:0; text-transform:none; }
+    .mentor-select { max-width:125px; padding:5px 7px; font-size:10px; }
+    /* Бумажная карта памяти в линейку */
+    .lesson-memory .memory-panel { background:#f7f3e8; border-color:#d8d0bc; color:#27354c; }
+    .lesson-memory .panel-head { background:#eee8d8; border-bottom-color:#d9d0bd; }
+    .lesson-memory .panel-title { color:#26364e; }
+    .lesson-memory .panel-note, .lesson-memory .memory-legend { color:#68758a; }
+    .lesson-memory .memory-scroll { background-color:#fbf8ef; background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(105,151,202,.24) 28px,transparent 29px); border-top:1px solid rgba(180,105,105,.16); }
+    .lesson-memory .column-title { color:#536783; }
+    .lesson-memory .memory-foot { color:#6c7890; border-top-color:rgba(70,100,140,.18); }
+    .lesson-memory .memory-foot strong { color:#334b6b; }
+    .lesson-memory .name-node { background:rgba(214,247,239,.94); color:#126e66; }
+    .lesson-memory .object-node { background:rgba(239,235,255,.96); }
+    .lesson-memory .local-frame { background:rgba(255,239,213,.96); }
+    .lesson-memory .item-chip { background:#fffdf7; }
+    @media(max-width:620px) { .mentor-picker-label { margin-left:0; } .mentor-select { max-width:110px; } }
+
+</style>
+</head>
+<body>
+  <main class="app">
+    <header class="topline">
+      <div class="brand"><span class="brand-mark">{ }</span><span>Interactive learning / Python</span></div>
+      <div class="top-actions">
+        <div class="status"><span class="status-dot"></span> Учебная симуляция памяти</div>
+        <button class="theme-btn" id="themeBtn" type="button" title="Переключить тему" aria-label="Переключить тему">☼</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Python Memory Lab · 01</div>
+        <h1>Что происходит<br>в <span class="accent">памяти Python?</span></h1>
+        <p class="hero-copy">Разберём на живой схеме, почему изменение списка внутри функции видно снаружи, а перепривязка локальной переменной — нет. Запускай шаги и наблюдай, как меняются ссылки и объекты.</p>
+      </div>
+      <div class="hero-side">
+        <div class="topic-pills">
+          <span class="topic-pill cyan">● Мутация</span>
+          <span class="topic-pill violet">● Объекты и ссылки</span>
+          <span class="topic-pill">● Область видимости</span>
+        </div>
+        <div class="hero-tools">
+          <button class="feature-btn" id="openQuizBtn" type="button">✧ Проверить знания · Викторина</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="lesson-layout" id="lessonLayout">
+      <div class="lesson-main">
+      <section class="panel code-panel">
+        <div class="panel-head">
+          <div class="panel-title"><span class="section-no">01</span> Выполнение кода</div>
+          <span class="panel-note">main.py</span>
+        </div>
+        <div class="code-area">
+          <div class="code-top"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span><span class="file-name">memory_example.py</span></div>
+          <div class="code" id="code" aria-label="Исходный код Python"></div>
+          <div class="code-hint"><span class="hint-icon">✦</span><span>Текущая строка подсвечивается автоматически. Листай шаги, чтобы увидеть, как её выполнение отражается на схеме памяти.</span></div>
+        </div>
+      </section>
+
+      
+    </section>
+
+    <section class="control-panel" id="stepControlPanel" aria-label="Управление шагами">
+      <div class="control-buttons">
+        <button class="control-btn" id="restartBtn" type="button" title="Сначала" aria-label="Сначала">↺</button>
+        <button class="control-btn" id="prevBtn" type="button" title="Назад" aria-label="Назад">←</button>
+        <button class="control-btn primary" id="playBtn" type="button">▶ Играть</button>
+        <button class="control-btn" id="nextBtn" type="button" title="Вперёд" aria-label="Вперёд">→</button>
+      </div>
+      <div class="timeline">
+        <div class="timeline-top"><span id="stepLabel">Шаг 1 из 16</span><strong id="stepPercent">0%</strong></div>
+        <input type="range" id="stepRange" min="0" max="15" value="0" step="1" aria-label="Выбрать шаг выполнения">
+      </div>
+      <div class="settings"><label for="speedSelect">Скорость</label><select id="speedSelect"><option value="5200">0.75× · медленно</option><option value="3800" selected>1× · обычно</option><option value="2300">1.5× · быстро</option><option value="1200">2× · очень быстро</option></select></div>
+      <div class="voice-quick-actions" id="voiceQuickActions" aria-label="Быстрое управление озвучкой">
+        <button class="voice-action primary" id="quickSpeakStepBtn" type="button" title="Озвучить текущий шаг">🔊 Шаг</button>
+        <button class="voice-action" id="quickStopVoiceBtn" type="button" title="Остановить озвучку">■ Стоп</button>
+      </div>
+    </section>
+
+    <section class="explanation" aria-live="polite">
+      <article class="explain-main">
+        <div class="step-kicker" id="stepKicker">Этап 01 · Подготовка</div>
+        <h2 id="stepTitle">Программа ещё не запущена</h2>
+        <p id="stepDescription">Слева будет подсвечиваться выполняемая строка кода, справа — появляться имена и объекты. Начнём с определения функций, а затем создадим два списка.</p>
+        <div class="takeaway"><span class="takeaway-icon">✧</span><span id="stepTakeaway">Главная идея: имя переменной — это не сам объект, а ссылка на него.</span></div>
+      </article>
+      <aside class="explain-side">
+        <div class="side-label">На что смотреть</div>
+        <div class="side-value" id="focusValue">Имена → объекты</div>
+        <div class="side-detail" id="focusDetail">Следи за стрелками: они показывают, на какой объект ссылается каждое имя.</div>
+      </aside>
+    </section>
+
+    <section class="mentor-panel" id="mentorPanel" aria-label="Советы Джея Питерса">
+      <div class="mentor-visual">
+        <div class="mentor-orbit orbit-one"></div>
+        <div class="mentor-orbit orbit-two"></div>
+        <svg class="mentor-avatar" id="mentorAvatar" viewBox="0 0 220 230" role="img" aria-label="Джей Питерс — наставник по Python">
+          <defs><linearGradient id="robeGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#254d62"/><stop offset="1" stop-color="#171f3d"/></linearGradient><linearGradient id="hoodGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#397b83"/><stop offset="1" stop-color="#20284c"/></linearGradient></defs>
+          <ellipse cx="110" cy="220" rx="72" ry="7" fill="#050914" opacity=".3"/>
+          <path d="M37 220 Q42 148 76 132 L144 132 Q179 150 184 220Z" fill="url(#robeGrad)" stroke="#68dcca" stroke-opacity=".55" stroke-width="2"/>
+          <path d="M58 156 Q47 67 110 30 Q174 67 162 156 L143 144 Q151 85 110 58 Q69 85 77 144Z" fill="url(#hoodGrad)" stroke="#77e6d6" stroke-width="2"/>
+          <path d="M75 91 Q76 45 110 44 Q145 45 146 91 Q140 126 110 133 Q80 126 75 91Z" fill="#dba985"/>
+          <path class="mentor-hair" d="M73 94 Q68 52 108 47 Q151 49 148 98 L137 82 Q117 65 88 82 L80 111Z" fill="#3b2930"/>
+          <path d="M94 100 Q100 96 105 100 M116 100 Q122 96 128 100" fill="none" stroke="#382a2a" stroke-width="3" stroke-linecap="round"/><path d="M106 116 Q111 120 117 115" fill="none" stroke="#945e58" stroke-width="2" stroke-linecap="round"/>
+          <path d="M109 138 L110 205" stroke="#69e1cf" stroke-width="2" opacity=".7"/><path d="M88 166 L110 183 L132 166" fill="none" stroke="#9ce7a4" stroke-width="2"/>
+          <g class="python-emblem" transform="translate(91 183)"><path d="M0 5 Q0 0 6 0 H23 Q29 0 29 6 V13 H12 Q7 13 7 19 V25 H0Z" fill="#ffd166"/><path d="M29 25 Q29 30 23 30 H6 Q0 30 0 24 V17 H17 Q22 17 22 11 V5 H29Z" fill="#6cc8e8"/><circle cx="7" cy="5" r="1.5" fill="#17243a"/><circle cx="22" cy="25" r="1.5" fill="#17243a"/></g>
+          <g class="mentor-notebook"><path d="M139 151 L194 159 L190 211 L136 202Z" fill="#f3e7c8" stroke="#b99c68" stroke-width="2"/><path d="M147 164 L182 169 M145 175 L180 180 M144 186 L178 191" stroke="#8da8c5" stroke-width="1.5"/><path d="M133 149 L139 150 L135 207 L129 206Z" fill="#d2a85d"/></g>
+          <g class="mentor-pen"><path d="M190 139 L198 143 L174 190 L168 187Z" fill="#e7b45f" stroke="#fff0bd" stroke-width="1.5"/><path d="M168 187 L174 190 L164 198Z" fill="#f4dfb2"/><path d="M190 139 L194 132 L202 137 L198 143Z" fill="#7ce4d2"/></g>
+        </svg>
+        <div class="mentor-caption"><span class="mentor-online-dot"></span> ДЖЕЙ ПИТЕРС · НАСТАВНИК</div>
+      </div>
+      <div class="mentor-message-wrap">
+        <div class="mentor-message-head"><span class="mentor-spark">✦</span><span id="mentorReactionTitle">Совет от Джея Питерса</span><label class="mentor-picker-label" for="mentorSelect">Наставник</label><select id="mentorSelect" class="mentor-select" aria-label="Выбрать наставника"><option value="jay">Джей Питерс</option><option value="helena">Хелена Скай</option></select><span class="mentor-step-tag" id="mentorStepTag">Шаг 1</span></div>
+        <p class="mentor-message" id="mentorMessage">Привет! Меня зовут Джей Питерс. Давай разберёмся, как Python связывает имена с объектами. Нажми «Играть» — и будем двигаться вместе.</p>
+        <div class="mentor-footnote"><span>🤖</span> Подсказки меняются вместе с выполнением кода</div>
+      </div>
+      <div class="mentor-bubble-decoration" aria-hidden="true"><span>Py</span><span>{ }</span><span>↗</span></div>
+    </section>
+
+
+
+    <section class="voice-panel" aria-label="Озвучка наставника">
+      <div class="voice-top">
+        <div>
+          <div class="voice-title"><span class="voice-title-icon">♫</span> Наставник может озвучивать урок</div>
+          <div class="voice-description">Голос синтезируется браузером — аудиофайлы и регистрация не нужны.</div>
+        </div>
+      </div>
+      <div class="voice-controls">
+        <label class="voice-toggle" for="autoSpeakSteps"><input id="autoSpeakSteps" type="checkbox"><span>Озвучивать шаги и комментарии наставника</span></label>
+        <select class="voice-control-select" id="voiceSelect" aria-label="Голос озвучки"><option value="">Автоматический русский голос</option></select>
+        <select class="voice-control-select" id="voiceRate" aria-label="Скорость речи">
+          <option value="0.82">Медленно</option><option value="0.95" selected>Обычно</option><option value="1.08">Быстрее</option>
+        </select>
+        <button class="voice-action primary" id="speakStepBtn" type="button">🔊 Озвучить шаг</button>
+        <button class="voice-action" id="stopVoiceBtn" type="button">■ Стоп</button>
+      </div>
+      <div class="voice-status" id="voiceStatus" role="status" aria-live="polite">Выбери голос и нажми «Озвучить шаг». Для автоматического режима включи переключатель.</div>
+    </section>
+
+    <section class="quiz-section" id="quizSection" aria-label="Викторина по Python" hidden>
+      <div class="quiz-heading">
+        <div>
+          <div class="quiz-eyebrow">ПРОВЕРКА ЗНАНИЙ · PYTHON MENTOR</div>
+          <h2>Проверим, как ты понял работу памяти?</h2>
+          <p class="quiz-subtitle">8 вопросов по этому примеру. Выбирай ответ — Выбранный наставник объяснит, почему ответ верный или нет.</p>
+        </div>
+        <button class="quiz-close" id="closeQuizBtn" type="button" aria-label="Закрыть викторину">×</button>
+      </div>
+      <div class="quiz-progress-wrap" id="quizProgressWrap">
+        <span class="quiz-progress-label" id="quizProgressLabel">Вопрос 1 / 8</span>
+        <div class="quiz-progress"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+        <span class="quiz-progress-label" id="quizProgressPercent">0%</span>
+      </div>
+      <div class="quiz-question-card" id="quizQuestionCard">
+        <div class="quiz-question-meta"><span id="quizQuestionNumber">ВОПРОС 01</span><span>один правильный ответ</span></div>
+        <h3 class="quiz-question" id="quizQuestion">Как изменится first_list после вызова add_element(first_list)?</h3>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback" hidden aria-live="polite"></div>
+        <div class="quiz-footer">
+          <span class="quiz-score-hint" id="quizScoreHint">Правильных ответов: 0</span>
+          <button class="quiz-next" id="quizNextBtn" type="button" disabled>Следующий вопрос →</button>
+        </div>
+      </div>
+      <div class="quiz-result" id="quizResult" hidden></div>
+    </section>
+
+    <section class="bottom-grid" aria-label="Ключевые понятия">
+      <article class="concept-card">
+        <div class="concept-top"><span class="concept-icon mutation">↗</span><h3>Мутация объекта</h3></div>
+        <p><code>items.append("Python")</code> меняет уже существующий список. Все имена, которые ссылаются на него, увидят обновлённое содержимое.</p>
+      </article>
+      <article class="concept-card">
+        <div class="concept-top"><span class="concept-icon rebind">⇄</span><h3>Перепривязка имени</h3></div>
+        <p><code>items = [...]</code> создаёт новый список и направляет локальное имя <code>items</code> на него. Имя <code>second_list</code> остаётся на старом объекте.</p>
+      </article>
+      <article class="concept-card">
+        <div class="concept-top"><span class="concept-icon output">✓</span><h3>Возврат результата</h3></div>
+        <p><code>return items</code> возвращает ссылку на новый объект. После этого имя <code>result</code> сохраняет эту ссылку за пределами функции.</p>
+      </article>
+    </section>
+    <p class="footer-note"><strong>Важно:</strong> это учебная модель. CPython использует более сложные внутренние структуры; условные ID и счётчики здесь нужны, чтобы наглядно объяснить принцип ссылок.</p>
+      </div>
+      <aside class="lesson-memory" aria-label="Закреплённая схема памяти">
+        <section class="panel memory-panel">
+        <div class="panel-head">
+          <div class="panel-title"><span class="section-no">02</span> Карта памяти</div>
+          <span class="panel-note">схема объектов и ссылок</span>
+        </div>
+        <div class="memory-legend">
+          <span class="legend-item"><i class="legend-swatch name"></i>Имена</span>
+          <span class="legend-item"><i class="legend-swatch object"></i>Объекты</span>
+          <span class="legend-item"><i class="legend-swatch local"></i>Локальная область</span>
+        </div>
+        <div class="memory-scroll" id="memoryScroll">
+          <div class="memory-canvas" id="memoryCanvas">
+            <div class="memory-grid">
+              <div class="memory-column">
+                <div class="column-title"><span class="tiny-icon">⌗</span> Имена программы</div>
+                <div class="nodes" id="globalNodes"></div>
+              </div>
+              <div class="memory-column">
+                <div class="column-title"><span class="tiny-icon">▦</span> Куча · heap</div>
+                <div class="nodes" id="heapNodes"></div>
+              </div>
+              <div class="memory-column">
+                <div class="column-title"><span class="tiny-icon">▤</span> Стек · frame</div>
+                <div class="local-frame ghost" id="localFrame">
+                  <div class="frame-head"><span id="frameTitle">Вызова нет</span><span class="frame-status" id="frameStatus">inactive</span></div>
+                  <div class="local-name ghost" id="localItems">items</div>
+                  <div class="frame-caption" id="frameCaption">локальная переменная функции</div>
+                </div>
+              </div>
+            </div>
+            <svg class="arrow-layer" id="arrowLayer" aria-hidden="true">
+              <defs>
+                <marker id="arrowCyan" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#62e5d0"></path></marker>
+                <marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ffbd72"></path></marker>
+              </defs>
+              <g id="arrowPaths"></g>
+            </svg>
+          </div>
+        </div>
+        <div class="memory-foot"><span>Подпись <strong>ссылок в схеме</strong> показывает, сколько имён сейчас ведут к объекту.</span><span>ID объектов условные, не реальные адреса памяти.</span></div>
+      </section>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    'use strict';
+
+    const CODE = [
+      'def add_element(items):',
+      '    items.append("Python")',
+      '',
+      'def replace_element(items):',
+      '    items = ["Selenium", "Pytest"]',
+      '    items.append("QA")',
+      '    return items',
+      '',
+      'first_list = ["Java"]',
+      'second_list = ["JavaScript"]',
+      '',
+      'add_element(first_list)',
+      'result = replace_element(second_list)',
+      '',
+      'print(first_list)',
+      'print(second_list)',
+      'print(result)'
+    ];
+
+    const GLOBALS = ['add_element', 'replace_element', 'first_list', 'second_list', 'result'];
+    const OBJECTS = ['F1', 'F2', 'L1', 'L2', 'L3'];
+    const OBJECT_IDS = { F1: 'FUNC·01', F2: 'FUNC·02', L1: 'LIST·01', L2: 'LIST·02', L3: 'LIST·03' };
+    const steps = [];
+    let state = { globals: {}, local: null, heap: {}, output: [] };
+
+    function clone(value) { return JSON.parse(JSON.stringify(value)); }
+    function addStep(line, title, description, takeaway, focus, focusDetail, mutate) {
+      if (mutate) mutate(state);
+      steps.push({ line, title, description, takeaway, focus, focusDetail, state: clone(state) });
+    }
+
+    addStep(null, 'Программа ещё не запущена',
+      'Сейчас память условно пустая. По мере выполнения кода здесь будут появляться имена переменных, объекты и локальная область вызванной функции.',
+      'Главная идея: имя переменной — это не сам объект, а ссылка на него.', 'Вся схема', 'Сначала появятся объекты-функции, затем два независимых списка.');
+    addStep(1, 'Определяем add_element()',
+      'Python создаёт объект-функцию и связывает с ним глобальное имя add_element. Важно: тело функции пока не выполняется. Команда def только создаёт функцию и сохраняет её под этим именем.',
+      'Даже функция — объект. Имя add_element ссылается на объект функции.', 'add_element → FUNC·01', 'В куче появился первый объект — функция.',
+      s => { s.globals.add_element = 'F1'; s.heap.F1 = { name: 'add_element' }; });
+    addStep(4, 'Определяем replace_element()',
+      'Аналогично создаётся второй объект-функция. Пока ни append(), ни присваивание внутри этой функции не выполнялись.',
+      'Определение функции и вызов функции — разные события.', 'replace_element → FUNC·02', 'Обе функции существуют, но локальных переменных items пока нет.',
+      s => { s.globals.replace_element = 'F2'; s.heap.F2 = { name: 'replace_element' }; });
+    addStep(9, 'Создаём first_list',
+      'Справа от знака равенства Python создаёт новый список ["Java"]. Затем имя first_list начинает ссылаться на этот объект.',
+      'Сначала появляется объект списка, затем имя связывается с ним.', 'first_list → LIST·01', 'У объекта LIST·01 сейчас одна ссылка — first_list.',
+      s => { s.globals.first_list = 'L1'; s.heap.L1 = ['Java']; });
+    addStep(10, 'Создаём second_list',
+      'Создаётся ещё один отдельный объект списка ["JavaScript"]. Он не связан с first_list: это другой объект в памяти.',
+      'Одинаковый тип данных не означает, что это один и тот же объект.', 'second_list → LIST·02', 'Сейчас в куче два независимых списка.',
+      s => { s.globals.second_list = 'L2'; s.heap.L2 = ['JavaScript']; });
+    addStep(12, 'Вызываем add_element(first_list)',
+      'При вызове функции локальный параметр items получает ссылку на тот же объект, на который указывает first_list. Python не создаёт копию списка. Теперь к одному объекту ведут два имени: first_list и items.',
+      'Передача списка в функцию не копирует его автоматически.', 'first_list и items → LIST·01', 'Счётчик ссылок в нашей схеме увеличился с 1 до 2.',
+      s => { s.local = { fn: 'add_element', target: 'L1' }; });
+    addStep(2, 'Выполняется items.append("Python")',
+      'Метод append() добавляет элемент в сам существующий список LIST·01. Поскольку first_list и items ссылаются на один объект, изменение видно через оба имени.',
+      'Мутация меняет объект. Все ссылки на этот объект ведут к обновлённому содержимому.', 'LIST·01 изменён', 'Элемент Python добавлен в тот же список, на который указывает first_list.',
+      s => { s.heap.L1.push('Python'); });
+    addStep(null, 'Функция add_element() завершилась',
+      'Функция не содержит return, поэтому результат её вызова — None. Локальная область функции исчезает, а имя items больше не существует. Но список остаётся: на него продолжает ссылаться first_list.',
+      'Завершение функции удаляет её локальное имя, но не объект, если на него ещё есть ссылки.', 'first_list → LIST·01', 'После выхода из функции у списка снова одна ссылка.',
+      s => { s.local = null; });
+    addStep(13, 'Вызываем replace_element(second_list)',
+      'Теперь параметр items получает ссылку на объект ["JavaScript"]. В начале функции items и second_list ведут к одному и тому же списку LIST·02.',
+      'Параметр функции — новое локальное имя для переданного объекта.', 'second_list и items → LIST·02', 'Старый список пока имеет две ссылки.',
+      s => { s.local = { fn: 'replace_element', target: 'L2' }; });
+    addStep(5, 'Выполняется items = ["Selenium", "Pytest"]',
+      'Это ключевой момент. Создаётся новый объект LIST·03, а локальное имя items перепривязывается к нему. Объект LIST·02 не изменяется: имя second_list по-прежнему указывает на ["JavaScript"].',
+      'Перепривязка меняет направление локального имени, а не содержимое старого объекта.', 'items → LIST·03', 'second_list остаётся связанным с LIST·02. Новый объект пока доступен через локальное имя items.',
+      s => { s.heap.L3 = ['Selenium', 'Pytest']; s.local.target = 'L3'; });
+    addStep(6, 'Выполняется items.append("QA")',
+      'Теперь items указывает на новый список LIST·03. Поэтому append("QA") изменяет именно его. Исходный объект LIST·02 с содержимым ["JavaScript"] не затрагивается.',
+      'После перепривязки мутация затрагивает уже новый объект.', 'LIST·03 изменён', 'К новому списку добавлен QA; second_list всё ещё ведёт к LIST·02.',
+      s => { s.heap.L3.push('QA'); });
+    addStep(7, 'Выполняется return items',
+      'Функция возвращает ссылку на объект LIST·03. Это не копия списка: наружу передаётся возможность обратиться к тому же самому объекту.',
+      'return возвращает объектное значение — здесь это ссылка на список LIST·03.', 'Из функции возвращается LIST·03', 'Следующая строка сохранит возвращённую ссылку под именем result.');
+    addStep(13, 'Сохраняем результат в result',
+      'Возвращённая ссылка присваивается глобальному имени result. Функция завершается, локальное имя items исчезает, но объект LIST·03 остаётся в памяти, потому что на него теперь ссылается result.',
+      'Объект переживает завершение функции, потому что result сохранил ссылку на него.', 'result → LIST·03', 'У нового списка одна ссылка снаружи функции — result.',
+      s => { s.local = null; s.globals.result = 'L3'; });
+    addStep(15, 'Выводим first_list',
+      'first_list показывает ["Java", "Python"]. Это результат мутации, которая произошла внутри add_element().',
+      'Изменение общего объекта видно за пределами функции.', 'first_list = ["Java", "Python"]', 'Проверяем эффект мутации.',
+      s => { s.output.push("['Java', 'Python']"); });
+    addStep(16, 'Выводим second_list',
+      'second_list по-прежнему показывает ["JavaScript"]. В replace_element() локальное имя items перепривязали, но сам объект, на который указывает second_list, не меняли.',
+      'Перепривязка локального имени не меняет связь другого имени с прежним объектом.', 'second_list = ["JavaScript"]', 'Проверяем, что исходный объект не изменился.',
+      s => { s.output.push("['JavaScript']"); });
+    addStep(17, 'Выводим result',
+      'result показывает ["Selenium", "Pytest", "QA"]. Это новый объект, созданный внутри replace_element(), изменённый через append() и возвращённый наружу.',
+      'Итог: first_list изменился через мутацию, second_list остался прежним, result получил новый список.', 'result = ["Selenium", "Pytest", "QA"]', 'Все три результата соответствуют разным историям работы со ссылками.',
+      s => { s.output.push("['Selenium', 'Pytest', 'QA']"); });
+
+    const $ = id => document.getElementById(id);
+
+    // Верхний плеер выносится из прокручиваемого содержимого в отдельную полосу.
+    // Когда озвучка выключена, он возвращается в исходное место после схемы/кода.
+    const appShell = document.querySelector('.app');
+    const stepControlPanel = $('stepControlPanel');
+    const stepControlPlaceholder = document.createElement('div');
+    stepControlPlaceholder.id = 'stepControlPlaceholder';
+    stepControlPlaceholder.className = 'step-control-placeholder';
+    stepControlPanel.replaceWith(stepControlPlaceholder);
+    const appScrollArea = document.createElement('div');
+    appScrollArea.id = 'appScrollArea';
+    appScrollArea.className = 'app-scroll-area';
+    const playerDock = document.createElement('div');
+    playerDock.id = 'playerDock';
+    playerDock.className = 'player-dock';
+    while (appShell.firstChild) appScrollArea.appendChild(appShell.firstChild);
+    appShell.append(playerDock, appScrollArea);
+    stepControlPlaceholder.appendChild(stepControlPanel);
+
+    // Правая закреплённая колонка: редактор кода располагается над картой памяти.
+    // Левая колонка предназначена для объяснений и наставника Джея Питерса.
+    const lessonLayout = $('lessonLayout');
+    const lessonMain = lessonLayout.querySelector('.lesson-main');
+    const codePanel = lessonMain.querySelector('.code-panel');
+    const memoryAside = lessonLayout.querySelector('.lesson-memory');
+    const lessonVisuals = document.createElement('aside');
+    lessonVisuals.className = 'lesson-visuals';
+    lessonVisuals.setAttribute('aria-label', 'Закреплённые редактор кода и карта памяти');
+    if (codePanel) lessonVisuals.appendChild(codePanel);
+    if (memoryAside) lessonVisuals.appendChild(memoryAside);
+
+    lessonLayout.appendChild(lessonVisuals);
+
+    // Редактор кода и карта памяти всегда отображаются одновременно.
+    const codeEl = $('code');
+    const globalNodes = $('globalNodes');
+    const heapNodes = $('heapNodes');
+    const canvas = $('memoryCanvas');
+    let current = 0;
+    let timer = null;
+
+    const MENTOR_MESSAGES = [
+      'Привет! Я Джей Питерс, твой помощник по Python. Нажимай «Играть» или листай шаги — я буду подсказывать, на что смотреть.',
+      'Команда def создаёт объект функции и связывает с ним имя. Но тело функции пока не выполняется — это важно не перепутать.',
+      'Появилась вторая функция. Заметь: Python запомнил её код, но списки и локальные переменные ещё не создавались.',
+      'Сначала создаётся список ["Java"], а затем имя first_list начинает на него ссылаться. Имя — это ярлык, объект — сама коробка.',
+      'Теперь есть второй, независимый список. Он не продолжение первого: это отдельный объект в памяти.',
+      'Смотри на стрелки: items и first_list указывают на один объект. Функция получила ссылку, а не копию списка.',
+      'Вот мутация! append добавляет элемент в существующий объект. Поэтому изменение видно и через first_list, и через items.',
+      'Функция закончилась, локальный items исчез. Но список остался: на него всё ещё ссылается first_list.',
+      'Теперь второй вызов. В начале items и second_list ведут к одному и тому же списку JavaScript.',
+      'Самый важный момент! Присваивание создаёт новый список и перенаправляет только локальное имя items. second_list остаётся на старом объекте.',
+      'Теперь items смотрит на новый список. Поэтому append("QA") изменит новый объект, а не исходный JavaScript.',
+      'return передаёт наружу ссылку на новый объект. Копирования списка здесь не происходит.',
+      'Имя result сохраняет возвращённую ссылку. Локальная переменная items исчезнет, но новый список останется доступен через result.',
+      'Проверяем первый результат: Java и Python вместе. Это след мутации общего объекта в первой функции.',
+      'А second_list не изменился. Мы перенаправили items, но не трогали сам исходный список.',
+      'result содержит новый список с Selenium, Pytest и QA. Его создали в функции и вернули наружу.',
+      'Отлично! Запомни: мутация меняет объект, а перепривязка меняет объект, на который указывает конкретное имя.'
+    ];
+
+    let mentorReactionTimer = null;
+
+    function escapeHTML(value) {
+      return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+    }
+    function highlight(line) {
+      let out = escapeHTML(line);
+      out = out.replace(/("[^"]*")/g, '<span class="str">$1</span>');
+      out = out.replace(/\b(def|return)\b/g, '<span class="kw">$1</span>');
+      out = out.replace(/\b(append|print)\b/g, '<span class="fn">$1</span>');
+      out = out.replace(/\b(first_list|second_list|result|items)\b/g, '<span class="var">$1</span>');
+      return out || '&nbsp;';
+    }
+    codeEl.innerHTML = CODE.map((line, index) => `<div class="code-line" id="line-${index + 1}"><span class="line-no">${String(index + 1).padStart(2, '0')}</span><span>${highlight(line)}</span></div>`).join('');
+
+    function buildNodes() {
+      globalNodes.innerHTML = GLOBALS.map(name => `<div class="node-row"><div class="name-node ghost" id="global-${name}" data-global="${name}">${name}</div></div>`).join('');
+      heapNodes.innerHTML = OBJECTS.map(id => `<div class="node-row"><div class="object-node ghost" id="heap-${id}"></div></div>`).join('');
+    }
+    buildNodes();
+
+    function countRefs(snapshot, objectId) {
+      let count = 0;
+      for (const value of Object.values(snapshot.globals)) if (value === objectId) count++;
+      if (snapshot.local && snapshot.local.target === objectId) count++;
+      return count;
+    }
+    let lastMemoryFocus = null;
+
+    function renderObjects(snapshot, previous, sourceLine = null) {
+      const arrows = [];
+      const changedGlobalNames = [];
+      const changedObjectIds = [];
+      const localChanged = Boolean(snapshot.local && (
+        !previous.local ||
+        previous.local.target !== snapshot.local.target ||
+        previous.local.fn !== snapshot.local.fn
+      ));
+      const localEnded = Boolean(previous.local && !snapshot.local);
+
+      GLOBALS.forEach(name => {
+        const node = $(`global-${name}`);
+        const objectId = snapshot.globals[name];
+        const oldObjectId = previous.globals[name];
+        const visible = Boolean(objectId);
+        node.classList.toggle('ghost', !visible);
+        node.classList.toggle('changed', visible && objectId !== oldObjectId);
+        node.classList.remove('step-focus');
+        if (visible && objectId !== oldObjectId) changedGlobalNames.push(name);
+        if (visible) arrows.push({ from: node, to: objectId, kind: 'global', changed: objectId !== oldObjectId });
+      });
+
+      OBJECTS.forEach(id => {
+        const node = $(`heap-${id}`);
+        const value = snapshot.heap[id];
+        const oldValue = previous.heap[id];
+        node.classList.remove('changed', 'step-focus');
+        if (!value) {
+          node.className = 'object-node ghost';
+          node.innerHTML = '<div class="empty-label">объект ещё не создан</div>';
+          return;
+        }
+        const isChanged = JSON.stringify(value) !== JSON.stringify(oldValue);
+        node.className = `object-node${isChanged ? ' changed' : ''}`;
+        if (isChanged) changedObjectIds.push(id);
+        const refs = countRefs(snapshot, id);
+        if (Array.isArray(value)) {
+          const oldLength = Array.isArray(oldValue) ? oldValue.length : 0;
+          node.innerHTML = `<div class="object-top"><span>${OBJECT_IDS[id]}</span><span class="object-tag">list · mutable</span></div><div class="object-items">${value.map((item, index) => `<span class="item-chip${index >= oldLength && oldValue ? ' new' : ''}">'${escapeHTML(item)}'</span>`).join('')}</div><div class="ref-count">ссылок в схеме: ${refs}</div>`;
+        } else {
+          node.innerHTML = `<div class="object-top"><span>${OBJECT_IDS[id]}</span><span class="object-tag">function</span></div><div class="object-items"><span class="item-chip">${escapeHTML(value.name)}()</span></div><div class="ref-count">ссылок в схеме: ${refs}</div>`;
+        }
+      });
+
+      const frame = $('localFrame');
+      const localNode = $('localItems');
+      const active = Boolean(snapshot.local);
+      frame.classList.toggle('ghost', !active);
+      frame.classList.remove('step-focus');
+      localNode.classList.toggle('ghost', !active);
+      localNode.classList.remove('step-focus');
+      $('frameTitle').textContent = active ? `Вызов ${snapshot.local.fn}()` : 'Вызова нет';
+      $('frameStatus').textContent = active ? 'ACTIVE' : 'INACTIVE';
+      $('frameCaption').textContent = active ? `items → ${OBJECT_IDS[snapshot.local.target]}` : 'локальная переменная функции';
+      localNode.classList.toggle('changed', localChanged);
+      if (active) arrows.push({ from: localNode, to: snapshot.local.target, kind: 'local', changed: localChanged });
+
+      // Decide which memory entity explains the current Python instruction.
+      // For print() steps, follow the printed global name explicitly.
+      let focusObjectId = null;
+      let focusGlobalName = null;
+      let focusFrame = false;
+
+      if (sourceLine === 15) { focusGlobalName = 'first_list'; focusObjectId = snapshot.globals.first_list || null; }
+      else if (sourceLine === 16) { focusGlobalName = 'second_list'; focusObjectId = snapshot.globals.second_list || null; }
+      else if (sourceLine === 17) { focusGlobalName = 'result'; focusObjectId = snapshot.globals.result || null; }
+      else if (localChanged) {
+        focusObjectId = snapshot.local.target;
+        focusFrame = true;
+      } else if (changedObjectIds.length) {
+        focusObjectId = changedObjectIds[changedObjectIds.length - 1];
+      } else if (localEnded) {
+        focusObjectId = previous.local.target;
+      } else if (changedGlobalNames.length) {
+        focusGlobalName = changedGlobalNames[changedGlobalNames.length - 1];
+        focusObjectId = snapshot.globals[focusGlobalName] || null;
+      } else if (active) {
+        focusObjectId = snapshot.local.target;
+        focusFrame = true;
+      } else if (lastMemoryFocus) {
+        focusObjectId = lastMemoryFocus.objectId;
+        focusGlobalName = lastMemoryFocus.globalName;
+      }
+
+      if (focusObjectId) {
+        $(`heap-${focusObjectId}`)?.classList.add('step-focus');
+        GLOBALS.forEach(name => {
+          if (snapshot.globals[name] === focusObjectId) $(`global-${name}`)?.classList.add('step-focus');
+        });
+      }
+      if (focusGlobalName) $(`global-${focusGlobalName}`)?.classList.add('step-focus');
+      if (active) frame.classList.add('step-focus');
+
+      let scrollTarget = null;
+      if (focusFrame && active) scrollTarget = frame;
+      else if (focusObjectId) scrollTarget = $(`heap-${focusObjectId}`);
+      else if (focusGlobalName) scrollTarget = $(`global-${focusGlobalName}`);
+
+      if (scrollTarget) {
+        lastMemoryFocus = { objectId: focusObjectId, globalName: focusGlobalName };
+      }
+      drawArrows(arrows);
+      return scrollTarget;
+    }
+
+    // Scroll only inside the memory map. Never use scrollIntoView(), because it
+    // may move the entire lesson page and hide the code editor or Byte mentor.
+    let memoryScrollFrame = null;
+    function revealActiveMemoryNode(target, smooth = true) {
+      const scroller = $('memoryScroll');
+      if (!target || !scroller) return;
+      scroller.dataset.activeTarget = target.id || '';
+      if (memoryScrollFrame !== null) cancelAnimationFrame(memoryScrollFrame);
+      memoryScrollFrame = requestAnimationFrame(() => {
+        memoryScrollFrame = null;
+        const box = scroller.getBoundingClientRect();
+        const item = target.getBoundingClientRect();
+        const pad = 14;
+        let nextTop = scroller.scrollTop;
+        let nextLeft = scroller.scrollLeft;
+        if (item.top < box.top + pad) nextTop += item.top - (box.top + pad);
+        else if (item.bottom > box.bottom - pad) nextTop += item.bottom - (box.bottom - pad);
+        if (item.left < box.left + pad) nextLeft += item.left - (box.left + pad);
+        else if (item.right > box.right - pad) nextLeft += item.right - (box.right - pad);
+        const maxTop = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+        const maxLeft = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+        const top = Math.max(0, Math.min(maxTop, nextTop));
+        const left = Math.max(0, Math.min(maxLeft, nextLeft));
+        if (Math.abs(top - scroller.scrollTop) > 1 || Math.abs(left - scroller.scrollLeft) > 1) {
+          scroller.scrollTo({
+            top,
+            left,
+            behavior: 'auto'
+          });
+        }
+      });
+    }
+
+    function drawArrows(arrows) {
+      const svg = $('arrowLayer');
+      const group = $('arrowPaths');
+      group.innerHTML = '';
+      const rect = canvas.getBoundingClientRect();
+      const mobile = window.matchMedia('(max-width: 900px)').matches;
+      svg.setAttribute('viewBox', `0 0 ${canvas.scrollWidth} ${canvas.scrollHeight}`);
+      svg.setAttribute('width', canvas.scrollWidth);
+      svg.setAttribute('height', canvas.scrollHeight);
+      arrows.forEach((arrow, index) => {
+        const from = arrow.from.getBoundingClientRect();
+        const to = $(`heap-${arrow.to}`).getBoundingClientRect();
+        const local = arrow.kind === 'local';
+        let x1, y1, x2, y2, pathData;
+        if (mobile) {
+          // На мобильном экране колонки стоят вертикально: глобальные имена выше объектов,
+          // а локальная область ниже. Стрелки идут вертикально, не уезжая за пределы схемы.
+          x1 = from.left + from.width / 2 - rect.left;
+          x2 = to.left + to.width / 2 - rect.left;
+          if (local) {
+            y1 = from.top - rect.top;
+            y2 = to.bottom - rect.top;
+            const dy = Math.max(24, Math.abs(y1 - y2) * .42);
+            pathData = `M ${x1} ${y1} C ${x1} ${y1 - dy}, ${x2} ${y2 + dy}, ${x2} ${y2}`;
+          } else {
+            y1 = from.bottom - rect.top;
+            y2 = to.top - rect.top;
+            const dy = Math.max(24, Math.abs(y2 - y1) * .42);
+            pathData = `M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}`;
+          }
+        } else {
+          x1 = (local ? from.left : from.right) - rect.left + canvas.scrollLeft;
+          y1 = from.top + from.height / 2 - rect.top + canvas.scrollTop;
+          x2 = (local ? to.right : to.left) - rect.left + canvas.scrollLeft;
+          y2 = to.top + to.height / 2 - rect.top + canvas.scrollTop;
+          const bend = local ? -1 : 1;
+          const dx = Math.max(28, Math.abs(x2 - x1) * .46);
+          pathData = `M ${x1} ${y1} C ${x1 + dx * bend} ${y1}, ${x2 - dx * bend} ${y2}, ${x2} ${y2}`;
+        }
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', pathData);
+        path.setAttribute('class', `${local ? 'local-arrow' : 'global-arrow'}${arrow.changed ? ' changed-arrow' : ''}`);
+        path.setAttribute('marker-end', local || arrow.changed ? 'url(#arrowOrange)' : 'url(#arrowCyan)');
+        path.style.animationDelay = `${index * .08}s`;
+        group.appendChild(path);
+      });
+    }
+
+    function reactMentor(message, mood = 'neutral', shouldSpeak = false) {
+      $('mentorMessage').textContent = message;
+      const panel = $('mentorPanel');
+      panel.classList.remove('is-reacting', 'reaction-good', 'reaction-try');
+      if (mood === 'good') panel.classList.add('reaction-good');
+      if (mood === 'try') panel.classList.add('reaction-try');
+      void panel.offsetWidth;
+      panel.classList.add('is-reacting');
+      if (mentorReactionTimer !== null) clearTimeout(mentorReactionTimer);
+      mentorReactionTimer = setTimeout(() => {
+        panel.classList.remove('is-reacting');
+        mentorReactionTimer = null;
+      }, 560);
+      if (shouldSpeak && speechSupported && $('autoSpeakSteps').checked) {
+        speakMentorComment(message);
+      }
+    }
+
+    const mentorProfiles = {
+      jay: { name:'Джей Питерс', title:'Совет от Джея Питерса', caption:'ДЖЕЙ ПИТЕРС · НАСТАВНИК', intro:'Привет! Меня зовут Джей Питерс. Давай разберёмся, как Python связывает имена с объектами. Нажми «Играть» — и будем двигаться вместе.' },
+      helena: { name:'Хелена Скай', title:'Совет от Хелены Скай', caption:'ХЕЛЕНА СКАЙ · НАСТАВНИК', intro:'Привет! Я Хелена Скай. Будем исследовать память Python шаг за шагом — внимательно следить за объектами, ссылками и изменениями.' }
+    };
+    let activeMentor = 'jay';
+    function setMentor(id) {
+      activeMentor = mentorProfiles[id] ? id : 'jay';
+      const profile = mentorProfiles[activeMentor];
+      const panel = $('mentorPanel'); panel.dataset.mentor = activeMentor;
+      panel.setAttribute('aria-label', `Советы ${profile.name}`);
+      $('mentorReactionTitle').textContent = profile.title;
+      $('mentorMessage').textContent = profile.intro;
+      $('mentorSelect').value = activeMentor;
+      panel.querySelector('.mentor-caption').innerHTML = `<span class="mentor-online-dot"></span> ${profile.caption}`;
+      $('mentorAvatar').setAttribute('aria-label', `${profile.name} — наставник по Python`);
+      document.querySelector('.voice-title').lastChild.textContent = ` ${profile.name} может озвучивать урок`;
+      document.querySelector('.quiz-eyebrow').textContent = `${profile.name.toUpperCase()} · ПРОВЕРКА ЗНАНИЙ`;
+      document.querySelector('.quiz-subtitle').textContent = `8 вопросов по этому примеру. Выбирай ответ — ${profile.name} объяснит, почему он верный или нет.`;
+    }
+    $('mentorSelect').addEventListener('change', event => setMentor(event.target.value));
+    setMentor('jay');
+
+    function updateMentor(index, announce = true) {
+      const message = MENTOR_MESSAGES[index] || MENTOR_MESSAGES[MENTOR_MESSAGES.length - 1];
+      $('mentorMessage').textContent = message;
+      $('mentorStepTag').textContent = `Шаг ${index + 1} / ${steps.length}`;
+      if (announce) {
+        const panel = $('mentorPanel');
+        panel.classList.remove('is-reacting');
+        void panel.offsetWidth;
+        panel.classList.add('is-reacting');
+        if (mentorReactionTimer !== null) clearTimeout(mentorReactionTimer);
+        mentorReactionTimer = setTimeout(() => {
+          panel.classList.remove('is-reacting');
+          mentorReactionTimer = null;
+        }, 560);
+      }
+
+      // Перерисовка схемы не озвучивает шаг. Озвучка запускается только при реальном переходе.
+      if (!announce) return;
+      if ($('autoSpeakSteps') && $('autoSpeakSteps').checked && speechSupported) {
+        speakCurrentStep(index);
+      } else {
+        stopSpeech(false);
+        $('mentorAvatar').classList.remove('is-speaking');
+        $('mentorPanel').classList.remove('is-speaking');
+      }
+    }
+
+    // Scroll only the code editor, never the whole lesson/page, so the active
+    // Python line is always brought into view when the step changes.
+    function revealActiveCodeLine(lineNumber, smooth = true) {
+      if (!lineNumber || !codeEl) return;
+      const activeLine = $(`line-${lineNumber}`);
+      if (!activeLine) return;
+      requestAnimationFrame(() => {
+        const boxRect = codeEl.getBoundingClientRect();
+        const lineRect = activeLine.getBoundingClientRect();
+        const topLimit = boxRect.top + 10;
+        const bottomLimit = boxRect.bottom - 10;
+        let delta = 0;
+        if (lineRect.top < topLimit) delta = lineRect.top - topLimit;
+        else if (lineRect.bottom > bottomLimit) delta = lineRect.bottom - bottomLimit;
+        if (delta) {
+          codeEl.scrollTo({
+            top: Math.max(0, codeEl.scrollTop + delta),
+            behavior: smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto'
+          });
+        }
+      });
+    }
+
+    function render(index, options = {}) {
+      current = Math.max(0, Math.min(steps.length - 1, index));
+      const step = steps[current];
+      const previous = current > 0 ? steps[current - 1].state : { globals: {}, local: null, heap: {}, output: [] };
+      $('stepRange').value = String(current);
+      $('stepLabel').textContent = `Шаг ${current + 1} из ${steps.length}`;
+      $('stepPercent').textContent = `${Math.round((current / (steps.length - 1)) * 100)}%`;
+      document.querySelectorAll('.code-line').forEach(line => line.classList.remove('active'));
+      if (step.line) {
+        $(`line-${step.line}`).classList.add('active');
+        revealActiveCodeLine(step.line, true);
+      }
+      const activeMemoryNode = renderObjects(step.state, previous, step.line);
+      $('stepKicker').textContent = `Этап ${String(current + 1).padStart(2, '0')} · ${current < 3 ? 'Подготовка' : current < 8 ? 'Мутация' : current < 13 ? 'Перепривязка' : 'Проверка результата'}`;
+      $('stepTitle').textContent = step.title;
+      $('stepDescription').textContent = step.description;
+      $('stepTakeaway').textContent = step.takeaway;
+      $('focusValue').textContent = step.focus;
+      $('focusDetail').textContent = step.focusDetail;
+      updateMentor(current, options.announce !== false);
+      const output = step.state.output;
+      $('consoleOutput').innerHTML = output.length ? output.map((line, i) => `<div class="console-line"><span>${String(i + 1).padStart(2, '0')}</span><code>${escapeHTML(line)}</code></div>`).join('') : '<div class="console-empty">Ожидает выполнения print()…</div>';
+      $('prevBtn').disabled = current === 0;
+      $('nextBtn').disabled = current === steps.length - 1;
+      requestAnimationFrame(() => {
+        drawArrows(getCurrentArrows(step.state, previous));
+        revealActiveMemoryNode(activeMemoryNode, true);
+      });
+    }
+    function getCurrentArrows(snapshot, previous) {
+      const arrows = [];
+      GLOBALS.forEach(name => {
+        const objectId = snapshot.globals[name];
+        if (objectId) arrows.push({ from: $(`global-${name}`), to: objectId, kind: 'global', changed: objectId !== previous.globals[name] });
+      });
+      if (snapshot.local) arrows.push({ from: $('localItems'), to: snapshot.local.target, kind: 'local', changed: !previous.local || previous.local.target !== snapshot.local.target });
+      return arrows;
+    }
+    function go(index) { render(index); }
+
+    let playbackMode = null; // 'narration' или 'steps'
+    let playbackPaused = false;
+    let silentTickStartedAt = 0;
+    let silentTickRemaining = 0;
+    let voiceAdvanceDueAt = 0;
+    let voiceAdvanceRemaining = 0;
+    let voiceAdvancePending = false;
+
+    function updatePlayButton() {
+      $('playBtn').textContent = playbackPaused ? '▶ Продолжить' : 'Ⅱ Пауза';
+    }
+
+    function clearVoiceAdvanceTimer(preserveRemaining = false) {
+      if (voiceAdvanceTimer !== null) {
+        clearTimeout(voiceAdvanceTimer);
+        voiceAdvanceTimer = null;
+        if (preserveRemaining) {
+          voiceAdvanceRemaining = Math.max(0, voiceAdvanceDueAt - Date.now());
+          voiceAdvancePending = true;
+        }
+      }
+    }
+
+    function scheduleNarrationAdvance(delay = 650) {
+      voiceAdvancePending = true;
+      voiceAdvanceRemaining = Math.max(0, delay);
+      if (playbackPaused || !voicePlaybackActive) return;
+      clearVoiceAdvanceTimer(false);
+      voiceAdvanceRemaining = Math.max(0, delay);
+      voiceAdvanceDueAt = Date.now() + voiceAdvanceRemaining;
+      voiceAdvanceTimer = setTimeout(() => {
+        voiceAdvanceTimer = null;
+        voiceAdvancePending = false;
+        voiceAdvanceRemaining = 0;
+        if (!voicePlaybackActive) return;
+        if (playbackPaused) {
+          voiceAdvancePending = true;
+          return;
+        }
+        if (current >= steps.length - 1) stopPlayback();
+        else go(current + 1);
+      }, voiceAdvanceRemaining);
+    }
+
+    function scheduleSilentTick(delay = Number($('speedSelect').value)) {
+      if (playbackPaused || playbackMode !== 'steps') return;
+      if (timer !== null) clearTimeout(timer);
+      silentTickRemaining = Math.max(0, delay);
+      silentTickStartedAt = Date.now();
+      timer = setTimeout(() => {
+        timer = null;
+        silentTickRemaining = 0;
+        if (playbackPaused || playbackMode !== 'steps') return;
+        if (current >= steps.length - 1) {
+          stopPlayback();
+          return;
+        }
+        go(current + 1);
+        scheduleSilentTick(Number($('speedSelect').value));
+      }, silentTickRemaining);
+    }
+
+    function pausePlayback() {
+      if (playbackMode === null || playbackPaused) return;
+      playbackPaused = true;
+
+      if (playbackMode === 'steps' && timer !== null) {
+        clearTimeout(timer);
+        timer = null;
+        const elapsed = Date.now() - silentTickStartedAt;
+        silentTickRemaining = Math.max(0, silentTickRemaining - elapsed);
+      } else if (playbackMode === 'narration') {
+        // Do not rely on browser-specific SpeechSynthesis.pause()/resume() state.
+        // Save the current word boundary, invalidate the old utterance and cancel it.
+        // On resume we continue from the saved offset in the same sentence chunk.
+        const queue = activeStepSpeech;
+        if (queue) {
+          if (queue.gapTimer !== null) {
+            clearTimeout(queue.gapTimer);
+            queue.gapTimer = null;
+          }
+          if (queue.utterance) {
+            queue.utteranceToken = (queue.utteranceToken || 0) + 1;
+            queue.utterance = null;
+            queue.queued = false;
+          }
+          queue.waiting = true;
+          if (speechSupported) window.speechSynthesis.cancel();
+        } else {
+          if (speechSupported) window.speechSynthesis.cancel();
+          clearVoiceAdvanceTimer(true);
+        }
+      }
+      $('mentorPanel').classList.remove('is-stepping');
+      updatePlayButton();
+      if (playbackMode === 'narration') setVoiceStatus('Пауза. Нажми «Продолжить», чтобы дослушать текущую фразу.', true);
+    }
+
+    function resumePlayback() {
+      if (!playbackPaused || playbackMode === null) return;
+      playbackPaused = false;
+      $('mentorPanel').classList.add('is-stepping');
+      updatePlayButton();
+
+      if (playbackMode === 'steps') {
+        scheduleSilentTick(silentTickRemaining || Number($('speedSelect').value));
+        return;
+      }
+
+
+      if (voiceAdvancePending) {
+        scheduleNarrationAdvance(voiceAdvanceRemaining);
+        return;
+      }
+
+      if (activeStepSpeech && activeStepSpeech.waiting) {
+        const queue = activeStepSpeech;
+        // Starting is deferred to the next task so browser cancellation events
+        // from the paused utterance cannot race with the resumed utterance.
+        setTimeout(() => {
+          if (queue === activeStepSpeech && !playbackPaused && queue.waiting) {
+            startNextStepSpeechChunk(queue);
+          }
+        }, 90);
+        return;
+      }
+
+      if (!activeStepSpeech && speechSupported) {
+        speakCurrentStep(current);
+      }
+    }
+
+    function stopPlayback() {
+      if (timer !== null) { clearTimeout(timer); timer = null; }
+      voicePlaybackActive = false;
+      playbackPaused = false;
+      playbackMode = null;
+      $('mentorPanel').classList.remove('is-stepping');
+      silentTickRemaining = 0;
+      voiceAdvancePending = false;
+      voiceAdvanceRemaining = 0;
+      clearVoiceAdvanceTimer(false);
+      $('playBtn').textContent = '▶ Играть';
+    }
+
+    function startPlayback() {
+      if (playbackPaused) {
+        resumePlayback();
+        return;
+      }
+      if (playbackMode !== null) {
+        pausePlayback();
+        return;
+      }
+
+      const useNarration = Boolean($('autoSpeakSteps') && $('autoSpeakSteps').checked && speechSupported);
+      const restartFromBeginning = current >= steps.length - 1;
+      playbackMode = useNarration ? 'narration' : 'steps';
+      playbackPaused = false;
+      $('mentorPanel').classList.add('is-stepping');
+      if (useNarration) {
+        voicePlaybackActive = true;
+        updatePlayButton();
+        if (restartFromBeginning) {
+          // render() сам запускает озвучку через updateMentor — не вызываем её второй раз.
+          go(0);
+        } else {
+          speakCurrentStep(current);
+        }
+        return;
+      }
+
+      voicePlaybackActive = false;
+      if (restartFromBeginning) go(0);
+      updatePlayButton();
+      scheduleSilentTick(Number($('speedSelect').value));
+    }
+
+    $('stepRange').max = String(steps.length - 1);
+    $('restartBtn').addEventListener('click', () => { stopPlayback(); go(0); });
+    $('prevBtn').addEventListener('click', () => { stopPlayback(); go(current - 1); });
+    $('nextBtn').addEventListener('click', () => { stopPlayback(); go(current + 1); });
+    $('playBtn').addEventListener('click', startPlayback);
+    $('stepRange').addEventListener('input', event => { stopPlayback(); go(Number(event.target.value)); });
+    $('speedSelect').addEventListener('change', () => {
+      if (playbackMode === 'steps') {
+        const newDuration = Number($('speedSelect').value);
+        if (playbackPaused) silentTickRemaining = newDuration;
+        else scheduleSilentTick(newDuration);
+      }
+    });
+    $('themeBtn').addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      $('themeBtn').textContent = document.body.classList.contains('light') ? '☾' : '☼';
+    });
+    document.addEventListener('keydown', event => {
+      if (['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement.tagName)) return;
+      if (event.key === 'ArrowRight') { stopPlayback(); go(current + 1); }
+      if (event.key === 'ArrowLeft') { stopPlayback(); go(current - 1); }
+      if (event.code === 'Space') { event.preventDefault(); startPlayback(); }
+    });
+    window.addEventListener('resize', () => requestAnimationFrame(() => {
+      syncVoiceDock();
+      const previous = current > 0 ? steps[current - 1].state : { globals: {}, local: null, heap: {}, output: [] };
+      drawArrows(getCurrentArrows(steps[current].state, previous));
+    }));
+    $('memoryScroll').addEventListener('scroll', () => requestAnimationFrame(() => drawArrows(getCurrentArrows(steps[current].state, current > 0 ? steps[current - 1].state : { globals: {}, local: null }))));
+
+    // Консоль вынесена в отдельную карточку под объяснением.
+    const consoleCard = document.createElement('section');
+    consoleCard.className = 'console-card';
+    consoleCard.style.cssText = 'margin-top:16px;padding:13px 17px;border:1px solid var(--line);border-radius:16px;background:rgba(8,13,24,.82);box-shadow:var(--shadow);';
+    consoleCard.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px;color:#91a0bd;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase"><span>03 · Консоль вывода</span><span style="color:#64728e">Python output</span></div><div id="consoleOutput" style="font:12px/1.8 var(--mono);min-height:27px"></div>';
+    document.querySelector('.explanation').after(consoleCard);
+    const consoleStyle = document.createElement('style');
+    consoleStyle.textContent = '.console-line{display:flex;gap:13px;padding:2px 0;color:#a8e8b5}.console-line span{color:#5d718d}.console-line code{color:#b9f1c0;font:12px var(--mono)}.console-empty{color:#667692;font:11px var(--mono)} body.light .console-card{background:#172238!important}';
+    document.head.appendChild(consoleStyle);
+
+
+    // ---------------------- Озвучка Джея Питерса ----------------------
+    const speechSupported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+    let speechVoices = [];
+    let speechRunId = 0;
+    let voicePlaybackActive = false;
+    let voiceAdvanceTimer = null;
+    let activeStepSpeech = null; // последовательность коротких фрагментов одного шага
+
+    function setVoiceStatus(message, active = false) {
+      const status = $('voiceStatus');
+      if (!status) return;
+      status.textContent = message;
+      status.classList.toggle('active', active);
+    }
+
+    function refreshSpeechVoices() {
+      if (!speechSupported) return;
+      speechVoices = window.speechSynthesis.getVoices() || [];
+      const select = $('voiceSelect');
+      const previous = select.value;
+      select.innerHTML = '<option value="">Автоматический русский голос</option>';
+      const sorted = speechVoices.map((voice, index) => ({ voice, index }))
+        .sort((a, b) => Number(b.voice.lang.toLowerCase().startsWith('ru')) - Number(a.voice.lang.toLowerCase().startsWith('ru')));
+      sorted.forEach(({ voice, index }) => {
+        const option = document.createElement('option');
+        option.value = String(index);
+        option.textContent = `${voice.name} · ${voice.lang || 'язык не указан'}`;
+        select.appendChild(option);
+      });
+      if ([...select.options].some(option => option.value === previous)) select.value = previous;
+      const russian = speechVoices.some(voice => voice.lang && voice.lang.toLowerCase().startsWith('ru'));
+      if (speechVoices.length && russian) {
+        setVoiceStatus('Голоса загружены. Можно включить автоматическую озвучку или слушать шаги по одному.');
+      } else if (speechVoices.length) {
+        setVoiceStatus('В системе не найден русский голос. Можно выбрать другой голос, но произношение русских слов может быть неестественным.');
+      } else {
+        setVoiceStatus('Браузер пока не сообщил список голосов. Попробуй нажать «Озвучить шаг» — будет использован голос по умолчанию, если он доступен.');
+      }
+    }
+
+    function stopSpeech(updateStatus = true) {
+      speechRunId++;
+      if (activeStepSpeech && activeStepSpeech.gapTimer !== null) {
+        clearTimeout(activeStepSpeech.gapTimer);
+      }
+      activeStepSpeech = null;
+      if (speechSupported) window.speechSynthesis.cancel();
+      $('mentorAvatar').classList.remove('is-speaking');
+      $('mentorPanel').classList.remove('is-speaking');
+      if (updateStatus) setVoiceStatus('Озвучка остановлена.');
+    }
+
+    function buildStepSpeech(index) {
+      const step = steps[index];
+      return `Шаг ${index + 1}. ${step.title}. ${step.description} Главное: ${step.takeaway}.`;
+    }
+
+    function speakMentorComment(text) {
+      if (!speechSupported) return;
+      const runId = ++speechRunId;
+      if (activeStepSpeech && activeStepSpeech.gapTimer !== null) {
+        clearTimeout(activeStepSpeech.gapTimer);
+      }
+      activeStepSpeech = null;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ru-RU';
+      utterance.rate = Number($('voiceRate').value) || 0.95;
+      utterance.pitch = 1.03;
+      const selectedIndex = $('voiceSelect').value;
+      const selectedVoice = selectedIndex !== '' ? speechVoices[Number(selectedIndex)] : speechVoices.find(voice => voice.lang && voice.lang.toLowerCase().startsWith('ru'));
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+        utterance.lang = selectedVoice.lang || 'ru-RU';
+      }
+      utterance.onstart = () => {
+        if (runId !== speechRunId) return;
+        $('mentorAvatar').classList.add('is-speaking');
+        $('mentorPanel').classList.add('is-speaking');
+        setVoiceStatus(`${mentorProfiles[activeMentor].name} комментирует твой ответ…`, true);
+      };
+      utterance.onend = () => {
+        if (runId !== speechRunId) return;
+        $('mentorAvatar').classList.remove('is-speaking');
+        $('mentorPanel').classList.remove('is-speaking');
+        setVoiceStatus(`Комментарий ${mentorProfiles[activeMentor].name} завершён.`);
+      };
+      utterance.onerror = event => {
+        if (runId !== speechRunId || event.error === 'canceled' || event.error === 'interrupted') return;
+        $('mentorAvatar').classList.remove('is-speaking');
+        $('mentorPanel').classList.remove('is-speaking');
+        setVoiceStatus(`Не удалось озвучить комментарий (${event.error || 'ошибка синтеза речи'}).`);
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function createSpeechChunks(text, maxLength = 175) {
+      // Разбиваем длинное объяснение на короткие законченные фразы.
+      // Chromium/Edge надёжнее воспроизводит цепочку коротких utterance,
+      // чем одну длинную реплику на весь шаг.
+      let sentences = [];
+      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+        const segmenter = new Intl.Segmenter('ru', { granularity: 'sentence' });
+        sentences = Array.from(segmenter.segment(text), item => item.segment.trim()).filter(Boolean);
+      } else {
+        sentences = text.split(/(?<=[.!?…])\s+/u).map(part => part.trim()).filter(Boolean);
+      }
+
+      const chunks = [];
+      let currentChunk = '';
+      const pushWords = part => {
+        const words = part.split(/\s+/);
+        let local = '';
+        words.forEach(word => {
+          const candidate = local ? `${local} ${word}` : word;
+          if (candidate.length > maxLength && local) {
+            chunks.push(local);
+            local = word;
+          } else {
+            local = candidate;
+          }
+        });
+        if (local) chunks.push(local);
+      };
+
+      sentences.forEach(sentence => {
+        if (sentence.length > maxLength) {
+          if (currentChunk) {
+            chunks.push(currentChunk);
+            currentChunk = '';
+          }
+          pushWords(sentence);
+          return;
+        }
+        const candidate = currentChunk ? `${currentChunk} ${sentence}` : sentence;
+        if (candidate.length > maxLength && currentChunk) {
+          chunks.push(currentChunk);
+          currentChunk = sentence;
+        } else {
+          currentChunk = candidate;
+        }
+      });
+      if (currentChunk) chunks.push(currentChunk);
+      return chunks.length ? chunks : [text];
+    }
+
+    function configureUtterance(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ru-RU';
+      utterance.rate = Number($('voiceRate').value) || 0.95;
+      utterance.pitch = 1.03;
+      const selectedIndex = $('voiceSelect').value;
+      const selectedVoice = selectedIndex !== ''
+        ? speechVoices[Number(selectedIndex)]
+        : speechVoices.find(voice => voice.lang && voice.lang.toLowerCase().startsWith('ru'));
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+        utterance.lang = selectedVoice.lang || 'ru-RU';
+      }
+      return utterance;
+    }
+
+    function startNextStepSpeechChunk(queue) {
+      if (!queue || queue !== activeStepSpeech || queue.runId !== speechRunId) return;
+      if (playbackPaused) {
+        queue.waiting = true;
+        return;
+      }
+      if (queue.gapTimer !== null) {
+        clearTimeout(queue.gapTimer);
+        queue.gapTimer = null;
+      }
+      queue.waiting = false;
+      queue.queued = true;
+
+      const partNumber = queue.chunkIndex + 1;
+      const fullText = queue.chunks[queue.chunkIndex];
+      const offset = Math.max(0, Math.min(queue.offset || 0, fullText.length));
+      const remainingText = fullText.slice(offset);
+      const utterance = configureUtterance(remainingText || fullText);
+      const token = (queue.utteranceToken || 0) + 1;
+      queue.utteranceToken = token;
+      queue.utterance = utterance;
+      queue.queued = true;
+      queue.startedAt = 0;
+
+      utterance.onstart = () => {
+        if (queue !== activeStepSpeech || queue.runId !== speechRunId || token !== queue.utteranceToken) return;
+        queue.startedAt = Date.now();
+        $('mentorAvatar').classList.add('is-speaking');
+        $('mentorPanel').classList.add('is-speaking');
+        setVoiceStatus(`Джей Питерс озвучивает шаг ${queue.stepIndex + 1} · фраза ${partNumber} из ${queue.chunks.length}`, true);
+      };
+      utterance.onboundary = event => {
+        if (queue !== activeStepSpeech || queue.runId !== speechRunId || token !== queue.utteranceToken) return;
+        if (typeof event.charIndex === 'number') {
+          // charIndex is relative to the suffix passed into this utterance.
+          // Keep the start of the current word so it is not cut in half on resume.
+          queue.offset = Math.min(fullText.length, offset + event.charIndex);
+        }
+      };
+      utterance.onend = () => {
+        if (queue !== activeStepSpeech || queue.runId !== speechRunId || token !== queue.utteranceToken) return;
+        queue.queued = false;
+        queue.utterance = null;
+        queue.offset = 0;
+
+        if (queue.chunkIndex < queue.chunks.length - 1) {
+          queue.chunkIndex++;
+          queue.waiting = true;
+          if (!playbackPaused) {
+            queue.gapTimer = setTimeout(() => startNextStepSpeechChunk(queue), 140);
+          }
+          return;
+        }
+
+        activeStepSpeech = null;
+        $('mentorAvatar').classList.remove('is-speaking');
+        $('mentorPanel').classList.remove('is-speaking');
+        setVoiceStatus(`Шаг ${queue.stepIndex + 1} полностью озвучен.`, false);
+        if (!voicePlaybackActive) return;
+
+        scheduleNarrationAdvance(650);
+      };
+      utterance.onerror = event => {
+        // Events from an utterance invalidated during pause/resume are ignored.
+        if (queue !== activeStepSpeech || queue.runId !== speechRunId || token !== queue.utteranceToken) return;
+        if (event.error === 'canceled' || event.error === 'interrupted') return;
+        activeStepSpeech = null;
+        $('mentorAvatar').classList.remove('is-speaking');
+        $('mentorPanel').classList.remove('is-speaking');
+        setVoiceStatus(`Не удалось завершить озвучку шага (${event.error || 'ошибка синтеза речи'}). Автопереход остановлен.`);
+        if (voicePlaybackActive) stopPlayback();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakCurrentStep(index = current) {
+      if (!speechSupported) {
+        setVoiceStatus('В этом браузере нет поддержки синтеза речи. Попробуй актуальную версию Chrome или Edge.');
+        return;
+      }
+      const runId = ++speechRunId;
+      if (activeStepSpeech && activeStepSpeech.gapTimer !== null) {
+        clearTimeout(activeStepSpeech.gapTimer);
+      }
+      activeStepSpeech = null;
+      window.speechSynthesis.cancel();
+      const chunks = createSpeechChunks(buildStepSpeech(index));
+      const queue = {
+        runId,
+        stepIndex: index,
+        chunks,
+        chunkIndex: 0,
+        offset: 0,
+        utterance: null,
+        utteranceToken: 0,
+        gapTimer: null,
+        queued: false,
+        waiting: false,
+        startedAt: 0
+      };
+      activeStepSpeech = queue;
+      setVoiceStatus(`Подготовка озвучки шага ${index + 1} · ${chunks.length} фраза(ы)…`);
+      startNextStepSpeechChunk(queue);
+    }
+
+    if (!speechSupported) {
+      $('autoSpeakSteps').disabled = true;
+      $('voiceSelect').disabled = true;
+      $('voiceRate').disabled = true;
+      $('speakStepBtn').disabled = true;
+      $('stopVoiceBtn').disabled = true;
+      setVoiceStatus('Синтез речи не поддерживается этим браузером. Для озвучки используй Chrome или Edge.');
+    } else {
+      refreshSpeechVoices();
+      window.speechSynthesis.addEventListener('voiceschanged', refreshSpeechVoices);
+      // В некоторых браузерах voiceschanged приходит с небольшой задержкой.
+      setTimeout(refreshSpeechVoices, 500);
+    }
+
+    function syncMobileMemoryPin() {
+      // На всех размерах экрана закрепляется общая колонка с кодом и картой.
+      // Снимаем устаревшие inline-стили предыдущей версии, чтобы карта не отделялась от редактора.
+      const slot = document.querySelector('.lesson-memory');
+      const panel = document.querySelector('.lesson-memory .memory-panel');
+      if (!slot || !panel) return;
+      panel.classList.remove('mobile-memory-fixed');
+      panel.style.removeProperty('--mobile-memory-top');
+      panel.style.removeProperty('--mobile-memory-left');
+      panel.style.removeProperty('--mobile-memory-width');
+      slot.style.height = '';
+    }
+
+    let mobileMemoryPinFrame = null;
+    function scheduleMobileMemoryPin() {
+      if (mobileMemoryPinFrame !== null) cancelAnimationFrame(mobileMemoryPinFrame);
+      mobileMemoryPinFrame = requestAnimationFrame(() => {
+        mobileMemoryPinFrame = null;
+        syncMobileMemoryPin();
+      });
+    }
+
+    function syncVoiceDock() {
+      const panel = $('stepControlPanel');
+      if (panel && panel.parentElement !== playerDock) playerDock.appendChild(panel);
+      if (panel) panel.classList.add('voice-pinned');
+      // The toolbar is always present; voice-specific quick actions remain available
+      // but toggling narration no longer moves the controls around the page.
+      document.body.classList.add('has-voice-dock');
+      requestAnimationFrame(() => {
+        const dockHeight = playerDock.getBoundingClientRect().height;
+        document.body.style.setProperty('--voice-dock-height', `${dockHeight}px`);
+        const previous = current > 0 ? steps[current - 1].state : { globals: {}, local: null, heap: {}, output: [] };
+        drawArrows(getCurrentArrows(steps[current].state, previous));
+      });
+    }
+
+    appScrollArea.addEventListener('scroll', scheduleMobileMemoryPin, { passive: true });
+    $('autoSpeakSteps').addEventListener('change', event => {
+      syncVoiceDock();
+      if (event.target.checked) {
+        if (timer !== null) stopPlayback();
+        speakCurrentStep(current);
+      } else {
+        stopPlayback();
+        stopSpeech();
+      }
+    });
+
+    $('quickSpeakStepBtn').addEventListener('click', () => speakCurrentStep(current));
+    $('quickStopVoiceBtn').addEventListener('click', () => {
+      $('autoSpeakSteps').checked = false;
+      stopPlayback();
+      syncVoiceDock();
+      stopSpeech();
+    });
+    $('speakStepBtn').addEventListener('click', () => speakCurrentStep(current));
+    $('stopVoiceBtn').addEventListener('click', () => {
+      $('autoSpeakSteps').checked = false;
+      stopPlayback();
+      syncVoiceDock();
+      stopSpeech();
+    });
+
+    // ---------------------- Викторина по Python ----------------------
+    const QUIZ_QUESTIONS = [
+      {
+        question: 'Что будет содержать first_list после выполнения add_element(first_list)?',
+        options: ["['Java']", "['Java', 'Python']", "['Python']", "['JavaScript', 'Python']"],
+        answer: 1,
+        explanation: 'items и first_list указывают на один список. append("Python") меняет именно этот существующий объект, поэтому изменение видно через first_list.'
+      },
+      {
+        question: 'Что получает параметр items при вызове add_element(first_list)?',
+        options: ['Независимую копию списка', 'Только текстовое имя first_list', 'Ссылку на тот же объект списка', 'Новый пустой список'],
+        answer: 2,
+        explanation: 'При вызове функции локальное имя items связывается с тем же объектом, на который ссылается first_list. Python автоматически не копирует список.'
+      },
+      {
+        question: 'Какое действие выполняет выражение items.append("Python")?',
+        options: ['Создаёт новый список', 'Изменяет существующий список', 'Меняет имя first_list', 'Возвращает копию списка'],
+        answer: 1,
+        explanation: 'append() — операция мутации: она добавляет элемент в уже существующий список, не создавая новый список.'
+      },
+      {
+        question: 'На какой объект сначала указывает items внутри replace_element(second_list)?',
+        options: ["На ['Java']", "На ['JavaScript']", "На ['Selenium', 'Pytest']", 'На пустой список'],
+        answer: 1,
+        explanation: 'В момент вызова items получает ссылку на тот объект, на который указывает second_list: список ["JavaScript"]. Перепривязка ещё не произошла.'
+      },
+      {
+        question: 'Что происходит после строки items = ["Selenium", "Pytest"]?',
+        options: ['Изменяется содержимое second_list', 'Создаётся новый объект, и локальное items связывается с ним', 'Оба списка объединяются', 'second_list удаляется из памяти'],
+        answer: 1,
+        explanation: 'Создаётся новый список. Локальное имя items начинает ссылаться на него, а second_list продолжает указывать на прежний объект ["JavaScript"].'
+      },
+      {
+        question: 'Какое содержимое останется у second_list после выполнения replace_element(second_list)?',
+        options: ["['JavaScript']", "['JavaScript', 'QA']", "['Selenium', 'Pytest']", "['Selenium', 'Pytest', 'QA']"],
+        answer: 0,
+        explanation: 'После перепривязки items указывает на новый список. Поэтому append("QA") меняет новый объект, а исходный список second_list остаётся ["JavaScript"].'
+      },
+      {
+        question: 'Что возвращает выражение return items в этой функции?',
+        options: ['Копию списка', 'Само имя items как текст', 'Ссылку на новый список с Selenium, Pytest и QA', 'Исходный список JavaScript'],
+        answer: 2,
+        explanation: 'return передаёт наружу объектное значение — здесь ссылку на новый список. Копирование списка при return не выполняется.'
+      },
+      {
+        question: 'На какой объект будет ссылаться result после завершения функции?',
+        options: ["На ['Java']", "На ['JavaScript']", "На ['Java', 'Python']", "На ['Selenium', 'Pytest', 'QA']"],
+        answer: 3,
+        explanation: 'Возвращённая из replace_element() ссылка присваивается переменной result. Поэтому result связан с новым списком ["Selenium", "Pytest", "QA"].'
+      }
+    ];
+
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function openQuiz() {
+      stopPlayback();
+      stopSpeech(false);
+      $('quizSection').hidden = false;
+      resetQuiz();
+      reactMentor('Переходим к проверке знаний. Выбирай ответ, а я объясню ход рассуждений — даже если ошибёшься.', 'neutral', false);
+      $('quizSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closeQuiz() {
+      $('quizSection').hidden = true;
+    }
+
+    function resetQuiz() {
+      quizIndex = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      $('quizProgressWrap').hidden = false;
+      $('quizQuestionCard').hidden = false;
+      $('quizResult').hidden = true;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const question = QUIZ_QUESTIONS[quizIndex];
+      quizAnswered = false;
+      $('quizProgressLabel').textContent = `Вопрос ${quizIndex + 1} / ${QUIZ_QUESTIONS.length}`;
+      $('quizProgressPercent').textContent = `${Math.round((quizIndex / QUIZ_QUESTIONS.length) * 100)}%`;
+      $('quizProgressFill').style.width = `${(quizIndex / QUIZ_QUESTIONS.length) * 100}%`;
+      $('quizQuestionNumber').textContent = `ВОПРОС ${String(quizIndex + 1).padStart(2, '0')}`;
+      $('quizQuestion').textContent = question.question;
+      $('quizScoreHint').textContent = `Правильных ответов: ${quizScore}`;
+      $('quizFeedback').hidden = true;
+      $('quizFeedback').className = 'quiz-feedback';
+      $('quizNextBtn').disabled = true;
+      $('quizNextBtn').textContent = quizIndex === QUIZ_QUESTIONS.length - 1 ? 'Посмотреть результат →' : 'Следующий вопрос →';
+      $('quizOptions').innerHTML = question.options.map((option, index) => `
+        <button class="quiz-option" type="button" data-option-index="${index}">
+          <span class="quiz-option-letter">${String.fromCharCode(65 + index)}</span><span>${escapeHTML(option)}</span>
+        </button>`).join('');
+      $('quizOptions').querySelectorAll('.quiz-option').forEach(button => {
+        button.addEventListener('click', () => chooseQuizAnswer(Number(button.dataset.optionIndex)));
+      });
+    }
+
+    function chooseQuizAnswer(answerIndex) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const question = QUIZ_QUESTIONS[quizIndex];
+      const correct = answerIndex === question.answer;
+      if (correct) quizScore++;
+      $('quizOptions').querySelectorAll('.quiz-option').forEach((button, index) => {
+        button.disabled = true;
+        if (index === question.answer) button.classList.add('correct');
+        else if (index === answerIndex) button.classList.add('incorrect');
+      });
+      const feedback = $('quizFeedback');
+      feedback.hidden = false;
+      feedback.classList.add(correct ? 'good' : 'bad');
+      feedback.innerHTML = `<strong>${correct ? 'Верно! Отличная работа.' : 'Почти! Давай разберёмся.'}</strong><br>${escapeHTML(question.explanation)}`;
+      $('quizScoreHint').textContent = `Правильных ответов: ${quizScore}`;
+      $('quizNextBtn').disabled = false;
+      const coachReply = correct
+        ? `Отлично! Ты верно ответил. ${question.explanation}`
+        : `Не страшно — на ошибках тоже учатся. ${question.explanation}`;
+      reactMentor(coachReply, correct ? 'good' : 'try', false);
+      if (speechSupported && $('autoSpeakSteps').checked) speakMentorComment(coachReply);
+    }
+
+    function showQuizResult() {
+      $('quizProgressWrap').hidden = true;
+      $('quizQuestionCard').hidden = true;
+      const percent = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+      let title, message, icon;
+      if (quizScore === QUIZ_QUESTIONS.length) {
+        title = 'Идеально!'; icon = '🏆';
+        message = 'Ты уверенно различаешь мутацию, перепривязку и возврат объекта. Джей Питерс гордится тобой!';
+      } else if (quizScore >= 6) {
+        title = 'Очень хороший результат!'; icon = '✨';
+        message = 'Основная логика уже понятна. Повтори вопросы с ошибками и попробуй закрепить результат.';
+      } else if (quizScore >= 4) {
+        title = 'Хорошее начало!'; icon = '🧠';
+        message = 'Некоторые моменты стоит повторить. Вернись к шагам перепривязки и возврата — там скрыта главная идея.';
+      } else {
+        title = 'Продолжим тренировку!'; icon = '🚀';
+        message = 'Это непростая тема с первого раза. Пройди визуализацию ещё раз и попробуй викторину повторно.';
+      }
+      $('quizResult').hidden = false;
+      $('quizProgressFill').style.width = '100%';
+      $('quizResult').innerHTML = `
+        <div class="quiz-result-mark">${icon}</div>
+        <h3>${title}</h3>
+        <div class="quiz-result-score">${quizScore} / ${QUIZ_QUESTIONS.length}</div>
+        <p>${message}<br>Результат: ${percent}% правильных ответов.</p>
+        <div class="quiz-result-actions">
+          <button class="quiz-next" id="retryQuizBtn" type="button">↻ Пройти ещё раз</button>
+          <button class="voice-action" id="returnLessonBtn" type="button">Вернуться к уроку</button>
+        </div>`;
+      $('retryQuizBtn').addEventListener('click', resetQuiz);
+      $('returnLessonBtn').addEventListener('click', closeQuiz);
+      $('quizProgressPercent').textContent = '100%';
+      const resultComment = `Викторина завершена. Твой результат: ${quizScore} из ${QUIZ_QUESTIONS.length}. ${message}`;
+      reactMentor(resultComment, quizScore >= 6 ? 'good' : 'try', false);
+      if (speechSupported && $('autoSpeakSteps').checked) speakMentorComment(resultComment);
+    }
+
+    $('openQuizBtn').addEventListener('click', openQuiz);
+    $('closeQuizBtn').addEventListener('click', closeQuiz);
+    $('quizNextBtn').addEventListener('click', () => {
+      if (!quizAnswered) return;
+      if (quizIndex >= QUIZ_QUESTIONS.length - 1) {
+        showQuizResult();
+      } else {
+        quizIndex++;
+        renderQuizQuestion();
+      }
+    });
+
+    // При закрытии вкладки прекращаем воспроизведение речи.
+    window.addEventListener('beforeunload', () => {
+      if (speechSupported) window.speechSynthesis.cancel();
+    });
+
+    syncVoiceDock();
+    render(0);
+  </script>
+</body>
+</html>

@@ -1183,146 +1183,212 @@ body.has-voice-dock .lesson-memory { top:auto !important; }
 
   
 
-/* Mobile/tablet visual switcher: show the editor OR the memory map at full width. */
-.visual-view-tabs { display:none; }
-@media (max-width:1360px) {
-  .lesson-layout {
-    display:flex !important;
-    flex-direction:column !important;
-    align-items:stretch !important;
-    gap:8px !important;
-    min-height:0 !important;
-    height:100% !important;
-    overflow:hidden !important;
-  }
-  .lesson-visuals {
-    order:0 !important;
-    position:relative !important;
-    inset:auto !important;
-    width:100% !important;
-    height:auto !important;
-    max-height:none !important;
-    min-height:0 !important;
-    flex:1 1 0 !important;
-    overflow:hidden !important;
-    display:flex !important;
-    flex-direction:column !important;
-    gap:7px !important;
-    border-radius:15px;
-    box-shadow:none !important;
-  }
-  .visual-view-tabs {
-    flex:0 0 42px;
-    display:flex;
-    align-items:center;
-    gap:7px;
-    width:100%;
-    min-width:0;
-    padding:4px;
-    border:1px solid var(--line);
-    border-radius:12px;
-    background:rgba(16,24,41,.92);
-  }
-  body.light .visual-view-tabs { background:#f6f8fc; border-color:#dbe2ef; }
-  .visual-view-tab {
-    flex:1 1 0;
-    min-width:0;
-    min-height:33px;
-    border:1px solid transparent;
-    border-radius:9px;
-    background:transparent;
-    color:var(--muted);
-    font-size:12px;
-    font-weight:800;
-    cursor:pointer;
-    transition:background .16s,border-color .16s,color .16s;
-  }
-  .visual-view-tab[aria-pressed="true"] {
-    color:#baf7ed;
-    border-color:rgba(98,229,208,.36);
-    background:linear-gradient(110deg,rgba(98,229,208,.17),rgba(169,154,255,.13));
-    box-shadow:inset 0 0 0 1px rgba(98,229,208,.05);
-  }
-  body.light .visual-view-tab[aria-pressed="true"] { color:#08786f; border-color:#a9ddd4; background:#e9f8f5; }
-  .visual-view-status { flex:0 0 auto; padding:0 8px; color:var(--subtle); font:10px var(--mono); white-space:nowrap; }
-  .lesson-visuals > .code-panel,
-  .lesson-visuals > .lesson-memory {
-    flex:1 1 0 !important;
-    width:100% !important;
-    height:auto !important;
-    min-height:0 !important;
-    max-height:none !important;
-    overflow:hidden !important;
-    border-radius:14px;
-  }
-  .lesson-visuals > .lesson-memory { position:relative !important; inset:auto !important; }
-  .lesson-visuals[data-active-view="code"] > .lesson-memory { display:none !important; }
-  .lesson-visuals[data-active-view="memory"] > .code-panel { display:none !important; }
-  .lesson-visuals > .code-panel .code-area { min-height:0 !important; }
-  .lesson-visuals > .code-panel .code { min-height:0 !important; max-height:none !important; }
-  .lesson-visuals > .lesson-memory > .memory-panel { height:100% !important; max-height:none !important; min-height:0 !important; }
-  .lesson-visuals .memory-scroll { flex:1 1 auto !important; min-height:0 !important; overflow:auto !important; }
-  .lesson-main {
-    order:1 !important;
-    grid-area:auto !important;
-    flex:0 0 clamp(104px, 18dvh, 150px) !important;
-    width:100% !important;
-    height:auto !important;
-    min-height:0 !important;
-    max-height:none !important;
-    overflow-y:auto !important;
-    overflow-x:hidden !important;
-    padding:0 3px 4px 0 !important;
-    gap:7px !important;
-  }
-  .lesson-main > #mentorPanel { position:relative !important; top:auto !important; flex:0 0 auto !important; }
-  .lesson-main > .explanation,
-  .lesson-main > .console-card,
-  .lesson-main > #mentorChallenge,
-  .lesson-main > .voice-panel,
-  .lesson-main > #quizSection,
-  .lesson-main > .bottom-grid,
-  .lesson-main > .footer-note { flex:0 0 auto !important; }
+/* Memory map follows the same step-driven focus pattern as the code editor. */
+.lesson-visuals > .code-panel,
+.lesson-visuals > .lesson-memory { display:flex !important; }
+
+.name-node.step-focus,
+.object-node.step-focus,
+.local-frame.step-focus {
+  position:relative;
+  z-index:4;
+  border-color:var(--orange) !important;
+  box-shadow:0 0 0 3px rgba(255,189,114,.14), 0 0 26px rgba(255,189,114,.18) !important;
+  animation:memory-step-focus 1.1s ease-out 1;
+}
+@keyframes memory-step-focus {
+  0% { box-shadow:0 0 0 0 rgba(255,189,114,.0), 0 0 0 rgba(255,189,114,.0); }
+  35% { box-shadow:0 0 0 5px rgba(255,189,114,.20), 0 0 30px rgba(255,189,114,.22); }
+  100% { box-shadow:0 0 0 3px rgba(255,189,114,.14), 0 0 26px rgba(255,189,114,.18); }
+}
+body.light .name-node.step-focus,
+body.light .object-node.step-focus,
+body.light .local-frame.step-focus {
+  box-shadow:0 0 0 3px rgba(180,111,34,.13), 0 0 20px rgba(180,111,34,.15) !important;
 }
 
-/* Narrow phones: a compact two-column memory diagram with a full-width call frame. */
-@media (max-width:700px) {
-  .visual-view-tabs { flex-basis:40px; }
-  .visual-view-tab { min-height:32px; font-size:11px; }
-  .visual-view-status { font-size:9px; padding:0 4px; }
-  .lesson-visuals > .code-panel .panel-head,
-  .lesson-visuals > .lesson-memory .panel-head { padding:9px 11px !important; }
-  .lesson-visuals > .code-panel .code { font-size:10px !important; line-height:1.6 !important; }
-  .lesson-visuals > .code-panel .code-hint { display:flex !important; font-size:9px !important; margin-top:7px !important; }
-  .lesson-visuals .memory-scroll { padding:7px 8px 4px !important; }
+/* Keep the active stack frame compact enough to fit in the memory viewport. */
+.lesson-visuals .local-frame { margin-top:6px !important; padding:7px !important; }
+.lesson-visuals .frame-head { margin-bottom:5px !important; font-size:9px !important; }
+.lesson-visuals .local-name { min-height:36px !important; padding:5px !important; font-size:10px !important; }
+.lesson-visuals .frame-caption { margin-top:4px !important; font-size:8px !important; }
+
+/* Tablet widths: keep all three memory columns visible without horizontal clipping. */
+@media (max-width:1100px) and (min-width:901px) {
+  .lesson-visuals > .lesson-memory { min-width:0; }
+  .lesson-visuals .memory-scroll { overflow:auto; }
+  .lesson-visuals .memory-canvas { min-width:0; }
+  .lesson-visuals .memory-grid {
+    grid-template-columns:minmax(96px,.78fr) minmax(135px,1.18fr) minmax(100px,.82fr);
+    gap:0 9px;
+  }
+  .lesson-visuals .memory-column .column-title { font-size:9px; letter-spacing:.04em; }
+  .lesson-visuals .memory-column .name-node { font-size:9px; }
+  .lesson-visuals .memory-column .object-node { padding:6px; }
+  .lesson-visuals .memory-column .item-chip { font-size:9px; }
+}
+
+/* Phones/tablets: code and memory stay visible one above the other; only their
+   own contents scroll. The whole browser page does not jump between steps. */
+@media (max-width:900px) {
+  .lesson-layout {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:minmax(0,7fr) minmax(108px,3fr) !important;
+    grid-template-areas:"visuals" "main" !important;
+    gap:8px !important;
+  }
+  .lesson-main { grid-area:main; min-height:0; overflow-y:auto; }
+  .lesson-visuals {
+    grid-area:visuals;
+    display:flex !important;
+    flex-direction:column !important;
+    gap:6px !important;
+    min-height:0;
+    height:100% !important;
+    max-height:100% !important;
+    overflow:hidden !important;
+  }
+  .lesson-visuals > .code-panel {
+    display:flex !important;
+    flex:0 0 40% !important;
+    height:40% !important;
+    min-height:0 !important;
+    max-height:44% !important;
+  }
+  .lesson-visuals > .lesson-memory {
+    display:block !important;
+    flex:1 1 0 !important;
+    min-height:0 !important;
+    height:auto !important;
+    overflow:hidden !important;
+  }
+  .lesson-visuals > .lesson-memory > .memory-panel {
+    display:flex !important;
+    flex-direction:column !important;
+    height:100% !important;
+    min-height:0 !important;
+    max-height:none !important;
+  }
+  .lesson-visuals .memory-scroll {
+    flex:1 1 auto !important;
+    min-height:0 !important;
+    overflow:auto !important;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
   .lesson-visuals .memory-canvas { min-width:0 !important; min-height:0 !important; }
   .lesson-visuals .memory-grid {
     display:grid !important;
-    grid-template-columns:minmax(112px,.82fr) minmax(0,1.18fr) !important;
+    grid-template-columns:minmax(0,1fr) !important;
     gap:7px !important;
     min-height:0 !important;
   }
-  .lesson-visuals .memory-column { min-width:0; padding:6px !important; }
-  .lesson-visuals .memory-column:nth-child(3) { grid-column:1 / -1; }
-  .lesson-visuals .memory-column .column-title { height:auto !important; min-height:22px; margin-bottom:5px !important; font-size:8px !important; }
-  .lesson-visuals .memory-column .nodes { display:flex !important; flex-direction:column !important; gap:4px !important; }
-  .lesson-visuals .memory-column .node-row { height:auto !important; min-height:0 !important; }
-  .lesson-visuals .memory-column .name-node { min-height:33px !important; padding:4px 5px !important; font-size:8px !important; overflow-wrap:anywhere; }
-  .lesson-visuals .memory-column .object-node { min-height:37px !important; padding:4px 5px !important; }
+  .lesson-visuals .memory-column {
+    min-width:0;
+    padding:6px !important;
+    border:1px solid rgba(150,170,210,.14);
+    border-radius:10px;
+    background:rgba(255,255,255,.022);
+  }
+  .lesson-visuals .memory-column .column-title {
+    justify-content:flex-start;
+    height:auto !important;
+    min-height:20px;
+    margin:0 0 5px !important;
+    font-size:9px !important;
+  }
+  .lesson-visuals .memory-column .nodes {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:5px !important;
+  }
+  .lesson-visuals .memory-column .node-row {
+    height:auto !important;
+    min-height:0 !important;
+  }
+  .lesson-visuals .memory-column .name-node {
+    min-height:35px !important;
+    padding:5px !important;
+    font-size:9px !important;
+    overflow-wrap:anywhere;
+  }
+  .lesson-visuals .memory-column .object-node {
+    min-height:42px !important;
+    padding:5px !important;
+  }
   .lesson-visuals .memory-column .object-top { font-size:8px !important; }
-  .lesson-visuals .memory-column .item-chip { font-size:8px !important; padding:2px 4px !important; }
+  .lesson-visuals .memory-column .item-chip { padding:2px 4px !important; font-size:8px !important; }
+  .lesson-visuals .memory-column:nth-child(3) { grid-column:1 / -1; }
   .lesson-visuals .local-frame { margin-top:2px !important; padding:7px !important; }
-  .lesson-visuals .memory-foot { margin:3px 9px 7px !important; padding-top:5px !important; font-size:8px !important; }
-  .lesson-main { flex-basis:clamp(96px,16dvh,126px) !important; }
-  .mentor-panel { min-height:94px; }
-}
-
-@media (orientation:landscape) and (max-width:900px) {
-  .lesson-main { flex-basis:76px !important; }
-  .lesson-main > #mentorPanel { height:70px !important; min-height:70px !important; }
+  .lesson-visuals .memory-foot { margin:3px 9px 6px !important; padding-top:5px !important; font-size:8px !important; }
+  .lesson-visuals > .code-panel .panel-head,
+  .lesson-visuals > .lesson-memory .panel-head { padding:8px 10px !important; }
+  .lesson-visuals > .code-panel .code-area { min-height:0 !important; padding:6px 7px !important; }
+  .lesson-visuals > .code-panel .code { min-height:0 !important; max-height:none !important; font-size:10px !important; line-height:1.55 !important; }
   .lesson-visuals > .code-panel .code-hint { display:none !important; }
 }
 
+@media (max-width:520px) {
+  .lesson-layout { grid-template-rows:minmax(0,6.6fr) minmax(100px,3.4fr) !important; }
+  .lesson-visuals > .code-panel { flex-basis:39% !important; height:39% !important; max-height:43% !important; }
+  .lesson-visuals > .code-panel .panel-head,
+  .lesson-visuals > .lesson-memory .panel-head { padding:7px 9px !important; }
+  .lesson-visuals > .code-panel .panel-title,
+  .lesson-visuals > .lesson-memory .panel-title { font-size:10px !important; }
+  .lesson-visuals .memory-legend { padding:5px 9px 0 !important; gap:7px !important; font-size:8px !important; }
+  .lesson-visuals .memory-column { padding:5px !important; }
+  .lesson-visuals .memory-column .nodes { gap:4px !important; }
+  .lesson-visuals .memory-column .name-node { min-height:31px !important; font-size:8px !important; }
+  .lesson-visuals .memory-column .object-node { min-height:37px !important; }
+  .lesson-visuals .memory-foot { font-size:7px !important; }
+}
+
+/* In phone landscape, give code and memory equal side-by-side work areas. */
+@media (orientation:landscape) and (max-width:900px) {
+  .lesson-layout {
+    grid-template-rows:minmax(0,1fr) 58px !important;
+    grid-template-areas:"visuals" "main" !important;
+    gap:6px !important;
+  }
+  .lesson-visuals {
+    display:grid !important;
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr) !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    gap:6px !important;
+  }
+  .lesson-visuals > .code-panel {
+    grid-column:1; grid-row:1;
+    width:100%; height:100% !important; max-height:none !important;
+    min-height:0 !important; flex:none !important;
+  }
+  .lesson-visuals > .lesson-memory {
+    grid-column:2; grid-row:1;
+    width:100%; height:100% !important; min-height:0 !important;
+  }
+  .lesson-visuals .memory-column .nodes { grid-template-columns:minmax(0,1fr) !important; }
+  .lesson-main { overflow:hidden !important; padding:0 !important; }
+  .lesson-main > * { display:none !important; }
+  .lesson-main > #mentorPanel {
+    display:grid !important;
+    position:relative !important;
+    top:auto !important;
+    grid-template-columns:48px minmax(0,1fr) !important;
+    width:100%; height:58px !important; min-height:58px !important;
+    padding:4px 8px !important; gap:7px; align-items:center;
+  }
+  .mentor-visual { position:absolute; left:7px; top:50%; transform:translateY(-50%); height:40px; width:40px; min-height:0; }
+  .mentor-avatar, .mentor-avatar.is-speaking { position:absolute; left:50%; top:50%; width:36px; height:36px; transform:translate(-50%,-50%) !important; }
+  .mentor-message-wrap { position:absolute; left:55px; right:8px; top:50%; transform:translateY(-50%); max-height:49px; overflow:hidden; }
+  .mentor-message-head { gap:4px; margin:0 0 2px; font-size:8px; line-height:1; }
+  .mentor-message { min-height:0; margin:0; font-size:8px; line-height:1.18; }
+  .mentor-footnote, .mentor-caption, .mentor-step-tag, .mentor-bubble-decoration { display:none !important; }
+  .lesson-visuals > .code-panel .code-hint { display:none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name-node.step-focus, .object-node.step-focus, .local-frame.step-focus { animation:none !important; }
+}
 </style>
 </head>
 <body>
@@ -1702,41 +1768,7 @@ body.has-voice-dock .lesson-memory { top:auto !important; }
 
     lessonLayout.appendChild(lessonVisuals);
 
-    // На планшетах и телефонах код и карта переключаются вкладками,
-    // чтобы каждый блок занимал всю ширину и высоту рабочей области.
-    const visualViewTabs = document.createElement('div');
-    visualViewTabs.className = 'visual-view-tabs';
-    visualViewTabs.setAttribute('role', 'tablist');
-    visualViewTabs.setAttribute('aria-label', 'Выбор визуализации');
-    visualViewTabs.innerHTML = `
-      <button class="visual-view-tab" id="showCodeView" type="button" role="tab" aria-selected="true" aria-pressed="true">⌨ Код</button>
-      <button class="visual-view-tab" id="showMemoryView" type="button" role="tab" aria-selected="false" aria-pressed="false">▦ Карта памяти</button>
-      <span class="visual-view-status" id="visualViewStatus">Шаг 1 / ${steps.length}</span>`;
-    lessonVisuals.insertBefore(visualViewTabs, lessonVisuals.firstChild);
-    lessonVisuals.dataset.activeView = 'code';
-
-    function setVisualView(view) {
-      const safeView = view === 'memory' ? 'memory' : 'code';
-      lessonVisuals.dataset.activeView = safeView;
-      const codeTab = $('showCodeView');
-      const memoryTab = $('showMemoryView');
-      codeTab.setAttribute('aria-pressed', String(safeView === 'code'));
-      codeTab.setAttribute('aria-selected', String(safeView === 'code'));
-      memoryTab.setAttribute('aria-pressed', String(safeView === 'memory'));
-      memoryTab.setAttribute('aria-selected', String(safeView === 'memory'));
-      requestAnimationFrame(() => {
-        if (safeView === 'memory') {
-          const previous = current > 0 ? steps[current - 1].state : { globals: {}, local: null, heap: {}, output: [] };
-          drawArrows(getCurrentArrows(steps[current].state, previous));
-        } else {
-          if (steps[current].line) revealActiveCodeLine(steps[current].line, false);
-        }
-      });
-    }
-    $('showCodeView').addEventListener('click', () => setVisualView('code'));
-    $('showMemoryView').addEventListener('click', () => setVisualView('memory'));
-
-
+    // Редактор кода и карта памяти всегда отображаются одновременно.
     const codeEl = $('code');
     const globalNodes = $('globalNodes');
     const heapNodes = $('heapNodes');
@@ -1867,8 +1899,19 @@ body.has-voice-dock .lesson-memory { top:auto !important; }
       if (snapshot.local && snapshot.local.target === objectId) count++;
       return count;
     }
-    function renderObjects(snapshot, previous) {
+    let lastMemoryFocus = null;
+
+    function renderObjects(snapshot, previous, sourceLine = null) {
       const arrows = [];
+      const changedGlobalNames = [];
+      const changedObjectIds = [];
+      const localChanged = Boolean(snapshot.local && (
+        !previous.local ||
+        previous.local.target !== snapshot.local.target ||
+        previous.local.fn !== snapshot.local.fn
+      ));
+      const localEnded = Boolean(previous.local && !snapshot.local);
+
       GLOBALS.forEach(name => {
         const node = $(`global-${name}`);
         const objectId = snapshot.globals[name];
@@ -1876,6 +1919,8 @@ body.has-voice-dock .lesson-memory { top:auto !important; }
         const visible = Boolean(objectId);
         node.classList.toggle('ghost', !visible);
         node.classList.toggle('changed', visible && objectId !== oldObjectId);
+        node.classList.remove('step-focus');
+        if (visible && objectId !== oldObjectId) changedGlobalNames.push(name);
         if (visible) arrows.push({ from: node, to: objectId, kind: 'global', changed: objectId !== oldObjectId });
       });
 
@@ -1883,7 +1928,7 @@ body.has-voice-dock .lesson-memory { top:auto !important; }
         const node = $(`heap-${id}`);
         const value = snapshot.heap[id];
         const oldValue = previous.heap[id];
-        node.classList.remove('changed');
+        node.classList.remove('changed', 'step-focus');
         if (!value) {
           node.className = 'object-node ghost';
           node.innerHTML = '<div class="empty-label">объект ещё не создан</div>';
@@ -1891,6 +1936,7 @@ body.has-voice-dock .lesson-memory { top:auto !important; }
         }
         const isChanged = JSON.stringify(value) !== JSON.stringify(oldValue);
         node.className = `object-node${isChanged ? ' changed' : ''}`;
+        if (isChanged) changedObjectIds.push(id);
         const refs = countRefs(snapshot, id);
         if (Array.isArray(value)) {
           const oldLength = Array.isArray(oldValue) ? oldValue.length : 0;
@@ -1904,13 +1950,94 @@ body.has-voice-dock .lesson-memory { top:auto !important; }
       const localNode = $('localItems');
       const active = Boolean(snapshot.local);
       frame.classList.toggle('ghost', !active);
+      frame.classList.remove('step-focus');
       localNode.classList.toggle('ghost', !active);
+      localNode.classList.remove('step-focus');
       $('frameTitle').textContent = active ? `Вызов ${snapshot.local.fn}()` : 'Вызова нет';
       $('frameStatus').textContent = active ? 'ACTIVE' : 'INACTIVE';
       $('frameCaption').textContent = active ? `items → ${OBJECT_IDS[snapshot.local.target]}` : 'локальная переменная функции';
-      localNode.classList.toggle('changed', active && (!previous.local || previous.local.target !== snapshot.local.target || previous.local.fn !== snapshot.local.fn));
-      if (active) arrows.push({ from: localNode, to: snapshot.local.target, kind: 'local', changed: !previous.local || previous.local.target !== snapshot.local.target });
+      localNode.classList.toggle('changed', localChanged);
+      if (active) arrows.push({ from: localNode, to: snapshot.local.target, kind: 'local', changed: localChanged });
+
+      // Decide which memory entity explains the current Python instruction.
+      // For print() steps, follow the printed global name explicitly.
+      let focusObjectId = null;
+      let focusGlobalName = null;
+      let focusFrame = false;
+
+      if (sourceLine === 15) { focusGlobalName = 'first_list'; focusObjectId = snapshot.globals.first_list || null; }
+      else if (sourceLine === 16) { focusGlobalName = 'second_list'; focusObjectId = snapshot.globals.second_list || null; }
+      else if (sourceLine === 17) { focusGlobalName = 'result'; focusObjectId = snapshot.globals.result || null; }
+      else if (localChanged) {
+        focusObjectId = snapshot.local.target;
+        focusFrame = true;
+      } else if (changedObjectIds.length) {
+        focusObjectId = changedObjectIds[changedObjectIds.length - 1];
+      } else if (localEnded) {
+        focusObjectId = previous.local.target;
+      } else if (changedGlobalNames.length) {
+        focusGlobalName = changedGlobalNames[changedGlobalNames.length - 1];
+        focusObjectId = snapshot.globals[focusGlobalName] || null;
+      } else if (active) {
+        focusObjectId = snapshot.local.target;
+        focusFrame = true;
+      } else if (lastMemoryFocus) {
+        focusObjectId = lastMemoryFocus.objectId;
+        focusGlobalName = lastMemoryFocus.globalName;
+      }
+
+      if (focusObjectId) {
+        $(`heap-${focusObjectId}`)?.classList.add('step-focus');
+        GLOBALS.forEach(name => {
+          if (snapshot.globals[name] === focusObjectId) $(`global-${name}`)?.classList.add('step-focus');
+        });
+      }
+      if (focusGlobalName) $(`global-${focusGlobalName}`)?.classList.add('step-focus');
+      if (active) frame.classList.add('step-focus');
+
+      let scrollTarget = null;
+      if (focusFrame && active) scrollTarget = frame;
+      else if (focusObjectId) scrollTarget = $(`heap-${focusObjectId}`);
+      else if (focusGlobalName) scrollTarget = $(`global-${focusGlobalName}`);
+
+      if (scrollTarget) {
+        lastMemoryFocus = { objectId: focusObjectId, globalName: focusGlobalName };
+      }
       drawArrows(arrows);
+      return scrollTarget;
+    }
+
+    // Scroll only inside the memory map. Never use scrollIntoView(), because it
+    // may move the entire lesson page and hide the code editor or Byte mentor.
+    let memoryScrollFrame = null;
+    function revealActiveMemoryNode(target, smooth = true) {
+      const scroller = $('memoryScroll');
+      if (!target || !scroller) return;
+      scroller.dataset.activeTarget = target.id || '';
+      if (memoryScrollFrame !== null) cancelAnimationFrame(memoryScrollFrame);
+      memoryScrollFrame = requestAnimationFrame(() => {
+        memoryScrollFrame = null;
+        const box = scroller.getBoundingClientRect();
+        const item = target.getBoundingClientRect();
+        const pad = 14;
+        let nextTop = scroller.scrollTop;
+        let nextLeft = scroller.scrollLeft;
+        if (item.top < box.top + pad) nextTop += item.top - (box.top + pad);
+        else if (item.bottom > box.bottom - pad) nextTop += item.bottom - (box.bottom - pad);
+        if (item.left < box.left + pad) nextLeft += item.left - (box.left + pad);
+        else if (item.right > box.right - pad) nextLeft += item.right - (box.right - pad);
+        const maxTop = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+        const maxLeft = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+        const top = Math.max(0, Math.min(maxTop, nextTop));
+        const left = Math.max(0, Math.min(maxLeft, nextLeft));
+        if (Math.abs(top - scroller.scrollTop) > 1 || Math.abs(left - scroller.scrollLeft) > 1) {
+          scroller.scrollTo({
+            top,
+            left,
+            behavior: 'auto'
+          });
+        }
+      });
     }
 
     function drawArrows(arrows) {
@@ -1918,7 +2045,7 @@ body.has-voice-dock .lesson-memory { top:auto !important; }
       const group = $('arrowPaths');
       group.innerHTML = '';
       const rect = canvas.getBoundingClientRect();
-      const mobile = window.matchMedia('(max-width: 700px)').matches;
+      const mobile = window.matchMedia('(max-width: 900px)').matches;
       svg.setAttribute('viewBox', `0 0 ${canvas.scrollWidth} ${canvas.scrollHeight}`);
       svg.setAttribute('width', canvas.scrollWidth);
       svg.setAttribute('height', canvas.scrollHeight);
@@ -2112,14 +2239,12 @@ body.has-voice-dock .lesson-memory { top:auto !important; }
       $('stepRange').value = String(current);
       $('stepLabel').textContent = `Шаг ${current + 1} из ${steps.length}`;
       $('stepPercent').textContent = `${Math.round((current / (steps.length - 1)) * 100)}%`;
-      const visualViewStatus = $('visualViewStatus');
-      if (visualViewStatus) visualViewStatus.textContent = `Шаг ${current + 1} / ${steps.length}`;
       document.querySelectorAll('.code-line').forEach(line => line.classList.remove('active'));
       if (step.line) {
         $(`line-${step.line}`).classList.add('active');
         revealActiveCodeLine(step.line, true);
       }
-      renderObjects(step.state, previous);
+      const activeMemoryNode = renderObjects(step.state, previous, step.line);
       $('stepKicker').textContent = `Этап ${String(current + 1).padStart(2, '0')} · ${current < 3 ? 'Подготовка' : current < 8 ? 'Мутация' : current < 13 ? 'Перепривязка' : 'Проверка результата'}`;
       $('stepTitle').textContent = step.title;
       $('stepDescription').textContent = step.description;
@@ -2131,7 +2256,10 @@ body.has-voice-dock .lesson-memory { top:auto !important; }
       $('consoleOutput').innerHTML = output.length ? output.map((line, i) => `<div class="console-line"><span>${String(i + 1).padStart(2, '0')}</span><code>${escapeHTML(line)}</code></div>`).join('') : '<div class="console-empty">Ожидает выполнения print()…</div>';
       $('prevBtn').disabled = current === 0;
       $('nextBtn').disabled = current === steps.length - 1;
-      requestAnimationFrame(() => drawArrows(getCurrentArrows(step.state, previous)));
+      requestAnimationFrame(() => {
+        drawArrows(getCurrentArrows(step.state, previous));
+        revealActiveMemoryNode(activeMemoryNode, true);
+      });
     }
     function getCurrentArrows(snapshot, previous) {
       const arrows = [];

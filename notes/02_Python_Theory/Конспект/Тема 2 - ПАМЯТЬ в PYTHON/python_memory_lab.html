@@ -1181,7 +1181,149 @@ body.has-voice-dock .lesson-memory { top:auto !important; }
   .control-panel.voice-pinned .voice-quick-actions .voice-action { min-height:30px; padding:3px 5px; }
 }
 
-  </style>
+  
+
+/* Mobile/tablet visual switcher: show the editor OR the memory map at full width. */
+.visual-view-tabs { display:none; }
+@media (max-width:1360px) {
+  .lesson-layout {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    gap:8px !important;
+    min-height:0 !important;
+    height:100% !important;
+    overflow:hidden !important;
+  }
+  .lesson-visuals {
+    order:0 !important;
+    position:relative !important;
+    inset:auto !important;
+    width:100% !important;
+    height:auto !important;
+    max-height:none !important;
+    min-height:0 !important;
+    flex:1 1 0 !important;
+    overflow:hidden !important;
+    display:flex !important;
+    flex-direction:column !important;
+    gap:7px !important;
+    border-radius:15px;
+    box-shadow:none !important;
+  }
+  .visual-view-tabs {
+    flex:0 0 42px;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    width:100%;
+    min-width:0;
+    padding:4px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:rgba(16,24,41,.92);
+  }
+  body.light .visual-view-tabs { background:#f6f8fc; border-color:#dbe2ef; }
+  .visual-view-tab {
+    flex:1 1 0;
+    min-width:0;
+    min-height:33px;
+    border:1px solid transparent;
+    border-radius:9px;
+    background:transparent;
+    color:var(--muted);
+    font-size:12px;
+    font-weight:800;
+    cursor:pointer;
+    transition:background .16s,border-color .16s,color .16s;
+  }
+  .visual-view-tab[aria-pressed="true"] {
+    color:#baf7ed;
+    border-color:rgba(98,229,208,.36);
+    background:linear-gradient(110deg,rgba(98,229,208,.17),rgba(169,154,255,.13));
+    box-shadow:inset 0 0 0 1px rgba(98,229,208,.05);
+  }
+  body.light .visual-view-tab[aria-pressed="true"] { color:#08786f; border-color:#a9ddd4; background:#e9f8f5; }
+  .visual-view-status { flex:0 0 auto; padding:0 8px; color:var(--subtle); font:10px var(--mono); white-space:nowrap; }
+  .lesson-visuals > .code-panel,
+  .lesson-visuals > .lesson-memory {
+    flex:1 1 0 !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow:hidden !important;
+    border-radius:14px;
+  }
+  .lesson-visuals > .lesson-memory { position:relative !important; inset:auto !important; }
+  .lesson-visuals[data-active-view="code"] > .lesson-memory { display:none !important; }
+  .lesson-visuals[data-active-view="memory"] > .code-panel { display:none !important; }
+  .lesson-visuals > .code-panel .code-area { min-height:0 !important; }
+  .lesson-visuals > .code-panel .code { min-height:0 !important; max-height:none !important; }
+  .lesson-visuals > .lesson-memory > .memory-panel { height:100% !important; max-height:none !important; min-height:0 !important; }
+  .lesson-visuals .memory-scroll { flex:1 1 auto !important; min-height:0 !important; overflow:auto !important; }
+  .lesson-main {
+    order:1 !important;
+    grid-area:auto !important;
+    flex:0 0 clamp(104px, 18dvh, 150px) !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    padding:0 3px 4px 0 !important;
+    gap:7px !important;
+  }
+  .lesson-main > #mentorPanel { position:relative !important; top:auto !important; flex:0 0 auto !important; }
+  .lesson-main > .explanation,
+  .lesson-main > .console-card,
+  .lesson-main > #mentorChallenge,
+  .lesson-main > .voice-panel,
+  .lesson-main > #quizSection,
+  .lesson-main > .bottom-grid,
+  .lesson-main > .footer-note { flex:0 0 auto !important; }
+}
+
+/* Narrow phones: a compact two-column memory diagram with a full-width call frame. */
+@media (max-width:700px) {
+  .visual-view-tabs { flex-basis:40px; }
+  .visual-view-tab { min-height:32px; font-size:11px; }
+  .visual-view-status { font-size:9px; padding:0 4px; }
+  .lesson-visuals > .code-panel .panel-head,
+  .lesson-visuals > .lesson-memory .panel-head { padding:9px 11px !important; }
+  .lesson-visuals > .code-panel .code { font-size:10px !important; line-height:1.6 !important; }
+  .lesson-visuals > .code-panel .code-hint { display:flex !important; font-size:9px !important; margin-top:7px !important; }
+  .lesson-visuals .memory-scroll { padding:7px 8px 4px !important; }
+  .lesson-visuals .memory-canvas { min-width:0 !important; min-height:0 !important; }
+  .lesson-visuals .memory-grid {
+    display:grid !important;
+    grid-template-columns:minmax(112px,.82fr) minmax(0,1.18fr) !important;
+    gap:7px !important;
+    min-height:0 !important;
+  }
+  .lesson-visuals .memory-column { min-width:0; padding:6px !important; }
+  .lesson-visuals .memory-column:nth-child(3) { grid-column:1 / -1; }
+  .lesson-visuals .memory-column .column-title { height:auto !important; min-height:22px; margin-bottom:5px !important; font-size:8px !important; }
+  .lesson-visuals .memory-column .nodes { display:flex !important; flex-direction:column !important; gap:4px !important; }
+  .lesson-visuals .memory-column .node-row { height:auto !important; min-height:0 !important; }
+  .lesson-visuals .memory-column .name-node { min-height:33px !important; padding:4px 5px !important; font-size:8px !important; overflow-wrap:anywhere; }
+  .lesson-visuals .memory-column .object-node { min-height:37px !important; padding:4px 5px !important; }
+  .lesson-visuals .memory-column .object-top { font-size:8px !important; }
+  .lesson-visuals .memory-column .item-chip { font-size:8px !important; padding:2px 4px !important; }
+  .lesson-visuals .local-frame { margin-top:2px !important; padding:7px !important; }
+  .lesson-visuals .memory-foot { margin:3px 9px 7px !important; padding-top:5px !important; font-size:8px !important; }
+  .lesson-main { flex-basis:clamp(96px,16dvh,126px) !important; }
+  .mentor-panel { min-height:94px; }
+}
+
+@media (orientation:landscape) and (max-width:900px) {
+  .lesson-main { flex-basis:76px !important; }
+  .lesson-main > #mentorPanel { height:70px !important; min-height:70px !important; }
+  .lesson-visuals > .code-panel .code-hint { display:none !important; }
+}
+
+</style>
 </head>
 <body>
   <main class="app">
@@ -1557,7 +1699,43 @@ body.has-voice-dock .lesson-memory { top:auto !important; }
     lessonVisuals.setAttribute('aria-label', 'Закреплённые редактор кода и карта памяти');
     if (codePanel) lessonVisuals.appendChild(codePanel);
     if (memoryAside) lessonVisuals.appendChild(memoryAside);
+
     lessonLayout.appendChild(lessonVisuals);
+
+    // На планшетах и телефонах код и карта переключаются вкладками,
+    // чтобы каждый блок занимал всю ширину и высоту рабочей области.
+    const visualViewTabs = document.createElement('div');
+    visualViewTabs.className = 'visual-view-tabs';
+    visualViewTabs.setAttribute('role', 'tablist');
+    visualViewTabs.setAttribute('aria-label', 'Выбор визуализации');
+    visualViewTabs.innerHTML = `
+      <button class="visual-view-tab" id="showCodeView" type="button" role="tab" aria-selected="true" aria-pressed="true">⌨ Код</button>
+      <button class="visual-view-tab" id="showMemoryView" type="button" role="tab" aria-selected="false" aria-pressed="false">▦ Карта памяти</button>
+      <span class="visual-view-status" id="visualViewStatus">Шаг 1 / ${steps.length}</span>`;
+    lessonVisuals.insertBefore(visualViewTabs, lessonVisuals.firstChild);
+    lessonVisuals.dataset.activeView = 'code';
+
+    function setVisualView(view) {
+      const safeView = view === 'memory' ? 'memory' : 'code';
+      lessonVisuals.dataset.activeView = safeView;
+      const codeTab = $('showCodeView');
+      const memoryTab = $('showMemoryView');
+      codeTab.setAttribute('aria-pressed', String(safeView === 'code'));
+      codeTab.setAttribute('aria-selected', String(safeView === 'code'));
+      memoryTab.setAttribute('aria-pressed', String(safeView === 'memory'));
+      memoryTab.setAttribute('aria-selected', String(safeView === 'memory'));
+      requestAnimationFrame(() => {
+        if (safeView === 'memory') {
+          const previous = current > 0 ? steps[current - 1].state : { globals: {}, local: null, heap: {}, output: [] };
+          drawArrows(getCurrentArrows(steps[current].state, previous));
+        } else {
+          if (steps[current].line) revealActiveCodeLine(steps[current].line, false);
+        }
+      });
+    }
+    $('showCodeView').addEventListener('click', () => setVisualView('code'));
+    $('showMemoryView').addEventListener('click', () => setVisualView('memory'));
+
 
     const codeEl = $('code');
     const globalNodes = $('globalNodes');
@@ -1934,6 +2112,8 @@ body.has-voice-dock .lesson-memory { top:auto !important; }
       $('stepRange').value = String(current);
       $('stepLabel').textContent = `Шаг ${current + 1} из ${steps.length}`;
       $('stepPercent').textContent = `${Math.round((current / (steps.length - 1)) * 100)}%`;
+      const visualViewStatus = $('visualViewStatus');
+      if (visualViewStatus) visualViewStatus.textContent = `Шаг ${current + 1} / ${steps.length}`;
       document.querySelectorAll('.code-line').forEach(line => line.classList.remove('active'));
       if (step.line) {
         $(`line-${step.line}`).classList.add('active');

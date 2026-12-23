@@ -93,7 +93,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 453.5
+    "width": 453.5,
+    "collapsed": true
   },
   "right": {
     "id": "dadf2f586d27a670",
@@ -109,7 +110,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "notes/02_Python_Theory/Теория — Преобразование типов (Type Conversion).md",
+                "file": "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python_memory_lab.html",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -128,6 +129,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python_memory_lab.html",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },

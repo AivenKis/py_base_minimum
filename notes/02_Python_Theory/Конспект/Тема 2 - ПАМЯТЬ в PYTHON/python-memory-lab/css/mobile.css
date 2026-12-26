@@ -39,3 +39,9 @@
  body .app .lesson-layout>.lesson-main>.console-card{order:4!important}
 }
 @media (orientation:landscape) and (max-height:600px){body .app .lesson-visuals .memory-column .nodes{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* кнопки шагов всегда на экране */
+@media (max-width:900px), (orientation:landscape) and (max-height:600px){
+ html,body{overflow-x:visible!important;overflow-y:visible!important;overflow-x:clip!important}
+ body .app{overflow:visible!important}
+ body .app .player-dock{position:sticky!important;top:0!important;z-index:2000!important}
+}

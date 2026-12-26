@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <title>Python Memory Lab — Джей Питерс</title>
+  <link rel="stylesheet" href="css/style-1.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f2740">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+  <main class="app">
+    <header class="topline">
+      <div class="brand"><span class="brand-mark">{ }</span><span>Interactive learning / Python</span></div>
+      <div class="top-actions">
+        <div class="status"><span class="status-dot"></span> Учебная симуляция памяти</div>
+        <button class="theme-btn" id="themeBtn" type="button" title="Переключить тему" aria-label="Переключить тему">☼</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Python Memory Lab · 01</div>
+        <h1>Что происходит<br>в <span class="accent">памяти Python?</span></h1>
+        <p class="hero-copy">Разберём на живой схеме, почему изменение списка внутри функции видно снаружи, а перепривязка локальной переменной — нет. Запускай шаги и наблюдай, как меняются ссылки и объекты.</p>
+      </div>
+      <div class="hero-side">
+        <div class="topic-pills">
+          <span class="topic-pill cyan">● Мутация</span>
+          <span class="topic-pill violet">● Объекты и ссылки</span>
+          <span class="topic-pill">● Область видимости</span>
+        </div>
+        <div class="hero-tools">
+          <button class="feature-btn" id="openQuizBtn" type="button">✧ Проверить знания · Викторина</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="lesson-layout" id="lessonLayout">
+      <div class="lesson-main">
+      <section class="panel code-panel">
+        <div class="panel-head">
+          <div class="panel-title"><span class="section-no">01</span> Выполнение кода</div>
+          <span class="panel-note">main.py</span>
+        </div>
+        <div class="code-area">
+          <div class="code-top"><span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span><span class="file-name">memory_example.py</span></div>
+          <div class="code" id="code" aria-label="Исходный код Python"></div>
+          <div class="code-hint"><span class="hint-icon">✦</span><span>Текущая строка подсвечивается автоматически. Листай шаги, чтобы увидеть, как её выполнение отражается на схеме памяти.</span></div>
+        </div>
+      </section>
+
+      
+    </section>
+
+    <section class="control-panel" id="stepControlPanel" aria-label="Управление шагами">
+      <div class="control-buttons">
+        <button class="control-btn" id="restartBtn" type="button" title="Сначала" aria-label="Сначала">↺</button>
+        <button class="control-btn" id="prevBtn" type="button" title="Назад" aria-label="Назад">←</button>
+        <button class="control-btn primary" id="playBtn" type="button">▶ Играть</button>
+        <button class="control-btn" id="nextBtn" type="button" title="Вперёд" aria-label="Вперёд">→</button>
+      </div>
+      <div class="timeline">
+        <div class="timeline-top"><span id="stepLabel">Шаг 1 из 16</span><strong id="stepPercent">0%</strong></div>
+        <input type="range" id="stepRange" min="0" max="15" value="0" step="1" aria-label="Выбрать шаг выполнения">
+      </div>
+      <div class="settings"><label for="speedSelect">Скорость</label><select id="speedSelect"><option value="5200">0.75× · медленно</option><option value="3800" selected>1× · обычно</option><option value="2300">1.5× · быстро</option><option value="1200">2× · очень быстро</option></select></div>
+      <div class="voice-quick-actions" id="voiceQuickActions" aria-label="Быстрое управление озвучкой">
+        <button class="voice-action primary" id="quickSpeakStepBtn" type="button" title="Озвучить текущий шаг">🔊 Шаг</button>
+        <button class="voice-action" id="quickStopVoiceBtn" type="button" title="Остановить озвучку">■ Стоп</button>
+      </div>
+    </section>
+
+    <section class="explanation" aria-live="polite">
+      <article class="explain-main">
+        <div class="step-kicker" id="stepKicker">Этап 01 · Подготовка</div>
+        <h2 id="stepTitle">Программа ещё не запущена</h2>
+        <p id="stepDescription">Слева будет подсвечиваться выполняемая строка кода, справа — появляться имена и объекты. Начнём с определения функций, а затем создадим два списка.</p>
+        <div class="takeaway"><span class="takeaway-icon">✧</span><span id="stepTakeaway">Главная идея: имя переменной — это не сам объект, а ссылка на него.</span></div>
+      </article>
+      <aside class="explain-side">
+        <div class="side-label">На что смотреть</div>
+        <div class="side-value" id="focusValue">Имена → объекты</div>
+        <div class="side-detail" id="focusDetail">Следи за стрелками: они показывают, на какой объект ссылается каждое имя.</div>
+      </aside>
+    </section>
+
+    <section class="mentor-panel" id="mentorPanel" aria-label="Советы Джея Питерса">
+      <div class="mentor-visual">
+        <div class="mentor-orbit orbit-one"></div>
+        <div class="mentor-orbit orbit-two"></div>
+        <svg class="mentor-avatar" id="mentorAvatar" viewBox="0 0 960 1280" role="img" aria-label="Джей Питерс — наставник по Python"><g class="m-jay"><defs><image id="ph-jay" href="assets/image-1.webp" width="960" height="1280"/><filter id="bl-jay"><feGaussianBlur stdDeviation="10"/></filter><mask id="mk-jay" maskUnits="userSpaceOnUse" x="0" y="0" width="960" height="1280"><polygon points="347,729 480,782 560,800 603,836 578,871 507,885 489,916 400,942 382,880 418,818" fill="#fff" filter="url(#bl-jay)"/></mask></defs><use href="#ph-jay"/><g class="m-hand"><use href="#ph-jay" mask="url(#mk-jay)"/></g></g><g class="m-helena"><defs><image id="ph-helena" href="assets/image-2.webp" width="960" height="1280"/><filter id="bl-helena"><feGaussianBlur stdDeviation="10"/></filter><mask id="mk-helena" maskUnits="userSpaceOnUse" x="0" y="0" width="960" height="1280"><polygon points="263,773 306,775 377,885 444,939 480,1022 409,1013 329,1035 231,999 222,951 284,898 334,880" fill="#fff" filter="url(#bl-helena)"/></mask></defs><use href="#ph-helena"/><g class="m-hand"><use href="#ph-helena" mask="url(#mk-helena)"/></g></g></svg>
+        <div class="m-wave" aria-hidden="true"><i style="animation-delay:-0s"></i><i style="animation-delay:-0.5s"></i><i style="animation-delay:-0.2s"></i><i style="animation-delay:-0.7s"></i><i style="animation-delay:-0.35s"></i><i style="animation-delay:-0.6s"></i><i style="animation-delay:-0.1s"></i><i style="animation-delay:-0.45s"></i><i style="animation-delay:-0.25s"></i></div><div class="mentor-caption"><span class="mentor-online-dot"></span> ДЖЕЙ ПИТЕРС · НАСТАВНИК</div>
+      </div>
+      <div class="mentor-message-wrap">
+        <div class="mentor-message-head"><span class="mentor-spark">✦</span><span id="mentorReactionTitle">Совет от Джея Питерса</span><span class="m-pick" role="group" aria-label="Выбор наставника"><button type="button" data-m="jay">Джей</button><button type="button" data-m="helena">Хелена</button></span><span class="mentor-step-tag" id="mentorStepTag">Шаг 1</span></div>
+        <p class="mentor-message" id="mentorMessage">Привет! Меня зовут Джей Питерс. Давай разберёмся, как Python связывает имена с объектами. Нажми «Играть» — и будем двигаться вместе.</p>
+        <div class="mentor-footnote"><span>🤖</span> Подсказки меняются вместе с выполнением кода</div>
+      </div>
+      <div class="mentor-bubble-decoration" aria-hidden="true"><span>Py</span><span>{ }</span><span>↗</span></div>
+    </section>
+
+
+
+    <section class="voice-panel" aria-label="Озвучка Джея Питерса">
+      <div class="voice-top">
+        <div>
+          <div class="voice-title"><span class="voice-title-icon">♫</span> Джей Питерс может озвучивать урок</div>
+          <div class="voice-description">Голос синтезируется браузером — аудиофайлы и регистрация не нужны.</div>
+        </div>
+      </div>
+      <div class="voice-controls">
+        <label class="voice-toggle" for="autoSpeakSteps"><input id="autoSpeakSteps" type="checkbox"><span>Озвучивать шаги и комментарии Джея Питерса</span></label>
+        <select class="voice-control-select" id="voiceSelect" aria-label="Голос озвучки"><option value="">Автоматический русский голос</option></select>
+        <select class="voice-control-select" id="voiceRate" aria-label="Скорость речи">
+          <option value="0.82">Медленно</option><option value="0.95" selected>Обычно</option><option value="1.08">Быстрее</option>
+        </select>
+        <button class="voice-action primary" id="speakStepBtn" type="button">🔊 Озвучить шаг</button>
+        <button class="voice-action" id="stopVoiceBtn" type="button">■ Стоп</button>
+      </div>
+      <div class="voice-status" id="voiceStatus" role="status" aria-live="polite">Выбери голос и нажми «Озвучить шаг». Для автоматического режима включи переключатель.</div>
+    </section>
+
+    <section class="quiz-section" id="quizSection" aria-label="Викторина по Python" hidden>
+      <div class="quiz-heading">
+        <div>
+          <div class="quiz-eyebrow">JAY PETERS · ПРОВЕРКА ЗНАНИЙ</div>
+          <h2>Проверим, как ты понял работу памяти?</h2>
+          <p class="quiz-subtitle">8 вопросов по этому примеру. Выбирай ответ — Джей Питерс объяснит, почему он верный или нет.</p>
+        </div>
+        <button class="quiz-close" id="closeQuizBtn" type="button" aria-label="Закрыть викторину">×</button>
+      </div>
+      <div class="quiz-progress-wrap" id="quizProgressWrap">
+        <span class="quiz-progress-label" id="quizProgressLabel">Вопрос 1 / 8</span>
+        <div class="quiz-progress"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+        <span class="quiz-progress-label" id="quizProgressPercent">0%</span>
+      </div>
+      <div class="quiz-question-card" id="quizQuestionCard">
+        <div class="quiz-question-meta"><span id="quizQuestionNumber">ВОПРОС 01</span><span>один правильный ответ</span></div>
+        <h3 class="quiz-question" id="quizQuestion">Как изменится first_list после вызова add_element(first_list)?</h3>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback" hidden aria-live="polite"></div>
+        <div class="quiz-footer">
+          <span class="quiz-score-hint" id="quizScoreHint">Правильных ответов: 0</span>
+          <button class="quiz-next" id="quizNextBtn" type="button" disabled>Следующий вопрос →</button>
+        </div>
+      </div>
+      <div class="quiz-result" id="quizResult" hidden></div>
+    </section>
+
+    <section class="bottom-grid" aria-label="Ключевые понятия">
+      <article class="concept-card">
+        <div class="concept-top"><span class="concept-icon mutation">↗</span><h3>Мутация объекта</h3></div>
+        <p><code>items.append("Python")</code> меняет уже существующий список. Все имена, которые ссылаются на него, увидят обновлённое содержимое.</p>
+      </article>
+      <article class="concept-card">
+        <div class="concept-top"><span class="concept-icon rebind">⇄</span><h3>Перепривязка имени</h3></div>
+        <p><code>items = [...]</code> создаёт новый список и направляет локальное имя <code>items</code> на него. Имя <code>second_list</code> остаётся на старом объекте.</p>
+      </article>
+      <article class="concept-card">
+        <div class="concept-top"><span class="concept-icon output">✓</span><h3>Возврат результата</h3></div>
+        <p><code>return items</code> возвращает ссылку на новый объект. После этого имя <code>result</code> сохраняет эту ссылку за пределами функции.</p>
+      </article>
+    </section>
+    <p class="footer-note"><strong>Важно:</strong> это учебная модель. CPython использует более сложные внутренние структуры; условные ID и счётчики здесь нужны, чтобы наглядно объяснить принцип ссылок.</p>
+      </div>
+      <aside class="lesson-memory" aria-label="Закреплённая схема памяти">
+        <section class="panel memory-panel">
+        <div class="panel-head">
+          <div class="panel-title"><span class="section-no">02</span> Карта памяти</div>
+          <span class="panel-note">схема объектов и ссылок</span>
+        </div>
+        <div class="memory-legend">
+          <span class="legend-item"><i class="legend-swatch name"></i>Имена</span>
+          <span class="legend-item"><i class="legend-swatch object"></i>Объекты</span>
+          <span class="legend-item"><i class="legend-swatch local"></i>Локальная область</span>
+        </div>
+        <div class="memory-scroll" id="memoryScroll">
+          <div class="memory-canvas" id="memoryCanvas">
+            <div class="memory-grid">
+              <div class="memory-column">
+                <div class="column-title"><span class="tiny-icon">⌗</span> Имена программы</div>
+                <div class="nodes" id="globalNodes"></div>
+              </div>
+              <div class="memory-column">
+                <div class="column-title"><span class="tiny-icon">▦</span> Куча · heap</div>
+                <div class="nodes" id="heapNodes"></div>
+              </div>
+              <div class="memory-column">
+                <div class="column-title"><span class="tiny-icon">▤</span> Стек · frame</div>
+                <div class="local-frame ghost" id="localFrame">
+                  <div class="frame-head"><span id="frameTitle">Вызова нет</span><span class="frame-status" id="frameStatus">inactive</span></div>
+                  <div class="local-name ghost" id="localItems">items</div>
+                  <div class="frame-caption" id="frameCaption">локальная переменная функции</div>
+                </div>
+              </div>
+            </div>
+            <svg class="arrow-layer" id="arrowLayer" aria-hidden="true">
+              <defs>
+                <marker id="arrowCyan" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#62e5d0"></path></marker>
+                <marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ffbd72"></path></marker>
+              </defs>
+              <g id="arrowPaths"></g>
+            </svg>
+          </div>
+        </div>
+        <div class="memory-foot"><span>Подпись <strong>ссылок в схеме</strong> показывает, сколько имён сейчас ведут к объекту.</span><span>ID объектов условные, не реальные адреса памяти.</span></div>
+      </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="js/script-1.js"></script>
+<script src="js/script-2.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

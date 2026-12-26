@@ -45,3 +45,7 @@
  body .app{overflow:visible!important}
  body .app .player-dock{position:sticky!important;top:0!important;z-index:2000!important}
 }
+/* телефон: код целиком, без внутренней прокрутки */
+@media (max-width:900px), (orientation:landscape) and (max-height:600px){
+ body .app .lesson-visuals .code-panel,body .app .lesson-visuals .code-area,body .app .lesson-visuals .code-area .code{height:auto!important;max-height:none!important;min-height:0!important;flex:none!important;overflow-y:visible!important}
+}

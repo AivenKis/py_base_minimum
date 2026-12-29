@@ -695,5 +695,27 @@
    "answer": 3,
    "explanation": "Возвращённая из replace_element() ссылка присваивается переменной result. Поэтому result связан с новым списком [\"Selenium\", \"Pytest\", \"QA\"]."
   }
+ ],
+ "exercises": [
+  {
+   "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)",
+   "output": "[1, 2, 3]",
+   "explanation": "b = a не копирует список. append изменил единственный объект, поэтому a видит тройку."
+  },
+  {
+   "code": "a = [1, 2]\nb = a\nb = [9]\nprint(a, b)",
+   "output": "[1, 2] [9]",
+   "explanation": "b = [9] перепривязывает только b. Старый список не менялся."
+  },
+  {
+   "code": "def add(x):\n    x.append(\"b\")\n    x = [\"c\"]\n\ndata = [\"a\"]\nadd(data)\nprint(data)",
+   "output": "['a', 'b']",
+   "explanation": "append изменил общий список. Затем локальное имя x перешло на новый список, data это не затронуло."
+  },
+  {
+   "code": "def reset(x):\n    x = []\n\nnums = [1]\nprint(reset(nums), nums)",
+   "output": "None [1]",
+   "explanation": "Присваивание внутри функции не меняет nums. Без return функция возвращает None."
+  }
  ]
 }

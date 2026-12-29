@@ -1,0 +1,8 @@
+.exercises{padding:16px;border:1px solid #3776ab;border-radius:16px;margin-top:16px}
+.exercises h2{margin:0 0 4px}
+.exercise{margin-top:16px}
+.exercise pre{padding:10px;border-radius:10px;background:#14213d;color:#eef2ff;overflow-x:auto;font-size:14px}
+.exercise input{font:16px monospace;padding:8px;width:min(100%,320px);box-sizing:border-box;margin:0 8px 6px 0;border-radius:8px;border:1px solid #3776ab;background:transparent;color:inherit}
+.exercise button{font:inherit;padding:8px 16px;border-radius:99px;border:0;background:#ffd43b;color:#17324f;cursor:pointer}
+.exercise[data-result=ok] p{border-left:4px solid #2eae6e;padding-left:8px}
+.exercise[data-result=no] p{border-left:4px solid #e0762f;padding-left:8px}

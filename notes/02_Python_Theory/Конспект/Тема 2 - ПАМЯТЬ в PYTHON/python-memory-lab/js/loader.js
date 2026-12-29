@@ -16,7 +16,7 @@
       const [title, html] = (window.LESSON.cards || [])[i] || [];
       if (title) { card.querySelector('h3').textContent = title; card.querySelector('p').innerHTML = html; }
     });
-    for (const src of [`js/views/${window.LESSON.type || 'memory'}.js`, 'js/script-1.js', 'js/script-2.js', 'js/poses.js']) {
+    for (const src of [`js/views/${window.LESSON.type || 'memory'}.js`, 'js/script-1.js', 'js/script-2.js', 'js/poses.js', 'js/exercises.js']) {
       const s = document.createElement('script'); s.src = src; s.async = false; document.body.append(s);
     }
   } catch (e) {

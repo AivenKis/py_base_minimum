@@ -58,7 +58,7 @@
       out = out.replace(/("[^"]*")/g, '<span class="str">$1</span>');
       out = out.replace(/\b(def|return)\b/g, '<span class="kw">$1</span>');
       out = out.replace(/\b(append|print)\b/g, '<span class="fn">$1</span>');
-      out = out.replace(new RegExp(`\\b(${window.LESSON.vars || 'first_list|second_list|result|items'})\\b`, 'g'), '<span class="var">$1</span>');
+      out = out.replace(/\b(first_list|second_list|result|items)\b/g, '<span class="var">$1</span>');
       return out || '&nbsp;';
     }
     codeEl.innerHTML = CODE.map((line, index) => `<div class="code-line" id="line-${index + 1}"><span class="line-no">${String(index + 1).padStart(2, '0')}</span><span>${highlight(line)}</span></div>`).join('');
@@ -117,9 +117,6 @@
         if (Array.isArray(value)) {
           const oldLength = Array.isArray(oldValue) ? oldValue.length : 0;
           node.innerHTML = `<div class="object-top"><span>${OBJECT_IDS[id]}</span><span class="object-tag">list · mutable</span></div><div class="object-items">${value.map((item, index) => `<span class="item-chip${index >= oldLength && oldValue ? ' new' : ''}">'${escapeHTML(item)}'</span>`).join('')}</div><div class="ref-count">ссылок в схеме: ${refs}</div>`;
-        } else if (value.type) {
-          const shown = value.type === 'str' ? `'${value.value}'` : `(${value.value.join(', ')})`;
-          node.innerHTML = `<div class="object-top"><span>${OBJECT_IDS[id]}</span><span class="object-tag">${value.type} · immutable</span></div><div class="object-items"><span class="item-chip">${escapeHTML(shown)}</span></div><div class="ref-count">ссылок в схеме: ${refs}</div>`;
         } else {
           node.innerHTML = `<div class="object-top"><span>${OBJECT_IDS[id]}</span><span class="object-tag">function</span></div><div class="object-items"><span class="item-chip">${escapeHTML(value.name)}()</span></div><div class="ref-count">ссылок в схеме: ${refs}</div>`;
         }
@@ -144,8 +141,9 @@
       let focusGlobalName = null;
       let focusFrame = false;
 
-      const name = (window.LESSON.lineFocus || { 15: 'first_list', 16: 'second_list', 17: 'result' })[sourceLine];
-      if (name) { focusGlobalName = name; focusObjectId = snapshot.globals[name] || null; }
+      if (sourceLine === 15) { focusGlobalName = 'first_list'; focusObjectId = snapshot.globals.first_list || null; }
+      else if (sourceLine === 16) { focusGlobalName = 'second_list'; focusObjectId = snapshot.globals.second_list || null; }
+      else if (sourceLine === 17) { focusGlobalName = 'result'; focusObjectId = snapshot.globals.result || null; }
       else if (localChanged) {
         focusObjectId = snapshot.local.target;
         focusFrame = true;

@@ -11,10 +11,17 @@
             "id": "ee291c10700932a4",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "notes/02_Python_Theory/Конспект/Тема 3 -  Shallow Copy и Deep Copy/Тема 3 -  Shallow Copy и Deep Copy.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
               "icon": "lucide-file",
-              "title": "Новая вкладка"
+              "title": "Тема 3 -  Shallow Copy и Deep Copy"
             }
           }
         ]
@@ -199,21 +206,24 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "457a31071ced273f",
+  "active": "ee291c10700932a4",
   "lastOpenFiles": [
+    "notes/02_Python_Theory/Lessons/lesson_1.py",
+    "notes/02_Python_Theory/Конспект/Тема 3 -  Shallow Copy и Deep Copy/Тема 3 -  Shallow Copy и Deep Copy.md",
+    "notes/02_Python_Theory/Конспект/Тема 3 -  Shallow Copy и Deep Copy",
+    "notes/02_Python_Theory/Lessons/lesson_2.py",
+    "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python-memory-lab/index.html",
+    "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/Тема 2 — Как устроена память в Python.md",
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python_memory_lab_updated.html",
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python_memory_lab_updated.html.crdownload",
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python_memory_lab.html.crdownload",
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/Память Python_ мутация и перепривязка.html",
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/Память Python_ мутация и перепривязка.html.crdownload",
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python_memory_lab.html",
-    "notes/02_Python_Theory/Конспект/Тема 1 — ТИПЫ ДАННЫХ в PYTHON/Тема 1 — Типы данных в Python - изменяемые и неизменяемые объекты, ссылки в памяти названия.md",
-    "notes/02_Python_Theory/Конспект/Тема 1 — ТИПЫ ДАННЫХ в PYTHON",
+    "notes/02_Python_Theory/Конспект/Тема 1 - ТИПЫ ДАННЫХ в PYTHON/Тема 1 — Типы данных в Python - изменяемые и неизменяемые объекты, ссылки в памяти названия.md",
+    "notes/02_Python_Theory/Конспект/Тема 1 - ТИПЫ ДАННЫХ в PYTHON",
     "notes/02_Python_Theory/Конспект/План обучения.md",
-    "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON",
     "notes/02_Python_Theory/Конспект/ПАМЯТЬ.md",
-    "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/Тема 2 — Как устроена память в Python.md",
-    "notes/02_Python_Theory/Lessons/lesson_1.py",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/1. Введение.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/6. Pytest - monkeypatch, как обмануть input().md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/5.1 Pytest - параметризация в тестах.md",
@@ -237,15 +247,12 @@
     "notes/02_Python_Theory/05 - Почему True — это bool, а не int.md",
     "notes/02_Python_Theory/03 - Зачем мы вызываем функцию через name = greet_user(...).md",
     "notes/01_Python_Basics/qa.png",
-    "notes/02_Python_Theory/Конспект/Как_устроена_память_в_Python.py",
-    "notes/02_Python_Theory/Конспект/Как_устроена_память_в_Python.py~",
     "notes/02_Python_Theory/Конспект/img.png",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/4. Pytest.md",
     "Вложения/6. Pytest - monkeypatch, как обмануть input().png",
     "Вложения/5.1 Pytest - параметризация в тестах.png",
     "Вложения/Pytest - программа курса.png",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/2. Организация файлов в проекте.md",
-    "notes/05_Tools_for_testing_automation_on_Python/Pytest/2.3. Разбор conftest.py построчно.md",
     "Вложения/03 - Зачем мы вызываем функцию через name = greet_user(...).png"
   ]
 }

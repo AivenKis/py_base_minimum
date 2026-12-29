@@ -11,10 +11,9 @@ def add_element(items):
 def replace_element(items):
 
 # создаётся новый объект, теперь локальное имя items связано с ним (перепривязка)
-    items = ["Selenium", "Pytest"]
+    items = ["Selenium", "Pytest", "QA"]
 
 # снова изменяем объект внутри памяти
-    items.append("QA")
 
 # вернули результат ИЗ функции и теперь объект  в памяти: ["Selenium", "Pytest", "QA"]
     return items
@@ -32,15 +31,30 @@ result = replace_element(second_list)
 
 
 # выводим содержимое объекта на который ссылается first_list ['Java', 'Python']
-print(first_list) #  ['Java', 'Python']
+print(first_list)                       #  ['Java', 'Python']
 
 # выводим содержимое объекта на который ссылается second_list ['JavaScript']
-print(second_list) # ['JavaScript']
+print(second_list)                      # ['JavaScript']
 
 # выводим содержимое объекта на который ссылается result
-print(result) # ['Selenium', 'Pytest', 'QA']
+print(result)                           # ['Selenium', 'Pytest', 'QA']
 
 
+def process_data(items):
+    items.append(100)
 
+    items = [500, 600]
+
+    items.append(700)
+
+    return items
+
+
+my_numbers = [10, 20, 30]
+
+result = process_data(my_numbers)
+
+print(my_numbers)
+print(result)
 
 

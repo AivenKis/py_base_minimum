@@ -11,12 +11,10 @@
             "id": "d47118654515171c",
             "type": "leaf",
             "state": {
-              "type": "html-page-viewer",
-              "state": {
-                "file": "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python_memory_lab.html"
-              },
-              "icon": "file-code-2",
-              "title": "python_memory_lab"
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "Новая вкладка"
             }
           },
           {

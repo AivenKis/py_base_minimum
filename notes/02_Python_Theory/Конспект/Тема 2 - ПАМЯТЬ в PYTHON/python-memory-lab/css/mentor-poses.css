@@ -1,1 +1,4 @@
 .mentor-panel img.mentor-avatar{aspect-ratio:1/1!important;height:auto!important;object-fit:cover;border-radius:14px}
+.back-topics{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;border:1px solid #3776ab;color:inherit;text-decoration:none;text-transform:none;letter-spacing:0;font-size:13px;font-weight:700}
+.back-topics:hover,.back-topics:focus-visible{background:#ffd43b;border-color:#ffd43b;color:#17324f}
+body.light .mentor-panel img.mentor-avatar{border:4px solid #fff;box-shadow:0 0 0 1px #9db8d8,0 8px 20px #17324f33}

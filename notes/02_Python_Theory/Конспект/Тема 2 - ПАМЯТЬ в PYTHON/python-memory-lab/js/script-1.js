@@ -78,7 +78,7 @@
         revealActiveCodeLine(step.line, true);
       }
       const activeMemoryNode = renderObjects(step.state, previous, step.line);
-      $('stepKicker').textContent = `Этап ${String(current + 1).padStart(2, '0')} · ${current < 3 ? 'Подготовка' : current < 8 ? 'Мутация' : current < 13 ? 'Перепривязка' : 'Проверка результата'}`;
+      $('stepKicker').textContent = `Этап ${String(current + 1).padStart(2, '0')} · ${steps[current].stage || (current < 3 ? 'Подготовка' : current < 8 ? 'Мутация' : current < 13 ? 'Перепривязка' : 'Проверка результата')}`;
       $('stepTitle').textContent = step.title;
       $('stepDescription').textContent = step.description;
       $('stepTakeaway').textContent = step.takeaway;

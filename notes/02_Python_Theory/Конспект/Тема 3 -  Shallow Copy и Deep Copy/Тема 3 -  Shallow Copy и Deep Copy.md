@@ -87,24 +87,41 @@ original = [
 У нас есть один внешний список, внутри которого находятся два других списка.
 
 Получается своеобразная матрёшка.
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
 
-**Внешний список — original**
+  <div style="font-size: 16px; font-weight: 600; color: #111827; margin-bottom: 14px;">
+    Внешний список &mdash; original
+  </div>
 
-ВЛОЖЕННЫЙ СПИСОК № 1
+  <div style="border: 1px solid #60a5fa; border-radius: 12px; padding: 14px 16px;">
 
-`["QA", "DevOps"]`
+    <div style="font-size: 12px; font-weight: 500; color: #475569; letter-spacing: 0.03em; margin-bottom: 8px;">
+      ВЛОЖЕННЫЙ СПИСОК № 1
+    </div>
+    <div style="background-color: #e8effc; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;">
+      <span style="display: inline-block; background-color: rgba(255,255,255,0.55); color: #1e293b; padding: 3px 8px; border-radius: 5px; font-family: monospace; font-size: 14px;">
+        ["QA", "DevOps"]
+      </span>
+    </div>
 
-ВЛОЖЕННЫЙ СПИСОК № 2
+    <div style="font-size: 12px; font-weight: 500; color: #475569; letter-spacing: 0.03em; margin-bottom: 8px;">
+      ВЛОЖЕННЫЙ СПИСОК № 2
+    </div>
+    <div style="background-color: #e5f5f2; border-radius: 10px; padding: 12px 14px;">
+      <span style="display: inline-block; background-color: rgba(255,255,255,0.55); color: #1e293b; padding: 3px 8px; border-radius: 5px; font-family: monospace; font-size: 14px;">
+        ["Python", "Selenium"]
+      </span>
+    </div>
 
-`["Python", "Selenium"]`
+  </div>
 
-Один список хранит ссылки на два других списка.
+</div>
 
 Теперь наша задача — скопировать `original`.
 
 Делаем это с помощью метода `.copy()`:
 
-```
+```python
 shallow_copy = original.copy()
 ```
 
@@ -114,36 +131,61 @@ Python создал **новый внешний список**, но вложе�
 
 Вот здесь и находится вся суть Shallow Copy!
 
-## **Shallow Copy — поверхностная копия**
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
 
-Исходный список
+  <div style="font-size: 16px; font-weight: 600; color: #111827; margin-bottom: 12px;">
+    Shallow Copy &mdash; поверхностная копия
+  </div>
 
-**original**
+  <div style="margin-bottom: 8px;">
+    <span style="display: inline-block; background-color: #dbeafe; color: #1d4ed8; padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 500;">
+      Исходный список
+    </span>
+  </div>
 
-Внешний объект № 1
-Вложенный объект № 1
-Вложенный объект № 2
-Поверхностная копия
+  <div style="border: 1px solid #60a5fa; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <span style="font-family: monospace; font-size: 15px; font-weight: 600; color: #111827;">original</span>
+      <span style="font-size: 13px; color: #475569;">Внешний объект № 1</span>
+    </div>
+    <div style="background-color: #e8effc; border-radius: 8px; padding: 11px 14px; font-size: 14px; color: #1e293b; margin-bottom: 8px;">
+      Вложенный объект № 1
+    </div>
+    <div style="background-color: #e5f5f2; border-radius: 8px; padding: 11px 14px; font-size: 14px; color: #1e293b;">
+      Вложенный объект № 2
+    </div>
+  </div>
 
-**shallow****_****copy**
+  <div style="margin-bottom: 8px;">
+    <span style="display: inline-block; background-color: #dcfce7; color: #15803d; padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 500;">
+      Поверхностная копия
+    </span>
+  </div>
 
-Новый внешний объект № 2
-Тот же вложенный объект № 1
-Тот же вложенный объект № 2
-Внешние списки разные, вложенные объекты общие
+  <div style="border: 1px solid #34d399; border-radius: 12px; padding: 14px 16px; margin-bottom: 14px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <span style="font-family: monospace; font-size: 15px; font-weight: 600; color: #111827;">shallow_copy</span>
+      <span style="font-size: 13px; color: #475569;">Новый внешний объект № 2</span>
+    </div>
+    <div style="background-color: #e8effc; border-radius: 8px; padding: 11px 14px; font-size: 14px; color: #1e293b; margin-bottom: 8px;">
+      Тот же вложенный объект № 1
+    </div>
+    <div style="background-color: #e5f5f2; border-radius: 8px; padding: 11px 14px; font-size: 14px; color: #1e293b;">
+      Тот же вложенный объект № 2
+    </div>
+  </div>
 
-Обрати внимание:
+  <div>
+    <span style="display: inline-block; background-color: #fde8dc; color: #c2410c; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 500;">
+      Внешние списки разные, вложенные объекты общие
+    </span>
+  </div>
 
-- `original` — самостоятельный внешний список.
-    
-- `shallow_copy` — другой самостоятельный внешний список.
-    
-- Вложенные списки в обоих случаях одни и те же.
-    
+</div>
 
 ### **Проверим это кодом**
 
-```
+```python
 original = [
     ["QA", "DevOps"],
     ["Python", "Selenium"]
@@ -157,7 +199,7 @@ print(original[0] is shallow_copy[0])
 
 Результат:
 
-```
+```python
 False
 True
 ```
@@ -177,7 +219,7 @@ True
 
 Представим, что мы изменяем вложенный список через копию:
 
-```
+```python
 original = [
     ["QA", "DevOps"],
     ["Python", "Selenium"]
@@ -193,7 +235,7 @@ print(shallow_copy)
 
 Что мы сделали?
 
-```
+```python
 shallow_copy[0].append("Pytest")
 ```
 
@@ -203,7 +245,7 @@ shallow_copy[0].append("Pytest")
 
 Поэтому результат:
 
-```
+```python
 [['QA', 'DevOps', 'Pytest'], ['Python', 'Selenium']]
 
 [['QA', 'DevOps', 'Pytest'], ['Python', 'Selenium']]
@@ -220,23 +262,20 @@ shallow_copy[0].append("Pytest")
 То есть:
 
 - создать новый внешний список;
-    
 - создать новые вложенные списки;
-    
 - не использовать общие вложенные изменяемые объекты.
-    
 
 Для этого Python предоставляет модуль `copy` и функцию `deepcopy()`.
 
 Сначала импортируем модуль:
 
-```
+```python
 import copy
 ```
 
 Теперь создадим глубокую копию:
 
-```
+```python
 deep_copy = copy.deepcopy(original)
 ```
 
@@ -244,26 +283,67 @@ deep_copy = copy.deepcopy(original)
 
 Python создаст независимую копию структуры объектов, включая вложенные списки.
 
-## **Deep Copy — глубокая копия**
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
 
-Original
+  <div style="font-size: 16px; font-weight: 600; color: #111827; margin-bottom: 12px;">
+    Deep Copy &mdash; глубокая копия
+  </div>
 
-**Внешний список № 1**
+  <div style="margin-bottom: 8px;">
+    <span style="display: inline-block; background-color: #dbeafe; color: #1d4ed8; padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 500;">
+      Original
+    </span>
+  </div>
 
-Вложенный список № 1
-Вложенный список № 2
-deepcopy()
-Deep Copy
+  <div style="border: 1px solid #60a5fa; border-radius: 12px; padding: 14px 16px;">
+    <div style="font-size: 15px; font-weight: 600; color: #111827; margin-bottom: 12px;">
+      Внешний список № 1
+    </div>
+    <div style="background-color: #e8effc; border-radius: 8px; padding: 11px 14px; font-size: 14px; color: #1e293b; margin-bottom: 8px;">
+      Вложенный список № 1
+    </div>
+    <div style="background-color: #e5f5f2; border-radius: 8px; padding: 11px 14px; font-size: 14px; color: #1e293b;">
+      Вложенный список № 2
+    </div>
+  </div>
 
-**Новый внешний список № 2**
+  <div style="text-align: center; padding: 12px 0 4px 0;">
+    <div style="color: #047857; font-size: 16px; font-weight: 700; margin-bottom: 6px;">&darr;</div>
+    <span style="display: inline-block; background-color: #dcfce7; color: #047857; padding: 3px 12px; border-radius: 999px; font-family: monospace; font-size: 13px; font-weight: 500;">
+      deepcopy()
+    </span>
+  </div>
 
-Новый вложенный список № 1
-Новый вложенный список № 2
-Вложенные изменяемые объекты независимы
+  <div style="margin-bottom: 8px;">
+    <span style="display: inline-block; background-color: #dcfce7; color: #15803d; padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 500;">
+      Deep Copy
+    </span>
+  </div>
+
+  <div style="border: 1px solid #34d399; border-radius: 12px; padding: 14px 16px; margin-bottom: 14px;">
+    <div style="font-size: 15px; font-weight: 600; color: #111827; margin-bottom: 12px;">
+      Новый внешний список № 2
+    </div>
+    <div style="background-color: #e8effc; border-radius: 8px; padding: 11px 14px; font-size: 14px; color: #1e293b; margin-bottom: 8px;">
+      Новый вложенный список № 1
+    </div>
+    <div style="background-color: #e5f5f2; border-radius: 8px; padding: 11px 14px; font-size: 14px; color: #1e293b;">
+      Новый вложенный список № 2
+    </div>
+  </div>
+
+  <div>
+    <span style="display: inline-block; background-color: #dcfce7; color: #15803d; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 500;">
+      Вложенные изменяемые объекты независимы
+    </span>
+  </div>
+
+</div>
+
 
 Теперь попробуем изменить копию:
 
-```
+```python
 import copy
 
 original = [
@@ -281,7 +361,7 @@ print(deep_copy)
 
 Результат:
 
-```
+```python
 [['QA', 'DevOps'], ['Python', 'Selenium']]
 
 [['QA', 'DevOps', 'Pytest'], ['Python', 'Selenium']]

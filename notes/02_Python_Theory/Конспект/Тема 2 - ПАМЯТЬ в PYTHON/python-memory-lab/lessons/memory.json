@@ -1,0 +1,698 @@
+{
+ "CODE": [
+  "def add_element(items):",
+  "    items.append(\"Python\")",
+  "",
+  "def replace_element(items):",
+  "    items = [\"Selenium\", \"Pytest\"]",
+  "    items.append(\"QA\")",
+  "    return items",
+  "",
+  "first_list = [\"Java\"]",
+  "second_list = [\"JavaScript\"]",
+  "",
+  "add_element(first_list)",
+  "result = replace_element(second_list)",
+  "",
+  "print(first_list)",
+  "print(second_list)",
+  "print(result)"
+ ],
+ "GLOBALS": [
+  "add_element",
+  "replace_element",
+  "first_list",
+  "second_list",
+  "result"
+ ],
+ "OBJECTS": [
+  "F1",
+  "F2",
+  "L1",
+  "L2",
+  "L3"
+ ],
+ "OBJECT_IDS": {
+  "F1": "FUNC·01",
+  "F2": "FUNC·02",
+  "L1": "LIST·01",
+  "L2": "LIST·02",
+  "L3": "LIST·03"
+ },
+ "steps": [
+  {
+   "line": null,
+   "title": "Программа ещё не запущена",
+   "description": "Сейчас память условно пустая. По мере выполнения кода здесь будут появляться имена переменных, объекты и локальная область вызванной функции.",
+   "takeaway": "Главная идея: имя переменной — это не сам объект, а ссылка на него.",
+   "focus": "Вся схема",
+   "focusDetail": "Сначала появятся объекты-функции, затем два независимых списка.",
+   "state": {
+    "globals": {},
+    "local": null,
+    "heap": {},
+    "output": []
+   }
+  },
+  {
+   "line": 1,
+   "title": "Определяем add_element()",
+   "description": "Python создаёт объект-функцию и связывает с ним глобальное имя add_element. Важно: тело функции пока не выполняется. Команда def только создаёт функцию и сохраняет её под этим именем.",
+   "takeaway": "Даже функция — объект. Имя add_element ссылается на объект функции.",
+   "focus": "add_element → FUNC·01",
+   "focusDetail": "В куче появился первый объект — функция.",
+   "state": {
+    "globals": {
+     "add_element": "F1"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "add_element"
+     }
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 4,
+   "title": "Определяем replace_element()",
+   "description": "Аналогично создаётся второй объект-функция. Пока ни append(), ни присваивание внутри этой функции не выполнялись.",
+   "takeaway": "Определение функции и вызов функции — разные события.",
+   "focus": "replace_element → FUNC·02",
+   "focusDetail": "Обе функции существуют, но локальных переменных items пока нет.",
+   "state": {
+    "globals": {
+     "add_element": "F1",
+     "replace_element": "F2"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "add_element"
+     },
+     "F2": {
+      "name": "replace_element"
+     }
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 9,
+   "title": "Создаём first_list",
+   "description": "Справа от знака равенства Python создаёт новый список [\"Java\"]. Затем имя first_list начинает ссылаться на этот объект.",
+   "takeaway": "Сначала появляется объект списка, затем имя связывается с ним.",
+   "focus": "first_list → LIST·01",
+   "focusDetail": "У объекта LIST·01 сейчас одна ссылка — first_list.",
+   "state": {
+    "globals": {
+     "add_element": "F1",
+     "replace_element": "F2",
+     "first_list": "L1"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "add_element"
+     },
+     "F2": {
+      "name": "replace_element"
+     },
+     "L1": [
+      "Java"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 10,
+   "title": "Создаём second_list",
+   "description": "Создаётся ещё один отдельный объект списка [\"JavaScript\"]. Он не связан с first_list: это другой объект в памяти.",
+   "takeaway": "Одинаковый тип данных не означает, что это один и тот же объект.",
+   "focus": "second_list → LIST·02",
+   "focusDetail": "Сейчас в куче два независимых списка.",
+   "state": {
+    "globals": {
+     "add_element": "F1",
+     "replace_element": "F2",
+     "first_list": "L1",
+     "second_list": "L2"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "add_element"
+     },
+     "F2": {
+      "name": "replace_element"
+     },
+     "L1": [
+      "Java"
+     ],
+     "L2": [
+      "JavaScript"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 12,
+   "title": "Вызываем add_element(first_list)",
+   "description": "При вызове функции локальный параметр items получает ссылку на тот же объект, на который указывает first_list. Python не создаёт копию списка. Теперь к одному объекту ведут два имени: first_list и items.",
+   "takeaway": "Передача списка в функцию не копирует его автоматически.",
+   "focus": "first_list и items → LIST·01",
+   "focusDetail": "Счётчик ссылок в нашей схеме увеличился с 1 до 2.",
+   "state": {
+    "globals": {
+     "add_element": "F1",
+     "replace_element": "F2",
+     "first_list": "L1",
+     "second_list": "L2"
+    },
+    "local": {
+     "fn": "add_element",
+     "target": "L1"
+    },
+    "heap": {
+     "F1": {
+      "name": "add_element"
+     },
+     "F2": {
+      "name": "replace_element"
+     },
+     "L1": [
+      "Java"
+     ],
+     "L2": [
+      "JavaScript"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 2,
+   "title": "Выполняется items.append(\"Python\")",
+   "description": "Метод append() добавляет элемент в сам существующий список LIST·01. Поскольку first_list и items ссылаются на один объект, изменение видно через оба имени.",
+   "takeaway": "Мутация меняет объект. Все ссылки на этот объект ведут к обновлённому содержимому.",
+   "focus": "LIST·01 изменён",
+   "focusDetail": "Элемент Python добавлен в тот же список, на который указывает first_list.",
+   "state": {
+    "globals": {
+     "add_element": "F1",
+     "replace_element": "F2",
+     "first_list": "L1",
+     "second_list": "L2"
+    },
+    "local": {
+     "fn": "add_element",
+     "target": "L1"
+    },
+    "heap": {
+     "F1": {
+      "name": "add_element"
+     },
+     "F2": {
+      "name": "replace_element"
+     },
+     "L1": [
+      "Java",
+      "Python"
+     ],
+     "L2": [
+      "JavaScript"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": null,
+   "title": "Функция add_element() завершилась",
+   "description": "Функция не содержит return, поэтому результат её вызова — None. Локальная область функции исчезает, а имя items больше не существует. Но список остаётся: на него продолжает ссылаться first_list.",
+   "takeaway": "Завершение функции удаляет её локальное имя, но не объект, если на него ещё есть ссылки.",
+   "focus": "first_list → LIST·01",
+   "focusDetail": "После выхода из функции у списка снова одна ссылка.",
+   "state": {
+    "globals": {
+     "add_element": "F1",
+     "replace_element": "F2",
+     "first_list": "L1",
+     "second_list": "L2"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "add_element"
+     },
+     "F2": {
+      "name": "replace_element"
+     },
+     "L1": [
+      "Java",
+      "Python"
+     ],
+     "L2": [
+      "JavaScript"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 13,
+   "title": "Вызываем replace_element(second_list)",
+   "description": "Теперь параметр items получает ссылку на объект [\"JavaScript\"]. В начале функции items и second_list ведут к одному и тому же списку LIST·02.",
+   "takeaway": "Параметр функции — новое локальное имя для переданного объекта.",
+   "focus": "second_list и items → LIST·02",
+   "focusDetail": "Старый список пока имеет две ссылки.",
+   "state": {
+    "globals": {
+     "add_element": "F1",
+     "replace_element": "F2",
+     "first_list": "L1",
+     "second_list": "L2"
+    },
+    "local": {
+     "fn": "replace_element",
+     "target": "L2"
+    },
+    "heap": {
+     "F1": {
+      "name": "add_element"
+     },
+     "F2": {
+      "name": "replace_element"
+     },
+     "L1": [
+      "Java",
+      "Python"
+     ],
+     "L2": [
+      "JavaScript"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 5,
+   "title": "Выполняется items = [\"Selenium\", \"Pytest\"]",
+   "description": "Это ключевой момент. Создаётся новый объект LIST·03, а локальное имя items перепривязывается к нему. Объект LIST·02 не изменяется: имя second_list по-прежнему указывает на [\"JavaScript\"].",
+   "takeaway": "Перепривязка меняет направление локального имени, а не содержимое старого объекта.",
+   "focus": "items → LIST·03",
+   "focusDetail": "second_list остаётся связанным с LIST·02. Новый объект пока доступен через локальное имя items.",
+   "state": {
+    "globals": {
+     "add_element": "F1",
+     "replace_element": "F2",
+     "first_list": "L1",
+     "second_list": "L2"
+    },
+    "local": {
+     "fn": "replace_element",
+     "target": "L3"
+    },
+    "heap": {
+     "F1": {
+      "name": "add_element"
+     },
+     "F2": {
+      "name": "replace_element"
+     },
+     "L1": [
+      "Java",
+      "Python"
+     ],
+     "L2": [
+      "JavaScript"
+     ],
+     "L3": [
+      "Selenium",
+      "Pytest"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 6,
+   "title": "Выполняется items.append(\"QA\")",
+   "description": "Теперь items указывает на новый список LIST·03. Поэтому append(\"QA\") изменяет именно его. Исходный объект LIST·02 с содержимым [\"JavaScript\"] не затрагивается.",
+   "takeaway": "После перепривязки мутация затрагивает уже новый объект.",
+   "focus": "LIST·03 изменён",
+   "focusDetail": "К новому списку добавлен QA; second_list всё ещё ведёт к LIST·02.",
+   "state": {
+    "globals": {
+     "add_element": "F1",
+     "replace_element": "F2",
+     "first_list": "L1",
+     "second_list": "L2"
+    },
+    "local": {
+     "fn": "replace_element",
+     "target": "L3"
+    },
+    "heap": {
+     "F1": {
+      "name": "add_element"
+     },
+     "F2": {
+      "name": "replace_element"
+     },
+     "L1": [
+      "Java",
+      "Python"
+     ],
+     "L2": [
+      "JavaScript"
+     ],
+     "L3": [
+      "Selenium",
+      "Pytest",
+      "QA"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 7,
+   "title": "Выполняется return items",
+   "description": "Функция возвращает ссылку на объект LIST·03. Это не копия списка: наружу передаётся возможность обратиться к тому же самому объекту.",
+   "takeaway": "return возвращает объектное значение — здесь это ссылка на список LIST·03.",
+   "focus": "Из функции возвращается LIST·03",
+   "focusDetail": "Следующая строка сохранит возвращённую ссылку под именем result.",
+   "state": {
+    "globals": {
+     "add_element": "F1",
+     "replace_element": "F2",
+     "first_list": "L1",
+     "second_list": "L2"
+    },
+    "local": {
+     "fn": "replace_element",
+     "target": "L3"
+    },
+    "heap": {
+     "F1": {
+      "name": "add_element"
+     },
+     "F2": {
+      "name": "replace_element"
+     },
+     "L1": [
+      "Java",
+      "Python"
+     ],
+     "L2": [
+      "JavaScript"
+     ],
+     "L3": [
+      "Selenium",
+      "Pytest",
+      "QA"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 13,
+   "title": "Сохраняем результат в result",
+   "description": "Возвращённая ссылка присваивается глобальному имени result. Функция завершается, локальное имя items исчезает, но объект LIST·03 остаётся в памяти, потому что на него теперь ссылается result.",
+   "takeaway": "Объект переживает завершение функции, потому что result сохранил ссылку на него.",
+   "focus": "result → LIST·03",
+   "focusDetail": "У нового списка одна ссылка снаружи функции — result.",
+   "state": {
+    "globals": {
+     "add_element": "F1",
+     "replace_element": "F2",
+     "first_list": "L1",
+     "second_list": "L2",
+     "result": "L3"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "add_element"
+     },
+     "F2": {
+      "name": "replace_element"
+     },
+     "L1": [
+      "Java",
+      "Python"
+     ],
+     "L2": [
+      "JavaScript"
+     ],
+     "L3": [
+      "Selenium",
+      "Pytest",
+      "QA"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 15,
+   "title": "Выводим first_list",
+   "description": "first_list показывает [\"Java\", \"Python\"]. Это результат мутации, которая произошла внутри add_element().",
+   "takeaway": "Изменение общего объекта видно за пределами функции.",
+   "focus": "first_list = [\"Java\", \"Python\"]",
+   "focusDetail": "Проверяем эффект мутации.",
+   "state": {
+    "globals": {
+     "add_element": "F1",
+     "replace_element": "F2",
+     "first_list": "L1",
+     "second_list": "L2",
+     "result": "L3"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "add_element"
+     },
+     "F2": {
+      "name": "replace_element"
+     },
+     "L1": [
+      "Java",
+      "Python"
+     ],
+     "L2": [
+      "JavaScript"
+     ],
+     "L3": [
+      "Selenium",
+      "Pytest",
+      "QA"
+     ]
+    },
+    "output": [
+     "['Java', 'Python']"
+    ]
+   }
+  },
+  {
+   "line": 16,
+   "title": "Выводим second_list",
+   "description": "second_list по-прежнему показывает [\"JavaScript\"]. В replace_element() локальное имя items перепривязали, но сам объект, на который указывает second_list, не меняли.",
+   "takeaway": "Перепривязка локального имени не меняет связь другого имени с прежним объектом.",
+   "focus": "second_list = [\"JavaScript\"]",
+   "focusDetail": "Проверяем, что исходный объект не изменился.",
+   "state": {
+    "globals": {
+     "add_element": "F1",
+     "replace_element": "F2",
+     "first_list": "L1",
+     "second_list": "L2",
+     "result": "L3"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "add_element"
+     },
+     "F2": {
+      "name": "replace_element"
+     },
+     "L1": [
+      "Java",
+      "Python"
+     ],
+     "L2": [
+      "JavaScript"
+     ],
+     "L3": [
+      "Selenium",
+      "Pytest",
+      "QA"
+     ]
+    },
+    "output": [
+     "['Java', 'Python']",
+     "['JavaScript']"
+    ]
+   }
+  },
+  {
+   "line": 17,
+   "title": "Выводим result",
+   "description": "result показывает [\"Selenium\", \"Pytest\", \"QA\"]. Это новый объект, созданный внутри replace_element(), изменённый через append() и возвращённый наружу.",
+   "takeaway": "Итог: first_list изменился через мутацию, second_list остался прежним, result получил новый список.",
+   "focus": "result = [\"Selenium\", \"Pytest\", \"QA\"]",
+   "focusDetail": "Все три результата соответствуют разным историям работы со ссылками.",
+   "state": {
+    "globals": {
+     "add_element": "F1",
+     "replace_element": "F2",
+     "first_list": "L1",
+     "second_list": "L2",
+     "result": "L3"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "add_element"
+     },
+     "F2": {
+      "name": "replace_element"
+     },
+     "L1": [
+      "Java",
+      "Python"
+     ],
+     "L2": [
+      "JavaScript"
+     ],
+     "L3": [
+      "Selenium",
+      "Pytest",
+      "QA"
+     ]
+    },
+    "output": [
+     "['Java', 'Python']",
+     "['JavaScript']",
+     "['Selenium', 'Pytest', 'QA']"
+    ]
+   }
+  }
+ ],
+ "MENTOR_MESSAGES": [
+  "Привет! Я Джей Питерс, твой помощник по Python. Нажимай «Играть» или листай шаги — я буду подсказывать, на что смотреть.",
+  "Команда def создаёт объект функции и связывает с ним имя. Но тело функции пока не выполняется — это важно не перепутать.",
+  "Появилась вторая функция. Заметь: Python запомнил её код, но списки и локальные переменные ещё не создавались.",
+  "Сначала создаётся список [\"Java\"], а затем имя first_list начинает на него ссылаться. Имя — это ярлык, объект — сама коробка.",
+  "Теперь есть второй, независимый список. Он не продолжение первого: это отдельный объект в памяти.",
+  "Смотри на стрелки: items и first_list указывают на один объект. Функция получила ссылку, а не копию списка.",
+  "Вот мутация! append добавляет элемент в существующий объект. Поэтому изменение видно и через first_list, и через items.",
+  "Функция закончилась, локальный items исчез. Но список остался: на него всё ещё ссылается first_list.",
+  "Теперь второй вызов. В начале items и second_list ведут к одному и тому же списку JavaScript.",
+  "Самый важный момент! Присваивание создаёт новый список и перенаправляет только локальное имя items. second_list остаётся на старом объекте.",
+  "Теперь items смотрит на новый список. Поэтому append(\"QA\") изменит новый объект, а не исходный JavaScript.",
+  "return передаёт наружу ссылку на новый объект. Копирования списка здесь не происходит.",
+  "Имя result сохраняет возвращённую ссылку. Локальная переменная items исчезнет, но новый список останется доступен через result.",
+  "Проверяем первый результат: Java и Python вместе. Это след мутации общего объекта в первой функции.",
+  "А second_list не изменился. Мы перенаправили items, но не трогали сам исходный список.",
+  "result содержит новый список с Selenium, Pytest и QA. Его создали в функции и вернули наружу.",
+  "Отлично! Запомни: мутация меняет объект, а перепривязка меняет объект, на который указывает конкретное имя."
+ ],
+ "QUIZ_QUESTIONS": [
+  {
+   "question": "Что будет содержать first_list после выполнения add_element(first_list)?",
+   "options": [
+    "['Java']",
+    "['Java', 'Python']",
+    "['Python']",
+    "['JavaScript', 'Python']"
+   ],
+   "answer": 1,
+   "explanation": "items и first_list указывают на один список. append(\"Python\") меняет именно этот существующий объект, поэтому изменение видно через first_list."
+  },
+  {
+   "question": "Что получает параметр items при вызове add_element(first_list)?",
+   "options": [
+    "Независимую копию списка",
+    "Только текстовое имя first_list",
+    "Ссылку на тот же объект списка",
+    "Новый пустой список"
+   ],
+   "answer": 2,
+   "explanation": "При вызове функции локальное имя items связывается с тем же объектом, на который ссылается first_list. Python автоматически не копирует список."
+  },
+  {
+   "question": "Какое действие выполняет выражение items.append(\"Python\")?",
+   "options": [
+    "Создаёт новый список",
+    "Изменяет существующий список",
+    "Меняет имя first_list",
+    "Возвращает копию списка"
+   ],
+   "answer": 1,
+   "explanation": "append() — операция мутации: она добавляет элемент в уже существующий список, не создавая новый список."
+  },
+  {
+   "question": "На какой объект сначала указывает items внутри replace_element(second_list)?",
+   "options": [
+    "На ['Java']",
+    "На ['JavaScript']",
+    "На ['Selenium', 'Pytest']",
+    "На пустой список"
+   ],
+   "answer": 1,
+   "explanation": "В момент вызова items получает ссылку на тот объект, на который указывает second_list: список [\"JavaScript\"]. Перепривязка ещё не произошла."
+  },
+  {
+   "question": "Что происходит после строки items = [\"Selenium\", \"Pytest\"]?",
+   "options": [
+    "Изменяется содержимое second_list",
+    "Создаётся новый объект, и локальное items связывается с ним",
+    "Оба списка объединяются",
+    "second_list удаляется из памяти"
+   ],
+   "answer": 1,
+   "explanation": "Создаётся новый список. Локальное имя items начинает ссылаться на него, а second_list продолжает указывать на прежний объект [\"JavaScript\"]."
+  },
+  {
+   "question": "Какое содержимое останется у second_list после выполнения replace_element(second_list)?",
+   "options": [
+    "['JavaScript']",
+    "['JavaScript', 'QA']",
+    "['Selenium', 'Pytest']",
+    "['Selenium', 'Pytest', 'QA']"
+   ],
+   "answer": 0,
+   "explanation": "После перепривязки items указывает на новый список. Поэтому append(\"QA\") меняет новый объект, а исходный список second_list остаётся [\"JavaScript\"]."
+  },
+  {
+   "question": "Что возвращает выражение return items в этой функции?",
+   "options": [
+    "Копию списка",
+    "Само имя items как текст",
+    "Ссылку на новый список с Selenium, Pytest и QA",
+    "Исходный список JavaScript"
+   ],
+   "answer": 2,
+   "explanation": "return передаёт наружу объектное значение — здесь ссылку на новый список. Копирование списка при return не выполняется."
+  },
+  {
+   "question": "На какой объект будет ссылаться result после завершения функции?",
+   "options": [
+    "На ['Java']",
+    "На ['JavaScript']",
+    "На ['Java', 'Python']",
+    "На ['Selenium', 'Pytest', 'QA']"
+   ],
+   "answer": 3,
+   "explanation": "Возвращённая из replace_element() ссылка присваивается переменной result. Поэтому result связан с новым списком [\"Selenium\", \"Pytest\", \"QA\"]."
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+// загружает урок из lessons/<id>.json и только потом запускает движок
+(async () => {
+  const id = (new URLSearchParams(location.search).get('id') || 'memory').replace(/[^a-z0-9-]/gi, '');
+  try {
+    const res = await fetch(`lessons/${id}.json`);
+    if (!res.ok) throw new Error(res.status);
+    window.LESSON = await res.json();
+    for (const src of ['js/script-1.js', 'js/script-2.js']) {
+      const s = document.createElement('script'); s.src = src; s.async = false; document.body.append(s);
+    }
+  } catch (e) {
+    document.body.insertAdjacentHTML('afterbegin', '<p role="alert" style="padding:16px">Не удалось загрузить урок. <a href="index.html">К списку тем</a></p>');
+  }
+})();

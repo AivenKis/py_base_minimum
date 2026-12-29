@@ -1,105 +1,13 @@
 
     'use strict';
 
-    const CODE = [
-      'def add_element(items):',
-      '    items.append("Python")',
-      '',
-      'def replace_element(items):',
-      '    items = ["Selenium", "Pytest"]',
-      '    items.append("QA")',
-      '    return items',
-      '',
-      'first_list = ["Java"]',
-      'second_list = ["JavaScript"]',
-      '',
-      'add_element(first_list)',
-      'result = replace_element(second_list)',
-      '',
-      'print(first_list)',
-      'print(second_list)',
-      'print(result)'
-    ];
-
-    const GLOBALS = ['add_element', 'replace_element', 'first_list', 'second_list', 'result'];
-    const OBJECTS = ['F1', 'F2', 'L1', 'L2', 'L3'];
-    const OBJECT_IDS = { F1: 'FUNC·01', F2: 'FUNC·02', L1: 'LIST·01', L2: 'LIST·02', L3: 'LIST·03' };
-    const steps = [];
-    let state = { globals: {}, local: null, heap: {}, output: [] };
-
+    const CODE = window.LESSON.CODE;
+    const GLOBALS = window.LESSON.GLOBALS;
+    const OBJECTS = window.LESSON.OBJECTS;
+    const OBJECT_IDS = window.LESSON.OBJECT_IDS;
+    const steps = window.LESSON.steps;
     function clone(value) { return JSON.parse(JSON.stringify(value)); }
-    function addStep(line, title, description, takeaway, focus, focusDetail, mutate) {
-      if (mutate) mutate(state);
-      steps.push({ line, title, description, takeaway, focus, focusDetail, state: clone(state) });
-    }
-
-    addStep(null, 'Программа ещё не запущена',
-      'Сейчас память условно пустая. По мере выполнения кода здесь будут появляться имена переменных, объекты и локальная область вызванной функции.',
-      'Главная идея: имя переменной — это не сам объект, а ссылка на него.', 'Вся схема', 'Сначала появятся объекты-функции, затем два независимых списка.');
-    addStep(1, 'Определяем add_element()',
-      'Python создаёт объект-функцию и связывает с ним глобальное имя add_element. Важно: тело функции пока не выполняется. Команда def только создаёт функцию и сохраняет её под этим именем.',
-      'Даже функция — объект. Имя add_element ссылается на объект функции.', 'add_element → FUNC·01', 'В куче появился первый объект — функция.',
-      s => { s.globals.add_element = 'F1'; s.heap.F1 = { name: 'add_element' }; });
-    addStep(4, 'Определяем replace_element()',
-      'Аналогично создаётся второй объект-функция. Пока ни append(), ни присваивание внутри этой функции не выполнялись.',
-      'Определение функции и вызов функции — разные события.', 'replace_element → FUNC·02', 'Обе функции существуют, но локальных переменных items пока нет.',
-      s => { s.globals.replace_element = 'F2'; s.heap.F2 = { name: 'replace_element' }; });
-    addStep(9, 'Создаём first_list',
-      'Справа от знака равенства Python создаёт новый список ["Java"]. Затем имя first_list начинает ссылаться на этот объект.',
-      'Сначала появляется объект списка, затем имя связывается с ним.', 'first_list → LIST·01', 'У объекта LIST·01 сейчас одна ссылка — first_list.',
-      s => { s.globals.first_list = 'L1'; s.heap.L1 = ['Java']; });
-    addStep(10, 'Создаём second_list',
-      'Создаётся ещё один отдельный объект списка ["JavaScript"]. Он не связан с first_list: это другой объект в памяти.',
-      'Одинаковый тип данных не означает, что это один и тот же объект.', 'second_list → LIST·02', 'Сейчас в куче два независимых списка.',
-      s => { s.globals.second_list = 'L2'; s.heap.L2 = ['JavaScript']; });
-    addStep(12, 'Вызываем add_element(first_list)',
-      'При вызове функции локальный параметр items получает ссылку на тот же объект, на который указывает first_list. Python не создаёт копию списка. Теперь к одному объекту ведут два имени: first_list и items.',
-      'Передача списка в функцию не копирует его автоматически.', 'first_list и items → LIST·01', 'Счётчик ссылок в нашей схеме увеличился с 1 до 2.',
-      s => { s.local = { fn: 'add_element', target: 'L1' }; });
-    addStep(2, 'Выполняется items.append("Python")',
-      'Метод append() добавляет элемент в сам существующий список LIST·01. Поскольку first_list и items ссылаются на один объект, изменение видно через оба имени.',
-      'Мутация меняет объект. Все ссылки на этот объект ведут к обновлённому содержимому.', 'LIST·01 изменён', 'Элемент Python добавлен в тот же список, на который указывает first_list.',
-      s => { s.heap.L1.push('Python'); });
-    addStep(null, 'Функция add_element() завершилась',
-      'Функция не содержит return, поэтому результат её вызова — None. Локальная область функции исчезает, а имя items больше не существует. Но список остаётся: на него продолжает ссылаться first_list.',
-      'Завершение функции удаляет её локальное имя, но не объект, если на него ещё есть ссылки.', 'first_list → LIST·01', 'После выхода из функции у списка снова одна ссылка.',
-      s => { s.local = null; });
-    addStep(13, 'Вызываем replace_element(second_list)',
-      'Теперь параметр items получает ссылку на объект ["JavaScript"]. В начале функции items и second_list ведут к одному и тому же списку LIST·02.',
-      'Параметр функции — новое локальное имя для переданного объекта.', 'second_list и items → LIST·02', 'Старый список пока имеет две ссылки.',
-      s => { s.local = { fn: 'replace_element', target: 'L2' }; });
-    addStep(5, 'Выполняется items = ["Selenium", "Pytest"]',
-      'Это ключевой момент. Создаётся новый объект LIST·03, а локальное имя items перепривязывается к нему. Объект LIST·02 не изменяется: имя second_list по-прежнему указывает на ["JavaScript"].',
-      'Перепривязка меняет направление локального имени, а не содержимое старого объекта.', 'items → LIST·03', 'second_list остаётся связанным с LIST·02. Новый объект пока доступен через локальное имя items.',
-      s => { s.heap.L3 = ['Selenium', 'Pytest']; s.local.target = 'L3'; });
-    addStep(6, 'Выполняется items.append("QA")',
-      'Теперь items указывает на новый список LIST·03. Поэтому append("QA") изменяет именно его. Исходный объект LIST·02 с содержимым ["JavaScript"] не затрагивается.',
-      'После перепривязки мутация затрагивает уже новый объект.', 'LIST·03 изменён', 'К новому списку добавлен QA; second_list всё ещё ведёт к LIST·02.',
-      s => { s.heap.L3.push('QA'); });
-    addStep(7, 'Выполняется return items',
-      'Функция возвращает ссылку на объект LIST·03. Это не копия списка: наружу передаётся возможность обратиться к тому же самому объекту.',
-      'return возвращает объектное значение — здесь это ссылка на список LIST·03.', 'Из функции возвращается LIST·03', 'Следующая строка сохранит возвращённую ссылку под именем result.');
-    addStep(13, 'Сохраняем результат в result',
-      'Возвращённая ссылка присваивается глобальному имени result. Функция завершается, локальное имя items исчезает, но объект LIST·03 остаётся в памяти, потому что на него теперь ссылается result.',
-      'Объект переживает завершение функции, потому что result сохранил ссылку на него.', 'result → LIST·03', 'У нового списка одна ссылка снаружи функции — result.',
-      s => { s.local = null; s.globals.result = 'L3'; });
-    addStep(15, 'Выводим first_list',
-      'first_list показывает ["Java", "Python"]. Это результат мутации, которая произошла внутри add_element().',
-      'Изменение общего объекта видно за пределами функции.', 'first_list = ["Java", "Python"]', 'Проверяем эффект мутации.',
-      s => { s.output.push("['Java', 'Python']"); });
-    addStep(16, 'Выводим second_list',
-      'second_list по-прежнему показывает ["JavaScript"]. В replace_element() локальное имя items перепривязали, но сам объект, на который указывает second_list, не меняли.',
-      'Перепривязка локального имени не меняет связь другого имени с прежним объектом.', 'second_list = ["JavaScript"]', 'Проверяем, что исходный объект не изменился.',
-      s => { s.output.push("['JavaScript']"); });
-    addStep(17, 'Выводим result',
-      'result показывает ["Selenium", "Pytest", "QA"]. Это новый объект, созданный внутри replace_element(), изменённый через append() и возвращённый наружу.',
-      'Итог: first_list изменился через мутацию, second_list остался прежним, result получил новый список.', 'result = ["Selenium", "Pytest", "QA"]', 'Все три результата соответствуют разным историям работы со ссылками.',
-      s => { s.output.push("['Selenium', 'Pytest', 'QA']"); });
-
     const $ = id => document.getElementById(id);
-
-    // Верхний плеер выносится из прокручиваемого содержимого в отдельную полосу.
-    // Когда озвучка выключена, он возвращается в исходное место после схемы/кода.
     const appShell = document.querySelector('.app');
     const stepControlPanel = $('stepControlPanel');
     const stepControlPlaceholder = document.createElement('div');
@@ -117,7 +25,7 @@
     stepControlPlaceholder.appendChild(stepControlPanel);
 
     // Правая закреплённая колонка: редактор кода располагается над картой памяти.
-    // Левая колонка предназначена для объяснений и выбранного наставника.
+    // Левая колонка предназначена для объяснений и наставника Джея Питерса.
     const lessonLayout = $('lessonLayout');
     const lessonMain = lessonLayout.querySelector('.lesson-main');
     const codePanel = lessonMain.querySelector('.code-panel');
@@ -138,25 +46,7 @@
     let current = 0;
     let timer = null;
 
-    const MENTOR_MESSAGES = [
-      'Привет! Я Джей Питерс, твой помощник по Python. Нажимай «Играть» или листай шаги — я буду подсказывать, на что смотреть.',
-      'Команда def создаёт объект функции и связывает с ним имя. Но тело функции пока не выполняется — это важно не перепутать.',
-      'Появилась вторая функция. Заметь: Python запомнил её код, но списки и локальные переменные ещё не создавались.',
-      'Сначала создаётся список ["Java"], а затем имя first_list начинает на него ссылаться. Имя — это ярлык, объект — сама коробка.',
-      'Теперь есть второй, независимый список. Он не продолжение первого: это отдельный объект в памяти.',
-      'Смотри на стрелки: items и first_list указывают на один объект. Функция получила ссылку, а не копию списка.',
-      'Вот мутация! append добавляет элемент в существующий объект. Поэтому изменение видно и через first_list, и через items.',
-      'Функция закончилась, локальный items исчез. Но список остался: на него всё ещё ссылается first_list.',
-      'Теперь второй вызов. В начале items и second_list ведут к одному и тому же списку JavaScript.',
-      'Самый важный момент! Присваивание создаёт новый список и перенаправляет только локальное имя items. second_list остаётся на старом объекте.',
-      'Теперь items смотрит на новый список. Поэтому append("QA") изменит новый объект, а не исходный JavaScript.',
-      'return передаёт наружу ссылку на новый объект. Копирования списка здесь не происходит.',
-      'Имя result сохраняет возвращённую ссылку. Локальная переменная items исчезнет, но новый список останется доступен через result.',
-      'Проверяем первый результат: Java и Python вместе. Это след мутации общего объекта в первой функции.',
-      'А second_list не изменился. Мы перенаправили items, но не трогали сам исходный список.',
-      'result содержит новый список с Selenium, Pytest и QA. Его создали в функции и вернули наружу.',
-      'Отлично! Запомни: мутация меняет объект, а перепривязка меняет объект, на который указывает конкретное имя.'
-    ];
+    const MENTOR_MESSAGES = window.LESSON.MENTOR_MESSAGES;
 
     let mentorReactionTimer = null;
 
@@ -375,7 +265,7 @@
     }
 
     function reactMentor(message, mood = 'neutral', shouldSpeak = false) {
-      $('mentorMessage').textContent = window.mentorText ? window.mentorText(message) : message;
+      $('mentorMessage').textContent = message;
       const panel = $('mentorPanel');
       panel.classList.remove('is-reacting', 'reaction-good', 'reaction-try');
       if (mood === 'good') panel.classList.add('reaction-good');
@@ -394,7 +284,7 @@
 
     function updateMentor(index, announce = true) {
       const message = MENTOR_MESSAGES[index] || MENTOR_MESSAGES[MENTOR_MESSAGES.length - 1];
-      $('mentorMessage').textContent = window.mentorText ? window.mentorText(message) : message;
+      $('mentorMessage').textContent = message;
       $('mentorStepTag').textContent = `Шаг ${index + 1} / ${steps.length}`;
       if (announce) {
         const panel = $('mentorPanel');
@@ -697,7 +587,7 @@
     document.head.appendChild(consoleStyle);
 
 
-    // ---------------------- Озвучка выбранного наставника ----------------------
+    // ---------------------- Озвучка Джея Питерса ----------------------
     const speechSupported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
     let speechVoices = [];
     let speechRunId = 0;
@@ -776,13 +666,13 @@
         if (runId !== speechRunId) return;
         $('mentorAvatar').classList.add('is-speaking');
         $('mentorPanel').classList.add('is-speaking');
-        setVoiceStatus('Наставник комментирует твой ответ…', true);
+        setVoiceStatus('Джей Питерс комментирует твой ответ…', true);
       };
       utterance.onend = () => {
         if (runId !== speechRunId) return;
         $('mentorAvatar').classList.remove('is-speaking');
         $('mentorPanel').classList.remove('is-speaking');
-        setVoiceStatus('Комментарий наставника завершён.');
+        setVoiceStatus('Комментарий Джея Питерса завершён.');
       };
       utterance.onerror = event => {
         if (runId !== speechRunId || event.error === 'canceled' || event.error === 'interrupted') return;
@@ -889,7 +779,7 @@
         queue.startedAt = Date.now();
         $('mentorAvatar').classList.add('is-speaking');
         $('mentorPanel').classList.add('is-speaking');
-        setVoiceStatus(`Наставник озвучивает шаг ${queue.stepIndex + 1} · фраза ${partNumber} из ${queue.chunks.length}`, true);
+        setVoiceStatus(`Джей Питерс озвучивает шаг ${queue.stepIndex + 1} · фраза ${partNumber} из ${queue.chunks.length}`, true);
       };
       utterance.onboundary = event => {
         if (queue !== activeStepSpeech || queue.runId !== speechRunId || token !== queue.utteranceToken) return;
@@ -1045,56 +935,7 @@
     });
 
     // ---------------------- Викторина по Python ----------------------
-    const QUIZ_QUESTIONS = [
-      {
-        question: 'Что будет содержать first_list после выполнения add_element(first_list)?',
-        options: ["['Java']", "['Java', 'Python']", "['Python']", "['JavaScript', 'Python']"],
-        answer: 1,
-        explanation: 'items и first_list указывают на один список. append("Python") меняет именно этот существующий объект, поэтому изменение видно через first_list.'
-      },
-      {
-        question: 'Что получает параметр items при вызове add_element(first_list)?',
-        options: ['Независимую копию списка', 'Только текстовое имя first_list', 'Ссылку на тот же объект списка', 'Новый пустой список'],
-        answer: 2,
-        explanation: 'При вызове функции локальное имя items связывается с тем же объектом, на который ссылается first_list. Python автоматически не копирует список.'
-      },
-      {
-        question: 'Какое действие выполняет выражение items.append("Python")?',
-        options: ['Создаёт новый список', 'Изменяет существующий список', 'Меняет имя first_list', 'Возвращает копию списка'],
-        answer: 1,
-        explanation: 'append() — операция мутации: она добавляет элемент в уже существующий список, не создавая новый список.'
-      },
-      {
-        question: 'На какой объект сначала указывает items внутри replace_element(second_list)?',
-        options: ["На ['Java']", "На ['JavaScript']", "На ['Selenium', 'Pytest']", 'На пустой список'],
-        answer: 1,
-        explanation: 'В момент вызова items получает ссылку на тот объект, на который указывает second_list: список ["JavaScript"]. Перепривязка ещё не произошла.'
-      },
-      {
-        question: 'Что происходит после строки items = ["Selenium", "Pytest"]?',
-        options: ['Изменяется содержимое second_list', 'Создаётся новый объект, и локальное items связывается с ним', 'Оба списка объединяются', 'second_list удаляется из памяти'],
-        answer: 1,
-        explanation: 'Создаётся новый список. Локальное имя items начинает ссылаться на него, а second_list продолжает указывать на прежний объект ["JavaScript"].'
-      },
-      {
-        question: 'Какое содержимое останется у second_list после выполнения replace_element(second_list)?',
-        options: ["['JavaScript']", "['JavaScript', 'QA']", "['Selenium', 'Pytest']", "['Selenium', 'Pytest', 'QA']"],
-        answer: 0,
-        explanation: 'После перепривязки items указывает на новый список. Поэтому append("QA") меняет новый объект, а исходный список second_list остаётся ["JavaScript"].'
-      },
-      {
-        question: 'Что возвращает выражение return items в этой функции?',
-        options: ['Копию списка', 'Само имя items как текст', 'Ссылку на новый список с Selenium, Pytest и QA', 'Исходный список JavaScript'],
-        answer: 2,
-        explanation: 'return передаёт наружу объектное значение — здесь ссылку на новый список. Копирование списка при return не выполняется.'
-      },
-      {
-        question: 'На какой объект будет ссылаться result после завершения функции?',
-        options: ["На ['Java']", "На ['JavaScript']", "На ['Java', 'Python']", "На ['Selenium', 'Pytest', 'QA']"],
-        answer: 3,
-        explanation: 'Возвращённая из replace_element() ссылка присваивается переменной result. Поэтому result связан с новым списком ["Selenium", "Pytest", "QA"].'
-      }
-    ];
+    const QUIZ_QUESTIONS = window.LESSON.QUIZ_QUESTIONS;
 
     let quizIndex = 0;
     let quizScore = 0;

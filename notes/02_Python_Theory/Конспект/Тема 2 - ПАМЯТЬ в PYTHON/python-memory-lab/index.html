@@ -4,16 +4,29 @@
 <title>Python Memory Lab — темы</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2740">
 <style>
-body{margin:0;background:#0a0f1e;color:#eef2ff;font:16px/1.5 system-ui,sans-serif}
+:root{--bg:#0a0f1e;--fg:#eef2ff;--box:#111a30;--accent:#ffd43b}
+body.light{--bg:#eef2fa;--fg:#14213d;--box:#fff;--accent:#1f5f91}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
 main{max-width:720px;margin:auto;padding:24px 16px}
-h1{margin:0 0 16px}
-.card{display:block;padding:16px;margin:12px 0;border:1px solid #3776ab;border-radius:14px;color:inherit;text-decoration:none;background:#111a30}
-.card b{color:#ffd43b;font-size:18px}
-button{font:inherit;padding:6px 16px;margin-right:6px;border-radius:99px;border:1px solid #3776ab;background:none;color:inherit}
-button[aria-pressed=true]{background:#ffd43b;color:#17324f}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{margin:0;font-size:28px}
+button{font:inherit;color:inherit;background:var(--box);border:2px solid #3776ab;cursor:pointer}
+#theme{padding:6px 14px;border-radius:99px;white-space:nowrap}
+.mentors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.mentors button{position:relative;padding:0;border-radius:16px;overflow:hidden;line-height:0}
+.mentors img{width:100%;aspect-ratio:1;object-fit:cover}
+.mentors span{position:absolute;inset:auto 0 0;padding:8px;line-height:1.3;background:#0a0f1ed9;color:#fff;font-weight:700;opacity:0;transition:opacity .2s}
+.mentors button:is(:hover,:focus-visible,[aria-pressed=true]) span{opacity:1}
+.mentors button[aria-pressed=true]{border-color:#ffd43b;box-shadow:0 0 14px #ffd43b88}
+@media (hover:none){.mentors span{opacity:1}}
+.card{display:block;padding:16px;margin:12px 0;border:1px solid #3776ab;border-radius:14px;color:inherit;text-decoration:none;background:var(--box)}
+.card b{color:var(--accent);font-size:18px}
 </style></head><body><main>
-<h1>Шпаргалки по Python</h1>
-<p>Наставник: <button data-m="jay">Джей</button><button data-m="helena">Хелена</button></p>
+<header><h1>Шпаргалки по Python</h1><button id="theme" type="button"></button></header>
+<div class="mentors" role="group" aria-label="Выбор наставника">
+<button type="button" data-m="jay"><img src="assets/mentors/jay_idle.webp" alt=""><span>Джей Питерс</span></button>
+<button type="button" data-m="helena"><img src="assets/mentors/helena_idle.webp" alt=""><span>Хелена Скай</span></button>
+</div>
 <div id="topics">Загружаю темы…</div>
 </main>
 <script>
@@ -23,6 +36,10 @@ let saved = 'jay';
 try { saved = localStorage.getItem('mentor') || 'jay'; } catch (e) {}
 show(saved);
 buttons.forEach(b => b.onclick = () => { try { localStorage.setItem('mentor', b.dataset.m); } catch (e) {} show(b.dataset.m); });
+const themeBtn = document.getElementById('theme');
+const paint = light => { document.body.classList.toggle('light', light); themeBtn.textContent = light ? '☾ Тёмная тема' : '☼ Светлая тема'; };
+try { paint(localStorage.getItem('theme') === 'light'); } catch (e) { paint(false); }
+themeBtn.onclick = () => { const light = !document.body.classList.contains('light'); paint(light); try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {} };
 const box = document.getElementById('topics');
 fetch('lessons/index.json').then(r => r.json()).then(list => {
   box.textContent = '';

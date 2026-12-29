@@ -1,4 +1,5 @@
 {
+ "type": "memory",
  "CODE": [
   "def update(items):",
   "    items.append(\"Python\")",

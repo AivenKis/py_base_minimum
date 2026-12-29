@@ -1,0 +1,861 @@
+{
+ "CODE": [
+  "def update(items):",
+  "    items.append(\"Python\")",
+  "    items = items + [\"Git\"]",
+  "    return items",
+  "",
+  "name = \"QA\"",
+  "alias = name",
+  "alias += \" Lead\"",
+  "",
+  "point = (1, 2)",
+  "point += (3,)",
+  "",
+  "skills = [\"Java\"]",
+  "backup = skills",
+  "backup += [\"SQL\"]",
+  "result = update(skills)",
+  "print(name, alias, point, skills, result)"
+ ],
+ "GLOBALS": [
+  "update",
+  "name",
+  "alias",
+  "point",
+  "skills",
+  "backup",
+  "result"
+ ],
+ "OBJECTS": [
+  "F1",
+  "S1",
+  "S2",
+  "T1",
+  "T2",
+  "L1",
+  "L2"
+ ],
+ "OBJECT_IDS": {
+  "F1": "FUNC·01",
+  "S1": "STR·01",
+  "S2": "STR·02",
+  "T1": "TUPLE·01",
+  "T2": "TUPLE·02",
+  "L1": "LIST·01",
+  "L2": "LIST·02"
+ },
+ "steps": [
+  {
+   "line": 0,
+   "title": "Программа ещё не запущена",
+   "description": "Сравним, что происходит при изменении изменяемых и неизменяемых объектов.",
+   "takeaway": "Изменяемые: list, dict, set. Неизменяемые: str, int, tuple.",
+   "focus": "Вся схема",
+   "focusDetail": "Изменяемые: list, dict, set. Неизменяемые: str, int, tuple.",
+   "state": {
+    "globals": {},
+    "local": null,
+    "heap": {},
+    "output": []
+   }
+  },
+  {
+   "line": 1,
+   "title": "Определяем update()",
+   "description": "Создаётся объект функции, имя update ссылается на него.",
+   "takeaway": "def не выполняет тело функции.",
+   "focus": "update → FUNC·01",
+   "focusDetail": "def не выполняет тело функции.",
+   "state": {
+    "globals": {
+     "update": "F1"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "update"
+     }
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 6,
+   "title": "name = \"QA\"",
+   "description": "Создана строка, имя name ссылается на неё.",
+   "takeaway": "Строка неизменяема.",
+   "focus": "name → STR·01",
+   "focusDetail": "Строка неизменяема.",
+   "state": {
+    "globals": {
+     "update": "F1",
+     "name": "S1"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "update"
+     },
+     "S1": {
+      "type": "str",
+      "value": "QA"
+     }
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 7,
+   "title": "alias = name",
+   "description": "Оба имени ссылаются на один объект.",
+   "takeaway": "Присваивание не копирует объект.",
+   "focus": "alias → STR·01",
+   "focusDetail": "Присваивание не копирует объект.",
+   "state": {
+    "globals": {
+     "update": "F1",
+     "name": "S1",
+     "alias": "S1"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "update"
+     },
+     "S1": {
+      "type": "str",
+      "value": "QA"
+     }
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 8,
+   "title": "alias += \" Lead\"",
+   "description": "Создаётся новая строка, alias перепривязывается. name не меняется.",
+   "takeaway": "У неизменяемых += создаёт новый объект.",
+   "focus": "alias → STR·02",
+   "focusDetail": "У неизменяемых += создаёт новый объект.",
+   "state": {
+    "globals": {
+     "update": "F1",
+     "name": "S1",
+     "alias": "S2"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "update"
+     },
+     "S1": {
+      "type": "str",
+      "value": "QA"
+     },
+     "S2": {
+      "type": "str",
+      "value": "QA Lead"
+     }
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 10,
+   "title": "point = (1, 2)",
+   "description": "Создан кортеж.",
+   "takeaway": "Кортеж неизменяем.",
+   "focus": "point → TUPLE·01",
+   "focusDetail": "Кортеж неизменяем.",
+   "state": {
+    "globals": {
+     "update": "F1",
+     "name": "S1",
+     "alias": "S2",
+     "point": "T1"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "update"
+     },
+     "S1": {
+      "type": "str",
+      "value": "QA"
+     },
+     "S2": {
+      "type": "str",
+      "value": "QA Lead"
+     },
+     "T1": {
+      "type": "tuple",
+      "value": [
+       1,
+       2
+      ]
+     }
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 11,
+   "title": "point += (3,)",
+   "description": "Создаётся новый кортеж, point ссылается на него.",
+   "takeaway": "Старый кортеж не меняется. Без ссылок он может быть удалён сборщиком мусора.",
+   "focus": "point → TUPLE·02",
+   "focusDetail": "Старый кортеж не меняется. Без ссылок он может быть удалён сборщиком мусора.",
+   "state": {
+    "globals": {
+     "update": "F1",
+     "name": "S1",
+     "alias": "S2",
+     "point": "T2"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "update"
+     },
+     "S1": {
+      "type": "str",
+      "value": "QA"
+     },
+     "S2": {
+      "type": "str",
+      "value": "QA Lead"
+     },
+     "T1": {
+      "type": "tuple",
+      "value": [
+       1,
+       2
+      ]
+     },
+     "T2": {
+      "type": "tuple",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     }
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 13,
+   "title": "skills = [\"Java\"]",
+   "description": "Создан список.",
+   "takeaway": "Список изменяем.",
+   "focus": "skills → LIST·01",
+   "focusDetail": "Список изменяем.",
+   "state": {
+    "globals": {
+     "update": "F1",
+     "name": "S1",
+     "alias": "S2",
+     "point": "T2",
+     "skills": "L1"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "update"
+     },
+     "S1": {
+      "type": "str",
+      "value": "QA"
+     },
+     "S2": {
+      "type": "str",
+      "value": "QA Lead"
+     },
+     "T1": {
+      "type": "tuple",
+      "value": [
+       1,
+       2
+      ]
+     },
+     "T2": {
+      "type": "tuple",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     },
+     "L1": [
+      "Java"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 14,
+   "title": "backup = skills",
+   "description": "backup и skills ссылаются на один список.",
+   "takeaway": "Это не копия. Копию делают через skills.copy().",
+   "focus": "backup → LIST·01",
+   "focusDetail": "Это не копия. Копию делают через skills.copy().",
+   "state": {
+    "globals": {
+     "update": "F1",
+     "name": "S1",
+     "alias": "S2",
+     "point": "T2",
+     "skills": "L1",
+     "backup": "L1"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "update"
+     },
+     "S1": {
+      "type": "str",
+      "value": "QA"
+     },
+     "S2": {
+      "type": "str",
+      "value": "QA Lead"
+     },
+     "T1": {
+      "type": "tuple",
+      "value": [
+       1,
+       2
+      ]
+     },
+     "T2": {
+      "type": "tuple",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     },
+     "L1": [
+      "Java"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 15,
+   "title": "backup += [\"SQL\"]",
+   "description": "Список изменён на месте, это видно и через skills.",
+   "takeaway": "У list оператор += меняет существующий объект.",
+   "focus": "LIST·01 изменён",
+   "focusDetail": "У list оператор += меняет существующий объект.",
+   "state": {
+    "globals": {
+     "update": "F1",
+     "name": "S1",
+     "alias": "S2",
+     "point": "T2",
+     "skills": "L1",
+     "backup": "L1"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "update"
+     },
+     "S1": {
+      "type": "str",
+      "value": "QA"
+     },
+     "S2": {
+      "type": "str",
+      "value": "QA Lead"
+     },
+     "T1": {
+      "type": "tuple",
+      "value": [
+       1,
+       2
+      ]
+     },
+     "T2": {
+      "type": "tuple",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     },
+     "L1": [
+      "Java",
+      "SQL"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 16,
+   "title": "Вызываем update(skills)",
+   "description": "Локальное имя items получает ссылку на тот же список.",
+   "takeaway": "В функцию передаётся ссылка на объект.",
+   "focus": "items → LIST·01",
+   "focusDetail": "В функцию передаётся ссылка на объект.",
+   "state": {
+    "globals": {
+     "update": "F1",
+     "name": "S1",
+     "alias": "S2",
+     "point": "T2",
+     "skills": "L1",
+     "backup": "L1"
+    },
+    "local": {
+     "fn": "update",
+     "target": "L1"
+    },
+    "heap": {
+     "F1": {
+      "name": "update"
+     },
+     "S1": {
+      "type": "str",
+      "value": "QA"
+     },
+     "S2": {
+      "type": "str",
+      "value": "QA Lead"
+     },
+     "T1": {
+      "type": "tuple",
+      "value": [
+       1,
+       2
+      ]
+     },
+     "T2": {
+      "type": "tuple",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     },
+     "L1": [
+      "Java",
+      "SQL"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 2,
+   "title": "items.append(\"Python\")",
+   "description": "append() меняет общий список.",
+   "takeaway": "Мутацию видно снаружи функции.",
+   "focus": "LIST·01 изменён",
+   "focusDetail": "Мутацию видно снаружи функции.",
+   "state": {
+    "globals": {
+     "update": "F1",
+     "name": "S1",
+     "alias": "S2",
+     "point": "T2",
+     "skills": "L1",
+     "backup": "L1"
+    },
+    "local": {
+     "fn": "update",
+     "target": "L1"
+    },
+    "heap": {
+     "F1": {
+      "name": "update"
+     },
+     "S1": {
+      "type": "str",
+      "value": "QA"
+     },
+     "S2": {
+      "type": "str",
+      "value": "QA Lead"
+     },
+     "T1": {
+      "type": "tuple",
+      "value": [
+       1,
+       2
+      ]
+     },
+     "T2": {
+      "type": "tuple",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     },
+     "L1": [
+      "Java",
+      "SQL",
+      "Python"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 3,
+   "title": "items = items + [\"Git\"]",
+   "description": "Оператор + создаёт новый список, меняется только локальная ссылка.",
+   "takeaway": "x = x + y и x += y для списка работают по-разному.",
+   "focus": "items → LIST·02",
+   "focusDetail": "x = x + y и x += y для списка работают по-разному.",
+   "state": {
+    "globals": {
+     "update": "F1",
+     "name": "S1",
+     "alias": "S2",
+     "point": "T2",
+     "skills": "L1",
+     "backup": "L1"
+    },
+    "local": {
+     "fn": "update",
+     "target": "L2"
+    },
+    "heap": {
+     "F1": {
+      "name": "update"
+     },
+     "S1": {
+      "type": "str",
+      "value": "QA"
+     },
+     "S2": {
+      "type": "str",
+      "value": "QA Lead"
+     },
+     "T1": {
+      "type": "tuple",
+      "value": [
+       1,
+       2
+      ]
+     },
+     "T2": {
+      "type": "tuple",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     },
+     "L1": [
+      "Java",
+      "SQL",
+      "Python"
+     ],
+     "L2": [
+      "Java",
+      "SQL",
+      "Python",
+      "Git"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 4,
+   "title": "return items",
+   "description": "Функция возвращает ссылку на новый список.",
+   "takeaway": "return передаёт объект наружу.",
+   "focus": "Возврат LIST·02",
+   "focusDetail": "return передаёт объект наружу.",
+   "state": {
+    "globals": {
+     "update": "F1",
+     "name": "S1",
+     "alias": "S2",
+     "point": "T2",
+     "skills": "L1",
+     "backup": "L1"
+    },
+    "local": {
+     "fn": "update",
+     "target": "L2"
+    },
+    "heap": {
+     "F1": {
+      "name": "update"
+     },
+     "S1": {
+      "type": "str",
+      "value": "QA"
+     },
+     "S2": {
+      "type": "str",
+      "value": "QA Lead"
+     },
+     "T1": {
+      "type": "tuple",
+      "value": [
+       1,
+       2
+      ]
+     },
+     "T2": {
+      "type": "tuple",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     },
+     "L1": [
+      "Java",
+      "SQL",
+      "Python"
+     ],
+     "L2": [
+      "Java",
+      "SQL",
+      "Python",
+      "Git"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 16,
+   "title": "result получает список",
+   "description": "result ссылается на LIST·02, локальная область завершена.",
+   "takeaway": "Объект живёт, пока на него есть ссылки.",
+   "focus": "result → LIST·02",
+   "focusDetail": "Объект живёт, пока на него есть ссылки.",
+   "state": {
+    "globals": {
+     "update": "F1",
+     "name": "S1",
+     "alias": "S2",
+     "point": "T2",
+     "skills": "L1",
+     "backup": "L1",
+     "result": "L2"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "update"
+     },
+     "S1": {
+      "type": "str",
+      "value": "QA"
+     },
+     "S2": {
+      "type": "str",
+      "value": "QA Lead"
+     },
+     "T1": {
+      "type": "tuple",
+      "value": [
+       1,
+       2
+      ]
+     },
+     "T2": {
+      "type": "tuple",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     },
+     "L1": [
+      "Java",
+      "SQL",
+      "Python"
+     ],
+     "L2": [
+      "Java",
+      "SQL",
+      "Python",
+      "Git"
+     ]
+    },
+    "output": []
+   }
+  },
+  {
+   "line": 17,
+   "title": "Выводим результаты",
+   "description": "name и alias различаются, а skills получил SQL и Python.",
+   "takeaway": "Изменяемый объект меняется на месте, неизменяемый заменяется новым.",
+   "focus": "Итог",
+   "focusDetail": "Изменяемый объект меняется на месте, неизменяемый заменяется новым.",
+   "state": {
+    "globals": {
+     "update": "F1",
+     "name": "S1",
+     "alias": "S2",
+     "point": "T2",
+     "skills": "L1",
+     "backup": "L1",
+     "result": "L2"
+    },
+    "local": null,
+    "heap": {
+     "F1": {
+      "name": "update"
+     },
+     "S1": {
+      "type": "str",
+      "value": "QA"
+     },
+     "S2": {
+      "type": "str",
+      "value": "QA Lead"
+     },
+     "T1": {
+      "type": "tuple",
+      "value": [
+       1,
+       2
+      ]
+     },
+     "T2": {
+      "type": "tuple",
+      "value": [
+       1,
+       2,
+       3
+      ]
+     },
+     "L1": [
+      "Java",
+      "SQL",
+      "Python"
+     ],
+     "L2": [
+      "Java",
+      "SQL",
+      "Python",
+      "Git"
+     ]
+    },
+    "output": [
+     "QA QA Lead (1, 2, 3) ['Java', 'SQL', 'Python'] ['Java', 'SQL', 'Python', 'Git']"
+    ]
+   }
+  }
+ ],
+ "MENTOR_MESSAGES": [
+  "Привет! Я Джей Питерс. Сегодня разбираем изменяемые и неизменяемые типы.",
+  "Пока функция только создана.",
+  "Строку нельзя изменить после создания.",
+  "Смотри: два имени и одна строка.",
+  "Старая строка осталась прежней.",
+  "Теперь кортеж.",
+  "Та же история, что со строкой.",
+  "А вот список можно менять.",
+  "Частая ловушка: это не резервная копия.",
+  "Сравни с тем, что было у строки.",
+  "Появилась локальная область.",
+  "Это мутация!",
+  "Самый важный шаг урока.",
+  "Возвращаем новый список.",
+  "Локального имени больше нет.",
+  "Отлично! Проверь себя в викторине.",
+  "Урок пройден. Попробуй викторину."
+ ],
+ "QUIZ_QUESTIONS": [
+  {
+   "question": "Какой тип изменяемый?",
+   "options": [
+    "str",
+    "tuple",
+    "list",
+    "int"
+   ],
+   "answer": 2,
+   "explanation": "Список можно менять на месте."
+  },
+  {
+   "question": "Чему равно name после alias += \" Lead\"?",
+   "options": [
+    "QA",
+    "QA Lead",
+    "Lead",
+    "Ошибка"
+   ],
+   "answer": 0,
+   "explanation": "Создана новая строка, name ссылается на старую."
+  },
+  {
+   "question": "Что в skills после backup += [\"SQL\"]?",
+   "options": [
+    "['Java']",
+    "['Java', 'SQL']",
+    "['SQL']",
+    "Ошибка"
+   ],
+   "answer": 1,
+   "explanation": "backup и skills это один список."
+  },
+  {
+   "question": "Что делает items = items + [\"Git\"]?",
+   "options": [
+    "Меняет список",
+    "Создаёт новый список",
+    "Удаляет список",
+    "Копирует функцию"
+   ],
+   "answer": 1,
+   "explanation": "Оператор + создаёт новый объект."
+  },
+  {
+   "question": "Как сделать поверхностную копию списка?",
+   "options": [
+    "b = a",
+    "b = a.copy()",
+    "b += a",
+    "b = id(a)"
+   ],
+   "answer": 1,
+   "explanation": "copy() создаёт новый список."
+  },
+  {
+   "question": "Что в skills после вызова update?",
+   "options": [
+    "['Java', 'SQL', 'Python', 'Git']",
+    "['Java', 'SQL', 'Python']",
+    "['Java', 'SQL']",
+    "['Java']"
+   ],
+   "answer": 1,
+   "explanation": "append виден снаружи, а + создал другой список."
+  }
+ ],
+ "vars": "name|alias|point|skills|backup|result|items",
+ "lineFocus": {
+  "17": "result"
+ },
+ "texts": {
+  "Разберём на живой схеме, почему изменение": "Разберём на живой схеме, чем изменяемые типы отличаются от неизменяемых. Запускай шаги и наблюдай за ссылками.",
+  "memory_example.py": "mutability.py",
+  "Слева будет подсвечиваться": "Следи за строками кода и за тем, появляется ли новый объект.",
+  "items.append(\"Python\")": "list, dict, set",
+  "меняет уже существующий список": "можно изменить на месте: все ссылки увидят новое содержимое.",
+  "items = [...]": "str, int, tuple",
+  "создаёт новый список и направляет": "нельзя изменить: вместо этого создаётся новый объект. Так же ведёт себя выражение с + для",
+  "return items": "b = a",
+  "сохраняет эту ссылку": "не копирует объект."
+ }
+}

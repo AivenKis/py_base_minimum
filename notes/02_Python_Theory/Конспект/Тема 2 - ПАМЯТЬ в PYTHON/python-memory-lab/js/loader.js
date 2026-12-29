@@ -12,6 +12,10 @@
       const hit = texts.find(([k]) => s === k || (k.length > 20 && s.startsWith(k)));
       if (hit) n.data = hit[1];
     }
+    document.querySelectorAll('.concept-card').forEach((card, i) => {
+      const [title, html] = (window.LESSON.cards || [])[i] || [];
+      if (title) { card.querySelector('h3').textContent = title; card.querySelector('p').innerHTML = html; }
+    });
     for (const src of ['js/script-1.js', 'js/script-2.js', 'js/poses.js']) {
       const s = document.createElement('script'); s.src = src; s.async = false; document.body.append(s);
     }

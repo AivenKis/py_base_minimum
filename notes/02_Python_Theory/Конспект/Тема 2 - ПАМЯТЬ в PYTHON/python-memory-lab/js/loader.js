@@ -5,7 +5,7 @@
     const res = await fetch(`lessons/${id}.json`);
     if (!res.ok) throw new Error(res.status);
     window.LESSON = await res.json();
-    for (const src of ['js/script-1.js', 'js/script-2.js']) {
+    for (const src of ['js/script-1.js', 'js/script-2.js', 'js/poses.js']) {
       const s = document.createElement('script'); s.src = src; s.async = false; document.body.append(s);
     }
   } catch (e) {

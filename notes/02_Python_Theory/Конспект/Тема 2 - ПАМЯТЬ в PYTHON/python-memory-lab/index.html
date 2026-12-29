@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#0f2740">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="css/mentor-design.css">
 </head>
 <body>
   <main class="app">
@@ -88,32 +89,40 @@
       </aside>
     </section>
 
-    <section class="mentor-panel" id="mentorPanel" aria-label="Советы Джея Питерса">
+    <section class="mentor-panel" id="mentorPanel" aria-label="Советы наставника">
       <div class="mentor-visual">
         <div class="mentor-orbit orbit-one"></div>
         <div class="mentor-orbit orbit-two"></div>
-        <svg class="mentor-avatar" id="mentorAvatar" viewBox="0 0 960 1280" role="img" aria-label="Джей Питерс — наставник по Python"><g class="m-jay"><defs><image id="ph-jay" href="assets/image-1.webp" width="960" height="1280"/><filter id="bl-jay"><feGaussianBlur stdDeviation="10"/></filter><mask id="mk-jay" maskUnits="userSpaceOnUse" x="0" y="0" width="960" height="1280"><polygon points="347,729 480,782 560,800 603,836 578,871 507,885 489,916 400,942 382,880 418,818" fill="#fff" filter="url(#bl-jay)"/></mask></defs><use href="#ph-jay"/><g class="m-hand"><use href="#ph-jay" mask="url(#mk-jay)"/></g></g><g class="m-helena"><defs><image id="ph-helena" href="assets/image-2.webp" width="960" height="1280"/><filter id="bl-helena"><feGaussianBlur stdDeviation="10"/></filter><mask id="mk-helena" maskUnits="userSpaceOnUse" x="0" y="0" width="960" height="1280"><polygon points="263,773 306,775 377,885 444,939 480,1022 409,1013 329,1035 231,999 222,951 284,898 334,880" fill="#fff" filter="url(#bl-helena)"/></mask></defs><use href="#ph-helena"/><g class="m-hand"><use href="#ph-helena" mask="url(#mk-helena)"/></g></g></svg>
-        <div class="m-wave" aria-hidden="true"><i style="animation-delay:-0s"></i><i style="animation-delay:-0.5s"></i><i style="animation-delay:-0.2s"></i><i style="animation-delay:-0.7s"></i><i style="animation-delay:-0.35s"></i><i style="animation-delay:-0.6s"></i><i style="animation-delay:-0.1s"></i><i style="animation-delay:-0.45s"></i><i style="animation-delay:-0.25s"></i></div><div class="mentor-caption"><span class="mentor-online-dot"></span> ДЖЕЙ ПИТЕРС · НАСТАВНИК</div>
+        <div class="mentor-avatar" id="mentorAvatar" data-m="jay" data-pose="idle" role="img" aria-label="Джей Питерс — наставник по Python">
+          <img class="mentor-portrait" id="mentorPortrait" src="assets/mentors/jay_idle.webp" alt="Джей Питерс в мантии с символикой Python, блокнотом и ручкой" width="512" height="512">
+        </div>
+        <div class="m-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="mentor-caption"><span class="mentor-online-dot"></span> <span id="mentorCaptionText">ДЖЕЙ ПИТЕРС · НАСТАВНИК</span></div>
       </div>
       <div class="mentor-message-wrap">
-        <div class="mentor-message-head"><span class="mentor-spark">✦</span><span id="mentorReactionTitle">Совет от Джея Питерса</span><span class="m-pick" role="group" aria-label="Выбор наставника"><button type="button" data-m="jay">Джей</button><button type="button" data-m="helena">Хелена</button></span><span class="mentor-step-tag" id="mentorStepTag">Шаг 1</span></div>
+        <div class="mentor-message-head"><span class="mentor-spark">✦</span><span id="mentorReactionTitle">Совет от Джея Питерса</span><span class="mentor-step-tag" id="mentorStepTag">Шаг 1</span></div>
         <p class="mentor-message" id="mentorMessage">Привет! Меня зовут Джей Питерс. Давай разберёмся, как Python связывает имена с объектами. Нажми «Играть» — и будем двигаться вместе.</p>
-        <div class="mentor-footnote"><span>🤖</span> Подсказки меняются вместе с выполнением кода</div>
+        <div class="mentor-picker" role="group" aria-label="Выбор наставника">
+          <span class="mentor-picker-label">Наставник:</span>
+          <button type="button" class="mentor-choice" data-m="jay" aria-pressed="true"><img src="assets/mentors/jay_idle.webp" alt=""><span>Джей Питерс</span></button>
+          <button type="button" class="mentor-choice" data-m="helena" aria-pressed="false"><img src="assets/mentors/helena_idle.webp" alt=""><span>Хелена Скай</span></button>
+        </div>
+        <div class="mentor-footnote"><span>✎</span> Наставник делает заметки по мере прохождения урока</div>
       </div>
       <div class="mentor-bubble-decoration" aria-hidden="true"><span>Py</span><span>{ }</span><span>↗</span></div>
     </section>
 
 
 
-    <section class="voice-panel" aria-label="Озвучка Джея Питерса">
+    <section class="voice-panel" aria-label="Озвучка наставника">
       <div class="voice-top">
         <div>
-          <div class="voice-title"><span class="voice-title-icon">♫</span> Джей Питерс может озвучивать урок</div>
+          <div class="voice-title" id="voiceTitle"><span class="voice-title-icon">♫</span> Джей Питерс может озвучивать урок</div>
           <div class="voice-description">Голос синтезируется браузером — аудиофайлы и регистрация не нужны.</div>
         </div>
       </div>
       <div class="voice-controls">
-        <label class="voice-toggle" for="autoSpeakSteps"><input id="autoSpeakSteps" type="checkbox"><span>Озвучивать шаги и комментарии Джея Питерса</span></label>
+        <label class="voice-toggle" for="autoSpeakSteps"><input id="autoSpeakSteps" type="checkbox"><span>Озвучивать шаги и комментарии наставника</span></label>
         <select class="voice-control-select" id="voiceSelect" aria-label="Голос озвучки"><option value="">Автоматический русский голос</option></select>
         <select class="voice-control-select" id="voiceRate" aria-label="Скорость речи">
           <option value="0.82">Медленно</option><option value="0.95" selected>Обычно</option><option value="1.08">Быстрее</option>
@@ -127,9 +136,9 @@
     <section class="quiz-section" id="quizSection" aria-label="Викторина по Python" hidden>
       <div class="quiz-heading">
         <div>
-          <div class="quiz-eyebrow">JAY PETERS · ПРОВЕРКА ЗНАНИЙ</div>
+          <div class="quiz-eyebrow">PYTHON · ПРОВЕРКА ЗНАНИЙ</div>
           <h2>Проверим, как ты понял работу памяти?</h2>
-          <p class="quiz-subtitle">8 вопросов по этому примеру. Выбирай ответ — Джей Питерс объяснит, почему он верный или нет.</p>
+          <p class="quiz-subtitle">8 вопросов по этому примеру. Выбирай ответ — наставник объяснит, почему он верный или нет.</p>
         </div>
         <button class="quiz-close" id="closeQuizBtn" type="button" aria-label="Закрыть викторину">×</button>
       </div>

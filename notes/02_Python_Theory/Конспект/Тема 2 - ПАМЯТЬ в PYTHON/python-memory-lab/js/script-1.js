@@ -117,7 +117,7 @@
     stepControlPlaceholder.appendChild(stepControlPanel);
 
     // Правая закреплённая колонка: редактор кода располагается над картой памяти.
-    // Левая колонка предназначена для объяснений и наставника Джея Питерса.
+    // Левая колонка предназначена для объяснений и выбранного наставника.
     const lessonLayout = $('lessonLayout');
     const lessonMain = lessonLayout.querySelector('.lesson-main');
     const codePanel = lessonMain.querySelector('.code-panel');
@@ -375,7 +375,7 @@
     }
 
     function reactMentor(message, mood = 'neutral', shouldSpeak = false) {
-      $('mentorMessage').textContent = message;
+      $('mentorMessage').textContent = window.mentorText ? window.mentorText(message) : message;
       const panel = $('mentorPanel');
       panel.classList.remove('is-reacting', 'reaction-good', 'reaction-try');
       if (mood === 'good') panel.classList.add('reaction-good');
@@ -394,7 +394,7 @@
 
     function updateMentor(index, announce = true) {
       const message = MENTOR_MESSAGES[index] || MENTOR_MESSAGES[MENTOR_MESSAGES.length - 1];
-      $('mentorMessage').textContent = message;
+      $('mentorMessage').textContent = window.mentorText ? window.mentorText(message) : message;
       $('mentorStepTag').textContent = `Шаг ${index + 1} / ${steps.length}`;
       if (announce) {
         const panel = $('mentorPanel');
@@ -697,7 +697,7 @@
     document.head.appendChild(consoleStyle);
 
 
-    // ---------------------- Озвучка Джея Питерса ----------------------
+    // ---------------------- Озвучка выбранного наставника ----------------------
     const speechSupported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
     let speechVoices = [];
     let speechRunId = 0;
@@ -776,13 +776,13 @@
         if (runId !== speechRunId) return;
         $('mentorAvatar').classList.add('is-speaking');
         $('mentorPanel').classList.add('is-speaking');
-        setVoiceStatus('Джей Питерс комментирует твой ответ…', true);
+        setVoiceStatus('Наставник комментирует твой ответ…', true);
       };
       utterance.onend = () => {
         if (runId !== speechRunId) return;
         $('mentorAvatar').classList.remove('is-speaking');
         $('mentorPanel').classList.remove('is-speaking');
-        setVoiceStatus('Комментарий Джея Питерса завершён.');
+        setVoiceStatus('Комментарий наставника завершён.');
       };
       utterance.onerror = event => {
         if (runId !== speechRunId || event.error === 'canceled' || event.error === 'interrupted') return;
@@ -889,7 +889,7 @@
         queue.startedAt = Date.now();
         $('mentorAvatar').classList.add('is-speaking');
         $('mentorPanel').classList.add('is-speaking');
-        setVoiceStatus(`Джей Питерс озвучивает шаг ${queue.stepIndex + 1} · фраза ${partNumber} из ${queue.chunks.length}`, true);
+        setVoiceStatus(`Наставник озвучивает шаг ${queue.stepIndex + 1} · фраза ${partNumber} из ${queue.chunks.length}`, true);
       };
       utterance.onboundary = event => {
         if (queue !== activeStepSpeech || queue.runId !== speechRunId || token !== queue.utteranceToken) return;

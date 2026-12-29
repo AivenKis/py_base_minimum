@@ -24,5 +24,23 @@
     card.append(el('b', `Задание ${i + 1}`), el('pre', task.code), input, button, result);
     box.append(card);
   });
-  document.querySelector('.lesson-main').append(box);
+  // задания открываются после последнего шага на месте блока с кодом
+  const code = document.querySelector('.code-panel');
+  const label = document.getElementById('stepLabel');
+  const back = el('button', 'Показать код', 'to-code'); back.type = 'button';
+  const again = el('button', 'Вернуться к заданиям', 'to-tasks'); again.type = 'button';
+  const show = tasks => { box.hidden = !tasks; code.hidden = tasks; again.hidden = tasks || !done; };
+  let done = false;
+  back.onclick = () => show(false);
+  again.onclick = () => show(true);
+  box.prepend(back);
+  code.before(again, box);
+  const sync = () => {
+    const [current, total] = (label.textContent.match(/\d+/g) || []).map(Number);
+    const last = total && current === total;
+    if (last) done = true;
+    show(!!last);
+  };
+  new MutationObserver(sync).observe(label, { childList: true, characterData: true, subtree: true });
+  sync();
 })();

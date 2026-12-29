@@ -49,3 +49,11 @@
 @media (max-width:900px), (orientation:landscape) and (max-height:600px){
  body .app .lesson-visuals .code-panel,body .app .lesson-visuals .code-area,body .app .lesson-visuals .code-area .code{height:auto!important;max-height:none!important;min-height:0!important;flex:none!important;overflow-y:visible!important}
 }
+/* горизонтальная ориентация и узкие окна: элементы панели не наезжают друг на друга */
+@media (max-width:900px), (orientation:landscape) and (max-height:600px){
+ body .app .player-dock .control-panel{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px!important}
+ body .app .control-panel .control-buttons{display:flex!important;flex:0 0 auto;gap:6px!important;width:auto!important}
+ body .app .control-panel .control-buttons .control-btn{flex:0 0 auto;margin:0!important}
+ body .app .control-panel .timeline{flex:1 1 140px;min-width:0!important;margin:0!important;padding:0 10px!important}
+ body .app .control-panel .timeline input{width:100%;margin:0}
+}

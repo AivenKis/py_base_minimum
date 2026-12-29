@@ -37,7 +37,7 @@ try { saved = localStorage.getItem('mentor') || 'jay'; } catch (e) {}
 show(saved);
 buttons.forEach(b => b.onclick = () => { try { localStorage.setItem('mentor', b.dataset.m); } catch (e) {} show(b.dataset.m); });
 const themeBtn = document.getElementById('theme');
-const paint = light => { document.body.classList.toggle('light', light); themeBtn.textContent = light ? '☾ Тёмная тема' : '☼ Светлая тема'; };
+const paint = light => { document.body.classList.toggle('light', light); themeBtn.textContent = light ? '☾ Тёмная тема' : '☼ Светлая тема'; document.querySelectorAll('.mentors button').forEach(b => b.querySelector('img').src = `assets/mentors/${b.dataset.m}_idle${light ? '_light' : ''}.webp`); };
 try { paint(localStorage.getItem('theme') === 'light'); } catch (e) { paint(false); }
 themeBtn.onclick = () => { const light = !document.body.classList.contains('light'); paint(light); try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {} };
 const box = document.getElementById('topics');

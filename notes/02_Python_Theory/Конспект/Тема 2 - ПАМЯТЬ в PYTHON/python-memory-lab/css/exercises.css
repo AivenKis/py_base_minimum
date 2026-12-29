@@ -6,3 +6,7 @@
 .exercise button{font:inherit;padding:8px 16px;border-radius:99px;border:0;background:#ffd43b;color:#17324f;cursor:pointer}
 .exercise[data-result=ok] p{border-left:4px solid #2eae6e;padding-left:8px}
 .exercise[data-result=no] p{border-left:4px solid #e0762f;padding-left:8px}
+.exercises[hidden],.code-panel[hidden],.to-tasks[hidden]{display:none!important}
+.exercises{margin:0 0 16px}
+.to-code,.to-tasks{font:inherit;padding:6px 14px;border-radius:99px;border:1px solid #3776ab;background:transparent;color:inherit;cursor:pointer;margin-bottom:8px}
+@media (min-width:901px) and (min-height:601px){.exercises{max-height:65vh;overflow:auto;flex:none}}

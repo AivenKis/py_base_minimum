@@ -344,7 +344,7 @@
       const previous = select.value;
       select.innerHTML = '<option value="">Автоматический русский голос</option>';
       const sorted = speechVoices.map((voice, index) => ({ voice, index }))
-        .sort((a, b) => Number(b.voice.lang.toLowerCase().startsWith('ru')) - Number(a.voice.lang.toLowerCase().startsWith('ru')));
+        .sort((a, b) => Number(b.voice.lang.toLowerCase().startsWith(window.LANG === 'en' ? 'en' : 'ru')) - Number(a.voice.lang.toLowerCase().startsWith(window.LANG === 'en' ? 'en' : 'ru')));
       sorted.forEach(({ voice, index }) => {
         const option = document.createElement('option');
         option.value = String(index);
@@ -352,7 +352,7 @@
         select.appendChild(option);
       });
       if ([...select.options].some(option => option.value === previous)) select.value = previous;
-      const russian = speechVoices.some(voice => voice.lang && voice.lang.toLowerCase().startsWith('ru'));
+      const russian = speechVoices.some(voice => voice.lang && voice.lang.toLowerCase().startsWith(window.LANG === 'en' ? 'en' : 'ru'));
       if (speechVoices.length && russian) {
         setVoiceStatus('Голоса загружены. Можно включить автоматическую озвучку или слушать шаги по одному.');
       } else if (speechVoices.length) {
@@ -388,14 +388,14 @@
       activeStepSpeech = null;
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(window.mentorText(text));
-      utterance.lang = 'ru-RU';
+      utterance.lang = (window.LANG === 'en' ? 'en-US' : 'ru-RU');
       utterance.rate = Number($('voiceRate').value) || 0.95;
       utterance.pitch = window.mentorId === 'helena' ? 1.2 : 1.03;
       const selectedIndex = $('voiceSelect').value;
-      const selectedVoice = selectedIndex !== '' ? speechVoices[Number(selectedIndex)] : speechVoices.find(voice => voice.lang && voice.lang.toLowerCase().startsWith('ru'));
+      const selectedVoice = selectedIndex !== '' ? speechVoices[Number(selectedIndex)] : speechVoices.find(voice => voice.lang && voice.lang.toLowerCase().startsWith(window.LANG === 'en' ? 'en' : 'ru'));
       if (selectedVoice) {
         utterance.voice = selectedVoice;
-        utterance.lang = selectedVoice.lang || 'ru-RU';
+        utterance.lang = selectedVoice.lang || (window.LANG === 'en' ? 'en-US' : 'ru-RU');
       }
       utterance.onstart = () => {
         if (runId !== speechRunId) return;
@@ -470,17 +470,17 @@
 
     function configureUtterance(text) {
       const utterance = new SpeechSynthesisUtterance(window.mentorText(text));
-      utterance.lang = 'ru-RU';
+      utterance.lang = (window.LANG === 'en' ? 'en-US' : 'ru-RU');
       utterance.rate = Number($('voiceRate').value) || 0.95;
       utterance.pitch = window.mentorId === 'helena' ? 1.2 : 1.03;
       const selectedIndex = $('voiceSelect').value;
       const selectedVoice = selectedIndex !== ''
         ? speechVoices[Number(selectedIndex)]
         : (window.mentorId === 'helena' && speechVoices.find(v => /^ru/i.test(v.lang) && /irina|milena|svetlana|katya|alena|female/i.test(v.name)))
-          || speechVoices.find(voice => voice.lang && voice.lang.toLowerCase().startsWith('ru'));
+          || speechVoices.find(voice => voice.lang && voice.lang.toLowerCase().startsWith(window.LANG === 'en' ? 'en' : 'ru'));
       if (selectedVoice) {
         utterance.voice = selectedVoice;
-        utterance.lang = selectedVoice.lang || 'ru-RU';
+        utterance.lang = selectedVoice.lang || (window.LANG === 'en' ? 'en-US' : 'ru-RU');
       }
       return utterance;
     }

@@ -24,12 +24,14 @@ button{font:inherit;color:inherit;background:var(--box);border:2px solid #3776ab
 </style></head><body><main>
 <header><h1>Шпаргалки по Python</h1><button id="theme" type="button"></button></header>
 <div class="mentors" role="group" aria-label="Выбор наставника">
-<button type="button" data-m="jay"><img src="assets/mentors/jay_idle.webp" alt=""><span>Джей Питерс</span></button>
+<button type="button" data-m="jay"><img src="assets/mentors/jay_idle.webp" alt=""><span id="n-jay">Джей Питерс</span></button>
 <button type="button" data-m="helena"><img src="assets/mentors/helena_idle.webp" alt=""><span>Хелена Скай</span></button>
 </div>
 <div id="topics">Загружаю темы…</div>
 </main>
+<script src="js/lang.js"></script>
 <script>
+if (window.LANG === 'en') { document.getElementById('n-jay').textContent = 'Jay Peters'; document.querySelector('[data-m=helena] span').textContent = 'Helena Sky'; }
 const buttons = document.querySelectorAll('button[data-m]');
 const show = id => buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.m === id));
 let saved = 'jay';
@@ -45,11 +47,12 @@ fetch('lessons/index.json').then(r => r.json()).then(list => {
   box.textContent = '';
   for (const t of list) {
     const a = document.createElement('a'); a.className = 'card'; a.href = `lesson.html?id=${t.id}`;
-    const h = document.createElement('b'); h.textContent = t.title;
-    const p = document.createElement('div'); p.textContent = t.text;
+    const h = document.createElement('b'); h.textContent = window.LANG === 'en' && t.title_en || t.title;
+    const p = document.createElement('div'); p.textContent = window.LANG === 'en' && t.text_en || t.text;
     a.append(h, p); box.append(a);
   }
 }).catch(() => box.textContent = 'Не удалось загрузить список тем.');
 </script>
+<script src="js/i18n.js"></script>
 <script src="js/pwa.js"></script>
 </body></html>

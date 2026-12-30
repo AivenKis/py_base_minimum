@@ -2,11 +2,15 @@
  {
   "id": "memory",
   "title": "Память в Python",
-  "text": "Переменные, ссылки, изменяемые объекты и стек вызовов"
+  "text": "Переменные, ссылки, изменяемые объекты и стек вызовов",
+  "title_en": "Memory in Python",
+  "text_en": "Lesson text is not translated yet: opens in Russian"
  },
  {
   "id": "mutability",
   "title": "Изменяемые и неизменяемые типы",
-  "text": "str, tuple и list: мутация, перепривязка и копии"
+  "text": "str, tuple и list: мутация, перепривязка и копии",
+  "title_en": "Mutable and immutable types",
+  "text_en": "str, tuple and list: mutation, rebinding and copies"
  }
 ]

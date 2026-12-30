@@ -1,0 +1,244 @@
+{
+ "steps": [
+  {
+   "title": "The program has not started",
+   "stage": "Setup",
+   "description": "Every Python object has a type, a value and an identity (id). A name only refers to an object. A mutable object can change its content and keep its id. An immutable one cannot: a new object appears instead.",
+   "takeaway": "Watch this: does the object change, or does the name move to another one?",
+   "focus": "The whole map",
+   "focusDetail": "Compare the memory map with the explanation."
+  },
+  {
+   "title": "Defining update()",
+   "stage": "Definition",
+   "description": "The def statement creates a function object and binds the name update to it. The body does not run yet.",
+   "takeaway": "A function is an object too.",
+   "focus": "update \u2192 FUNC\u00b701",
+   "focusDetail": "Compare the memory map with the explanation."
+  },
+  {
+   "title": "name = \"QA\"",
+   "stage": "Creation",
+   "description": "The literal \"QA\" gives a str object and name is bound to it. Strings are immutable: name[0] = \"X\" raises TypeError.",
+   "takeaway": "Any change to a string produces a new string.",
+   "focus": "name \u2192 STR\u00b701",
+   "focusDetail": "Compare the memory map with the explanation."
+  },
+  {
+   "title": "alias = name",
+   "stage": "Reference",
+   "description": "alias = name does not copy the string. Both names refer to one object, so name is alias is True.",
+   "takeaway": "Predict: what happens to name after alias += \" Lead\"?",
+   "focus": "alias \u2192 STR\u00b701",
+   "focusDetail": "Compare the memory map with the explanation."
+  },
+  {
+   "title": "alias += \" Lead\"",
+   "stage": "New object",
+   "description": "A string cannot change, so += builds a new string and rebinds alias. name still refers to \"QA\".",
+   "takeaway": "Answer: name stays \"QA\".",
+   "focus": "alias \u2192 STR\u00b702",
+   "focusDetail": "Compare the memory map with the explanation."
+  },
+  {
+   "title": "point = (1, 2)",
+   "stage": "Creation",
+   "description": "(1, 2) is a tuple. Its set of references is fixed: you cannot replace, add or remove items.",
+   "takeaway": "A list inside a tuple can still be changed.",
+   "focus": "point \u2192 TUPLE\u00b701",
+   "focusDetail": "Compare the memory map with the explanation."
+  },
+  {
+   "title": "point += (3,)",
+   "stage": "New object",
+   "description": "point += (3,) creates a new tuple and rebinds point. Nothing refers to the old one, so its memory can be freed.",
+   "takeaway": "Same rule as for strings.",
+   "focus": "point \u2192 TUPLE\u00b702",
+   "focusDetail": "Compare the memory map with the explanation."
+  },
+  {
+   "title": "skills = [\"Java\"]",
+   "stage": "Creation",
+   "description": "[\"Java\"] is a list. It is mutable: you can add, remove and replace items while its id stays the same.",
+   "takeaway": "Mutable types: list, dict, set.",
+   "focus": "skills \u2192 LIST\u00b701",
+   "focusDetail": "Compare the memory map with the explanation."
+  },
+  {
+   "title": "backup = skills",
+   "stage": "Reference",
+   "description": "backup = skills gives the same list a second name. For a copy use skills.copy(), list(skills) or skills[:].",
+   "takeaway": "Predict: what will skills contain after backup += [\"SQL\"]?",
+   "focus": "backup \u2192 LIST\u00b701",
+   "focusDetail": "Compare the memory map with the explanation."
+  },
+  {
+   "title": "backup += [\"SQL\"]",
+   "stage": "Mutation",
+   "description": "For a list, += extends the existing object like extend(), so the change is visible through skills.",
+   "takeaway": "Answer: skills is now [\"Java\", \"SQL\"].",
+   "focus": "LIST\u00b701 changed",
+   "focusDetail": "Compare the memory map with the explanation."
+  },
+  {
+   "title": "Calling update(skills)",
+   "stage": "Call",
+   "description": "Calling update(skills) creates a local scope where items refers to the same list. No copy is made.",
+   "takeaway": "The argument is the same object under a new name.",
+   "focus": "items \u2192 LIST\u00b701",
+   "focusDetail": "Compare the memory map with the explanation."
+  },
+  {
+   "title": "items.append(\"Python\")",
+   "stage": "Mutation",
+   "description": "items.append(\"Python\") changes the shared list. append() itself returns None.",
+   "takeaway": "Predict: will the next line change the same list?",
+   "focus": "LIST\u00b701 changed",
+   "focusDetail": "Compare the memory map with the explanation."
+  },
+  {
+   "title": "items = items + [\"Git\"]",
+   "stage": "Rebinding",
+   "description": "items + [\"Git\"] builds a new list first, then items moves to it. skills and backup keep the old list without \"Git\".",
+   "takeaway": "Answer: no. a = a + b creates a new object, a += b changes a list in place.",
+   "focus": "items \u2192 LIST\u00b702",
+   "focusDetail": "Compare the memory map with the explanation."
+  },
+  {
+   "title": "return items",
+   "stage": "Return",
+   "description": "return hands the caller a reference to the new list.",
+   "takeaway": "A reference is returned, not a copy.",
+   "focus": "Returning LIST\u00b702",
+   "focusDetail": "Compare the memory map with the explanation."
+  },
+  {
+   "title": "result gets the list",
+   "stage": "Finish",
+   "description": "result is bound to the new list and the local name items disappears with the function scope.",
+   "takeaway": "An object lives while something refers to it.",
+   "focus": "result \u2192 LIST\u00b702",
+   "focusDetail": "Compare the memory map with the explanation."
+  },
+  {
+   "title": "Printing the results",
+   "stage": "Summary",
+   "description": "There are two lists: skills and backup refer to the first, result to the second. name and alias point to different strings, point to a new tuple.",
+   "takeaway": "Say it aloud: why did skills get \"Python\" but not \"Git\"?",
+   "focus": "Result",
+   "focusDetail": "Compare the memory map with the explanation."
+  }
+ ],
+ "MENTOR_MESSAGES": [
+  "Hi! I'm Jay Peters. Think of names as tags and objects as boxes. Today you learn to tell changing what is inside a box from moving a tag.",
+  "Python has remembered the function. Nothing inside has run yet.",
+  "Methods like upper() return a new string. If you don't save it, it is lost.",
+  "Two tags on one box. Assignment never copies by itself.",
+  "The string is immutable, so what changed is where alias points.",
+  "A tuple is a sealed box, but a mutable object inside it stays mutable.",
+  "It looks like appending, but it is a new box. The comma in (3,) is required.",
+  "Now the box has an open lid.",
+  "The name backup is misleading: there is no copy. And copy() is shallow.",
+  "Same operator as for alias, different behaviour: the type decides.",
+  "Three names now see one list: skills, backup and items.",
+  "Never write items = items.append(\"Python\"): you would lose the list.",
+  "Only the local tag moved. With items += [\"Git\"] the outside would see it too.",
+  "Whether the list survives depends on the caller saving it.",
+  "How many lists are there now, and which names refer to each?",
+  "If you said that append changed the shared list while + made a new one for items only, you got it. Now try the quiz.",
+  "Lesson complete. Try the quiz."
+ ],
+ "QUIZ_QUESTIONS": [
+  {
+   "question": "Which type is mutable?",
+   "options": [
+    "str",
+    "tuple",
+    "list",
+    "int"
+   ],
+   "answer": 2,
+   "explanation": "A list can be changed in place."
+  },
+  {
+   "question": "What is name after alias += \" Lead\"?",
+   "options": [
+    "QA",
+    "QA Lead",
+    "Lead",
+    "Error"
+   ],
+   "answer": 0,
+   "explanation": "A new string was created."
+  },
+  {
+   "question": "What is in skills after backup += [\"SQL\"]?",
+   "options": [
+    "['Java']",
+    "['Java', 'SQL']",
+    "['SQL']",
+    "Error"
+   ],
+   "answer": 1,
+   "explanation": "backup and skills are one list."
+  },
+  {
+   "question": "What does items = items + [\"Git\"] do?",
+   "options": [
+    "Changes the list",
+    "Creates a new list",
+    "Deletes the list",
+    "Copies the function"
+   ],
+   "answer": 1,
+   "explanation": "The + operator creates a new object."
+  },
+  {
+   "question": "How do you make a shallow copy of a list?",
+   "options": [
+    "b = a",
+    "b = a.copy()",
+    "b += a",
+    "b = id(a)"
+   ],
+   "answer": 1,
+   "explanation": "copy() creates a new list."
+  },
+  {
+   "question": "What is in skills after update?",
+   "options": [
+    "['Java', 'SQL', 'Python', 'Git']",
+    "['Java', 'SQL', 'Python']",
+    "['Java', 'SQL']",
+    "['Java']"
+   ],
+   "answer": 1,
+   "explanation": "append is visible outside, + made another list."
+  }
+ ],
+ "explanations": [
+  "upper() returns a new string that is never saved.",
+  "The tuple keeps the same references, but the list inside is mutable.",
+  "a + [2] made a new list for a. b changed the old one in place.",
+  "The copy is shallow: outer lists differ, the inner one is shared."
+ ],
+ "cards": [
+  [
+   "Object mutation",
+   "<code>list</code>, <code>dict</code> and <code>set</code> can change in place."
+  ],
+  [
+   "New object",
+   "<code>str</code>, <code>int</code> and <code>tuple</code> cannot change."
+  ],
+  [
+   "Copy or same reference",
+   "<code>backup = skills</code> does not copy. Use <code>skills.copy()</code>."
+  ]
+ ],
+ "texts": {
+  "memory_example.py": "mutability.py",
+  "\u0427\u0442\u043e \u043f\u0440\u043e\u0438\u0441\u0445\u043e\u0434\u0438\u0442": "What happens",
+  "\u0420\u0430\u0437\u0431\u0435\u0440\u0451\u043c \u043d\u0430 \u0436\u0438\u0432\u043e\u0439 \u0441\u0445\u0435\u043c\u0435": "See how mutable and immutable types differ. Run the steps and watch the references."
+ }
+}

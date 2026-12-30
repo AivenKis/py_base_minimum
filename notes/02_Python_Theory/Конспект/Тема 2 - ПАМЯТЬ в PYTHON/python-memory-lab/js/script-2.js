@@ -1,6 +1,6 @@
 
 (()=>{
-const pairs=[['JAY PETERS','HELENA SKY'],['Джея Питерса','Хелены Скай'],['ДЖЕЙ ПИТЕРС · НАСТАВНИК','ХЕЛЕНА СКАЙ · НАСТАВНИЦА'],['Джей Питерс','Хелена Скай']];
+const pairs=[['Jay Peters','Helena Sky'],['JAY PETERS','HELENA SKY'],['Джея Питерса','Хелены Скай'],['ДЖЕЙ ПИТЕРС · НАСТАВНИК','ХЕЛЕНА СКАЙ · НАСТАВНИЦА'],['Джей Питерс','Хелена Скай']];
 window.mentorId='jay';
 try{window.mentorId=localStorage.getItem('mentor')||'jay'}catch(e){}
 window.mentorText=t=>pairs.reduce((s,[j,h])=>window.mentorId==='helena'?s.split(j).join(h):s.split(h).join(j),t);

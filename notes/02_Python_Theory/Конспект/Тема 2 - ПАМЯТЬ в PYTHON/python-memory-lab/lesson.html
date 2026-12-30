@@ -61,13 +61,17 @@
     <section class="control-panel" id="stepControlPanel" aria-label="Управление шагами">
       <div class="control-buttons">
         <button class="control-btn" id="restartBtn" type="button" title="Сначала" aria-label="Сначала">↺</button>
-        <button class="control-btn" id="prevBtn" type="button" title="Назад" aria-label="Назад">←</button>
+        <button class="control-btn step-nav-btn step-nav-prev" id="prevBtn" type="button" title="Назад" aria-label="Назад">
+          <svg class="step-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.8 5.5 8.3 12l6.5 6.5" /></svg>
+        </button>
         <button class="control-btn primary play-control" id="playBtn" type="button"
                 data-state="idle" aria-label="Играть" title="Играть">
           <span class="play-control-icon" aria-hidden="true"></span>
           <span class="play-control-label" id="playBtnLabel">Играть</span>
         </button>
-        <button class="control-btn" id="nextBtn" type="button" title="Вперёд" aria-label="Вперёд">→</button>
+        <button class="control-btn step-nav-btn step-nav-next" id="nextBtn" type="button" title="Вперёд" aria-label="Вперёд">
+          <svg class="step-nav-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.2 5.5 6.5 6.5-6.5 6.5" /></svg>
+        </button>
       </div>
       <div class="timeline">
         <div class="timeline-top"><span id="stepLabel">Шаг 1 из 16</span><strong id="stepPercent">0%</strong></div>

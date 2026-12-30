@@ -1616,3 +1616,138 @@ body.light .play-control-label { color:#29435f; }
   .control-btn.primary.play-control,
   .play-control-icon { transition:none !important; }
 }
+
+
+/* Glass step-navigation buttons — visually paired with the Play/Pause glass icon. */
+.control-btn.step-nav-btn {
+  position:relative;
+  isolation:isolate;
+  display:grid !important;
+  place-items:center;
+  flex:0 0 48px;
+  width:48px;
+  min-width:48px !important;
+  height:48px;
+  padding:0 !important;
+  overflow:hidden;
+  border:1px solid rgba(210,232,255,.58) !important;
+  border-radius:50% !important;
+  color:#e4f8ff;
+  background:
+    radial-gradient(ellipse at 32% 22%, rgba(255,255,255,.62), transparent 36%),
+    radial-gradient(ellipse at 68% 78%, rgba(118,156,255,.20), transparent 52%),
+    linear-gradient(145deg, rgba(176,224,255,.23), rgba(128,151,226,.13) 58%, rgba(255,255,255,.08)) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.72),
+    inset 0 -5px 12px rgba(73,116,190,.12),
+    0 5px 18px rgba(69,126,207,.17),
+    0 0 0 1px rgba(255,255,255,.06);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, filter .18s ease;
+}
+.control-btn.step-nav-btn::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:4px;
+  border:1px solid rgba(255,255,255,.27);
+  border-radius:50%;
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.22);
+  pointer-events:none;
+}
+.control-btn.step-nav-btn::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:48%;
+  height:24%;
+  top:9%;
+  left:23%;
+  border-radius:50%;
+  background:rgba(255,255,255,.20);
+  filter:blur(6px);
+  pointer-events:none;
+}
+.step-nav-icon {
+  display:block;
+  width:21px;
+  height:21px;
+  overflow:visible;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.35;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 1px 2px rgba(27,76,145,.35));
+  transition:transform .18s ease, filter .18s ease;
+}
+.step-nav-prev .step-nav-icon { transform:translateX(-1px); }
+.step-nav-next .step-nav-icon { transform:translateX(1px); }
+.control-btn.step-nav-btn:hover:not(:disabled) {
+  border-color:rgba(220,244,255,.9) !important;
+  filter:brightness(1.09);
+  transform:translateY(-1px) scale(1.035);
+  box-shadow:
+    inset 0 1px 3px rgba(255,255,255,.8),
+    inset 0 -5px 12px rgba(73,116,190,.10),
+    0 7px 23px rgba(69,142,225,.25),
+    0 0 0 3px rgba(98,229,208,.08);
+}
+.control-btn.step-nav-btn:active:not(:disabled) {
+  transform:scale(.94);
+  filter:brightness(.98);
+  box-shadow:inset 0 2px 8px rgba(39,81,143,.17), 0 2px 8px rgba(69,126,207,.12);
+}
+.control-btn.step-nav-btn:focus-visible {
+  outline:3px solid rgba(98,229,208,.72);
+  outline-offset:3px;
+}
+.control-btn.step-nav-btn:disabled {
+  opacity:.34;
+  filter:saturate(.55);
+  cursor:not-allowed;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.35), 0 2px 7px rgba(20,40,80,.08);
+}
+
+/* The light theme uses a brighter frosted-glass surface and a darker readable arrow. */
+body.light .control-btn.step-nav-btn {
+  color:#375879 !important;
+  border-color:rgba(255,255,255,.95) !important;
+  background:
+    radial-gradient(ellipse at 32% 22%, rgba(255,255,255,.98), transparent 38%),
+    radial-gradient(ellipse at 70% 78%, rgba(126,174,230,.22), transparent 55%),
+    linear-gradient(145deg, rgba(255,255,255,.96), rgba(226,239,255,.78) 58%, rgba(249,252,255,.94)) !important;
+  box-shadow:
+    inset 0 1px 3px rgba(255,255,255,1),
+    inset 0 -5px 12px rgba(100,145,204,.10),
+    0 5px 17px rgba(91,129,181,.16),
+    0 0 0 1px rgba(255,255,255,.7);
+}
+body.light .control-btn.step-nav-btn::before {
+  border-color:rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.85);
+}
+body.light .control-btn.step-nav-btn::after { background:rgba(255,255,255,.64); }
+body.light .step-nav-icon { filter:drop-shadow(0 1px 1px rgba(255,255,255,.9)); }
+body.light .control-btn.step-nav-btn:hover:not(:disabled) {
+  border-color:#fff !important;
+  box-shadow:
+    inset 0 1px 3px #fff,
+    inset 0 -5px 12px rgba(100,145,204,.08),
+    0 7px 21px rgba(91,129,181,.22),
+    0 0 0 3px rgba(86,154,220,.09);
+}
+body.light .control-btn.step-nav-btn:disabled { opacity:.38; }
+
+@media (max-width:900px) {
+  .control-btn.step-nav-btn { flex-basis:44px; width:44px; min-width:44px !important; height:44px; }
+  .step-nav-icon { width:19px; height:19px; }
+}
+@media (max-width:520px) {
+  .control-btn.step-nav-btn { flex-basis:40px; width:40px; min-width:40px !important; height:40px; }
+  .step-nav-icon { width:18px; height:18px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .control-btn.step-nav-btn, .step-nav-icon { transition:none !important; }
+}

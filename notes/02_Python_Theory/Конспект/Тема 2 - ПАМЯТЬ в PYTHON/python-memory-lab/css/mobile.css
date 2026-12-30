@@ -181,7 +181,7 @@
     display: flex !important;
     position: relative !important;
     inset: auto !important;
-    order: 0 !important;
+    order: 1 !important;
     flex: 0 0 auto !important;
     flex-direction: column !important;
     width: 100% !important;
@@ -246,7 +246,7 @@
 
   body .app .app-scroll-area .lesson-layout > .lesson-main {
     display: flex !important;
-    order: 1 !important;
+    order: 0 !important;
     flex: 0 0 auto !important;
     flex-direction: column !important;
     width: 100% !important;
@@ -564,4 +564,12 @@
   }
   body .app .control-panel .control-buttons { display: grid !important; grid-template-columns: repeat(4, 48px) !important; gap: 4px !important; }
   body .app .control-panel .control-buttons > .control-btn { width:48px !important; min-width:48px !important; height:48px !important; min-height:48px !important; }
+}
+
+
+/* POCO/phone reading order: mentor and explanation first, visual workspace after.
+   Keep the app-scroll-area as the scroll container; do not pin visuals to the top. */
+@media (max-width: 900px), (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+  body .app .app-scroll-area .lesson-layout > .lesson-main { order: 0 !important; }
+  body .app .app-scroll-area .lesson-layout > .lesson-visuals { order: 1 !important; }
 }

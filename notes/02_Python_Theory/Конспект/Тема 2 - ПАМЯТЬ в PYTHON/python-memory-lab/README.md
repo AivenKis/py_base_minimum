@@ -77,3 +77,12 @@ When switching RU/EN, the current step and quiz progress are saved and restored.
 - Короткий альбомный экран телефона (высота CSS viewport до 520 px) больше не попадает в планшетный фиксированный режим.
 - Планшетный двухколоночный режим применяется только при альбомной ориентации и высоте CSS viewport от 520 px.
 - Код, карта памяти и пояснения доступны через прокручиваемую область.
+
+
+## POCO scroll order and desktop toolbar fix
+
+- On phones, the lesson reading order is restored: mentor/explanation first, then code and memory visualization.
+- The existing `.app-scroll-area` remains the vertical scroll container; no global page-scroll lock was added.
+- On desktop, Restart / Previous / Play / Next use a fixed flex row with 48px non-overlapping hit areas and a 4px gap.
+- The old voice-pinned `min-width:124px` Play rule is explicitly overridden.
+- Service Worker cache namespace is `memory-lab-poco-scrollfix2`.

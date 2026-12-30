@@ -2159,3 +2159,64 @@ body.light #playBtn[data-state="pause"] .play-control-icon {
     gap: 0 !important;
   }
 }
+
+
+/* DESKTOP TRANSPORT HIT-AREA FIX
+   The voice-pinned Play button previously kept min-width:124px from an older
+   rule. It overlapped the Previous/Next hit areas. Use a fixed flex row so
+   each control owns exactly one 48px-wide, non-overlapping hit target. */
+@media (min-width: 901px) {
+  #stepControlPanel .control-buttons {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    width: max-content !important;
+    min-width: 0 !important;
+    position: relative !important;
+    isolation: isolate;
+  }
+  #stepControlPanel .control-buttons > #restartBtn,
+  #stepControlPanel .control-buttons > #prevBtn,
+  #stepControlPanel .control-buttons > #playBtn,
+  #stepControlPanel .control-buttons > #nextBtn {
+    position: relative !important;
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    transform-origin: center center !important;
+  }
+  #stepControlPanel .control-buttons > #playBtn {
+    padding: 0 !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+  }
+  #stepControlPanel .control-buttons > #playBtn .play-control-icon {
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    pointer-events: none !important;
+  }
+  /* Keep the Play hit area fixed; animate only its icon, never the button box. */
+  #stepControlPanel .control-buttons > #playBtn:hover:not(:disabled),
+  #stepControlPanel .control-buttons > #playBtn:active:not(:disabled) {
+    transform: none !important;
+  }
+  #stepControlPanel .control-buttons > #playBtn:hover:not(:disabled) .play-control-icon {
+    transform: scale(1.035);
+  }
+  #stepControlPanel .control-buttons > #playBtn:active:not(:disabled) .play-control-icon {
+    transform: scale(.94);
+  }
+}

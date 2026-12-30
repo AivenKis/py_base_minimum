@@ -4,21 +4,19 @@
     "type": "split",
     "children": [
       {
-        "id": "1e44ea8bdd798902",
+        "id": "90ce9656875637d7",
         "type": "tabs",
         "children": [
           {
-            "id": "ee291c10700932a4",
+            "id": "0f9c9999dde7a920",
             "type": "leaf",
             "state": {
-              "type": "split-diff-view",
+              "type": "html-page-viewer",
               "state": {
-                "aFile": ".obsidian/plugins/adaptive-practice/practice-index.json",
-                "bFile": ".obsidian/plugins/adaptive-practice/practice-index.json",
-                "aRef": ""
+                "file": "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python-memory-lab/index.html"
               },
-              "icon": "diff",
-              "title": "Diff: practice-index.json  (Working Tree)"
+              "icon": "file-code-2",
+              "title": "index"
             }
           }
         ]
@@ -203,7 +201,7 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "ee291c10700932a4",
+  "active": "0f9c9999dde7a920",
   "lastOpenFiles": [
     "notes/02_Python_Theory/Конспект/Тема 3 -  Shallow Copy и Deep Copy/Тема 3 -  Shallow Copy и Deep Copy.md",
     "notes/02_Python_Theory/Lessons/lesson_1.py",

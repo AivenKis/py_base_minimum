@@ -44,3 +44,10 @@ Changing RU/EN saves the current lesson state and restores it without triggering
 
 ### Language switch: silent mentor transition (build 2026-12-30)
 When switching RU/EN, the current step and quiz progress are saved and restored. The restored step updates lesson text and visualization, but does not trigger the mentor writing/reaction animation or automatic speech. Normal mentor animations remain enabled for genuine step changes after restoration. The one-time suppression flag is cleared after the restore completes. Service-worker cache namespace: `memory-lab-playglass6`.
+
+
+### Desktop toolbar spacing (build 2026-12-30)
+- Desktop transport controls use a fixed four-column grid: Restart, Previous, Play/Pause, Next.
+- Every control is 48×48 px with a uniform 4 px gap and centered contents.
+- Mobile/tablet rules are unchanged.
+- CSS cache key and Service Worker namespace updated to `playglass7` / `memory-lab-playglass7`.

@@ -2120,3 +2120,42 @@ body.light #playBtn[data-state="pause"] .play-control-icon {
   .control-buttons .control-btn.primary.play-control,
   .control-buttons .play-control-icon { transition:none !important; }
 }
+
+
+/* DESKTOP TOOLBAR SPACING FIX (playglass7)
+   Use fixed equal tracks so Restart, Previous, Play and Next have identical
+   dimensions, a single consistent 4px gap and a compact aligned group.
+   Mobile layouts keep their existing touch-friendly sizing and spacing. */
+@media (min-width: 901px) {
+  .control-panel.voice-pinned .control-buttons,
+  .control-panel .control-buttons {
+    display: grid !important;
+    grid-template-columns: repeat(4, 48px) !important;
+    grid-auto-rows: 48px !important;
+    align-items: center !important;
+    justify-content: start !important;
+    justify-items: center !important;
+    column-gap: 4px !important;
+    row-gap: 0 !important;
+    gap: 4px !important;
+    width: max-content !important;
+    flex: none !important;
+  }
+
+  .control-panel .control-buttons > .control-btn {
+    width: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    margin: 0 !important;
+    justify-self: center !important;
+    align-self: center !important;
+  }
+
+  .control-panel .control-buttons > #playBtn {
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+}

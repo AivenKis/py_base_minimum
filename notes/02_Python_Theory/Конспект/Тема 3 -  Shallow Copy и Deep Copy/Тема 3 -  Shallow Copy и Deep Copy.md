@@ -386,11 +386,8 @@ print(deep_copy)
 Запомни:
 
 - `second = first` — второе имя указывает на тот же объект.
-    
 - `first.copy()` — новый внешний список, но вложенные объекты общие.
-    
 - `copy.deepcopy(first)` — глубокое копирование вложенной структуры.
-    
 
 Есть ещё одна тонкость: `deepcopy()` не обязан создавать новые копии абсолютно всех объектов без исключения. Например, неизменяемые объекты могут безопасно использоваться совместно.
 
@@ -400,7 +397,7 @@ print(deep_copy)
 
 Например:
 
-```
+```python
 base_payload = {
     "user": {
         "name": "Ivan",
@@ -414,13 +411,13 @@ base_payload = {
 
 Ты создаёшь копию:
 
-```
+```python
 test_payload = base_payload.copy()
 ```
 
 Затем меняешь роль пользователя:
 
-```
+```python
 test_payload["user"]["role"] = "Admin"
 ```
 
@@ -430,14 +427,13 @@ test_payload["user"]["role"] = "Admin"
 
 Для независимого тестового набора лучше использовать:
 
-```
+```python
 import copy
 
 test_payload = copy.deepcopy(base_payload)
 ```
 
 Теперь можно изменять тестовые данные, не затрагивая исходный шаблон.
-
 Это особенно полезно при подготовке данных для параметризованных тестов Pytest.
 
 # **7. Проверим понимание. Первый небольшой эксперимент**
@@ -446,7 +442,7 @@ test_payload = copy.deepcopy(base_payload)
 
 Посмотри на код:
 
-```
+```python
 import copy
 
 original = [
@@ -465,23 +461,69 @@ print(shallow_copy)
 print(deep_copy)
 ```
 
-**Вопрос 1. Что выведет** `print(original)`**?**
+<div style="background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 20px 24px; color: #1f2937; font-family: sans-serif; max-width: 720px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
 
-[['QA', 'DevOps'], ['Python', 'Selenium']]
-[['QA', 'DevOps', 'Pytest'], ['Python', 'Selenium']]
-[['QA', 'DevOps'], ['Python', 'Selenium', 'Postman']]
+  <div style="padding-bottom: 18px; border-bottom: 1px solid #f1f5f9; margin-bottom: 18px;">
+    <div style="font-size: 15px; font-weight: 600; color: #111827; margin-bottom: 12px;">
+      Вопрос 1. Что выведет <code style="background-color: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-weight: 400;">print(original)</code> ?
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #1e293b;">
+      <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+        <input type="radio" name="copy_q1" style="width: 18px; height: 18px; accent-color: #2563eb; cursor: pointer; margin: 0;">
+        <span>[['QA', 'DevOps'], ['Python', 'Selenium']]</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+        <input type="radio" name="copy_q1" style="width: 18px; height: 18px; accent-color: #2563eb; cursor: pointer; margin: 0;">
+        <span>[['QA', 'DevOps', 'Pytest'], ['Python', 'Selenium']]</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+        <input type="radio" name="copy_q1" style="width: 18px; height: 18px; accent-color: #2563eb; cursor: pointer; margin: 0;">
+        <span>[['QA', 'DevOps'], ['Python', 'Selenium', 'Postman']]</span>
+      </label>
+    </div>
+  </div>
 
-**Вопрос 2. Что выведет** `print(shallow_copy)`**?**
+  <div style="padding-bottom: 18px; border-bottom: 1px solid #f1f5f9; margin-bottom: 18px;">
+    <div style="font-size: 15px; font-weight: 600; color: #111827; margin-bottom: 12px;">
+      Вопрос 2. Что выведет <code style="background-color: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-weight: 400;">print(shallow_copy)</code> ?
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #1e293b;">
+      <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+        <input type="radio" name="copy_q2" style="width: 18px; height: 18px; accent-color: #2563eb; cursor: pointer; margin: 0;">
+        <span>[['QA', 'DevOps'], ['Python', 'Selenium']]</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+        <input type="radio" name="copy_q2" style="width: 18px; height: 18px; accent-color: #2563eb; cursor: pointer; margin: 0;">
+        <span>[['QA', 'DevOps', 'Pytest'], ['Python', 'Selenium']]</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+        <input type="radio" name="copy_q2" style="width: 18px; height: 18px; accent-color: #2563eb; cursor: pointer; margin: 0;">
+        <span>[['QA', 'DevOps'], ['Python', 'Selenium', 'Postman']]</span>
+      </label>
+    </div>
+  </div>
 
-[['QA', 'DevOps'], ['Python', 'Selenium']]
-[['QA', 'DevOps', 'Pytest'], ['Python', 'Selenium']]
-[['QA', 'DevOps'], ['Python', 'Selenium', 'Postman']]
+  <div>
+    <div style="font-size: 15px; font-weight: 600; color: #111827; margin-bottom: 12px;">
+      Вопрос 3. Что выведет <code style="background-color: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-weight: 400;">print(deep_copy)</code> ?
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #1e293b;">
+      <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+        <input type="radio" name="copy_q3" style="width: 18px; height: 18px; accent-color: #2563eb; cursor: pointer; margin: 0;">
+        <span>[['QA', 'DevOps'], ['Python', 'Selenium']]</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+        <input type="radio" name="copy_q3" style="width: 18px; height: 18px; accent-color: #2563eb; cursor: pointer; margin: 0;">
+        <span>[['QA', 'DevOps', 'Pytest'], ['Python', 'Selenium']]</span>
+      </label>
+      <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+        <input type="radio" name="copy_q3" style="width: 18px; height: 18px; accent-color: #2563eb; cursor: pointer; margin: 0;">
+        <span>[['QA', 'DevOps'], ['Python', 'Selenium', 'Postman']]</span>
+      </label>
+    </div>
+  </div>
 
-**Вопрос 3. Что выведет** `print(deep_copy)`**?**
-
-[['QA', 'DevOps'], ['Python', 'Selenium']]
-[['QA', 'DevOps', 'Pytest'], ['Python', 'Selenium']]
-[['QA', 'DevOps'], ['Python', 'Selenium', 'Postman']]
+</div>
 
 **Вопрос 4. Объясни своими словами, почему получились именно такие результаты.**
 

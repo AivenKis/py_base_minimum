@@ -4,19 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "90ce9656875637d7",
+        "id": "1ed9a0bd5f28628a",
         "type": "tabs",
         "children": [
           {
-            "id": "0f9c9999dde7a920",
+            "id": "e5583b44f1bb0bcd",
             "type": "leaf",
             "state": {
-              "type": "html-page-viewer",
+              "type": "markdown",
               "state": {
-                "file": "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python-memory-lab/index.html"
+                "file": "notes/02_Python_Theory/Конспект/Тема 3 -  Shallow Copy и Deep Copy/Тема 3 -  Shallow Copy и Deep Copy.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
-              "icon": "file-code-2",
-              "title": "index"
+              "icon": "lucide-file",
+              "title": "Тема 3 -  Shallow Copy и Deep Copy"
             }
           }
         ]
@@ -201,8 +206,9 @@
       "vscode-editor:Create Code File": false
     }
   },
-  "active": "0f9c9999dde7a920",
+  "active": "e5583b44f1bb0bcd",
   "lastOpenFiles": [
+    "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python-memory-lab/index.html",
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python-memory-lab/assets/ui/play-circle-light.webp",
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python-memory-lab/assets/ui/play-circle-dark.webp",
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python-memory-lab/assets/ui/pause-circle-light.webp",
@@ -211,7 +217,6 @@
     "notes/02_Python_Theory/Lessons/lesson_1.py",
     "notes/02_Python_Theory/Конспект/Тема 3 -  Shallow Copy и Deep Copy",
     "notes/02_Python_Theory/Lessons/lesson_2.py",
-    "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python-memory-lab/index.html",
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/Тема 2 — Как устроена память в Python.md",
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python_memory_lab_updated.html",
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python_memory_lab_updated.html.crdownload",
@@ -247,7 +252,6 @@
     "notes/01_Python_Basics/qa.png",
     "notes/02_Python_Theory/Конспект/img.png",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/4. Pytest.md",
-    "Вложения/6. Pytest - monkeypatch, как обмануть input().png",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/2. Организация файлов в проекте.md"
   ]
 }

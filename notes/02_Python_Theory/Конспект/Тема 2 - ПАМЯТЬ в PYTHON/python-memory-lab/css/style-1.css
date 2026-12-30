@@ -1091,7 +1091,7 @@ body.has-voice-dock .lesson-memory { top:auto !important; }
   .lesson-layout { grid-template-rows:minmax(0,7fr) minmax(125px,3.2fr) !important; }
 }
 @media (orientation:landscape) and (max-width:900px) {
-  .topline, .hero { display:none !important; }
+  .hero { display:none !important; }
   .app-scroll-area { padding:4px 6px 6px; }
   .lesson-layout {
     grid-template-rows:minmax(0,1fr) 58px !important;

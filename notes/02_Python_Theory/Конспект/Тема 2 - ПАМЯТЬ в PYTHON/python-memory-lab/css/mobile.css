@@ -84,86 +84,283 @@
   }
 }
 
-/* Lenovo Xiaoxin / Android tablets: use a real two-column workspace in landscape.
-   The previous low-height mobile rule collapsed everything into one tall column. */
 
-
-/* Portrait tablets and phones: keep the code + memory workspace visible together,
-   then allow the lesson text below it to scroll normally. */
-@media (max-width: 900px) {
+/* ============================================================
+   PHONE / NARROW TOUCH LAYOUT — scrollable, not clipped.
+   Covers portrait phones and short landscape phones such as POCO M5s.
+   Tablet landscape is handled by the more specific rule below.
+   ============================================================ */
+@media (max-width: 900px), (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
   html, body {
-    height: auto !important;
+    width: 100% !important;
+    height: 100% !important;
     min-height: 100% !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
+    overflow: hidden !important;
+    overscroll-behavior: none;
   }
+
   body .app {
     display: flex !important;
     flex-direction: column !important;
-    height: auto !important;
-    min-height: 100dvh !important;
-    overflow: visible !important;
-  }
-  body .app .app-scroll-area {
-    display: block !important;
-    flex: 1 1 auto !important;
-    height: auto !important;
-    min-height: 0 !important;
-    overflow-x: hidden !important;
-    overflow-y: visible !important;
-    padding: 10px 9px 24px !important;
-  }
-  body .app .lesson-layout {
-    display: flex !important;
-    flex-direction: column !important;
     width: 100% !important;
-    height: auto !important;
+    height: 100dvh !important;
     min-height: 0 !important;
     max-height: none !important;
-    overflow: visible !important;
-    gap: 12px !important;
+    overflow: hidden !important;
   }
-  body .app .lesson-layout > .lesson-visuals {
-    display: flex !important;
-    order: 0 !important;
+
+  body .app > .player-dock {
     position: relative !important;
     top: auto !important;
+    flex: 0 0 auto !important;
     width: 100% !important;
-    height: min(58dvh, 560px) !important;
-    min-height: 340px !important;
-    max-height: 560px !important;
-    overflow: hidden !important;
+    z-index: 3000 !important;
+    padding: 4px 6px !important;
+  }
+
+  /* The lesson content itself is the scroll container. This works reliably
+     in Android Chrome/WebView where body scrolling may be suppressed by 100dvh. */
+  body .app > .app-scroll-area {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain !important;
+    touch-action: pan-y !important;
+    padding: 5px 8px 18px !important;
+    scrollbar-width: thin;
+  }
+
+  /* Keep the language and theme controls visible in both orientations. */
+  body .app .app-scroll-area > .topline {
+    display: flex !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 80 !important;
+    flex: 0 0 32px !important;
+    min-height: 32px !important;
+    width: 100% !important;
+    margin: 0 0 6px !important;
+    padding: 2px 4px !important;
+    background: var(--bg, #0b1220) !important;
+  }
+  body .app .app-scroll-area > .topline .top-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+  }
+  body .app .app-scroll-area > .topline .status { display: none !important; }
+  body .app .app-scroll-area > .topline #langBtn {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
     flex: 0 0 auto !important;
   }
-  body .app .lesson-layout > .lesson-main {
+  body .app .app-scroll-area > .topline .theme-btn { display: inline-flex !important; }
+  body .app .app-scroll-area > .hero { display: none !important; }
+
+  body .app .app-scroll-area .lesson-layout {
     display: flex !important;
-    order: 1 !important;
+    flex: 0 0 auto !important;
     flex-direction: column !important;
     width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
     overflow: visible !important;
+    gap: 10px !important;
   }
-  body .app .lesson-visuals > .code-panel { flex: 0 0 51% !important; max-height: 51% !important; min-height: 0 !important; }
-  body .app .lesson-visuals > .lesson-memory { flex: 1 1 0 !important; min-height: 0 !important; }
+
+  body .app .app-scroll-area .lesson-layout > .lesson-visuals {
+    display: flex !important;
+    position: relative !important;
+    inset: auto !important;
+    order: 0 !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    gap: 9px !important;
+  }
+
+  body .app .app-scroll-area .lesson-visuals > .code-panel {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: clamp(210px, 30dvh, 285px) !important;
+    min-height: 210px !important;
+    max-height: 285px !important;
+    overflow: hidden !important;
+  }
+  body .app .app-scroll-area .lesson-visuals > .code-panel .code-area {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+  body .app .app-scroll-area .lesson-visuals > .code-panel .code {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+  }
+
+  body .app .app-scroll-area .lesson-visuals > .lesson-memory {
+    display: flex !important;
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: clamp(300px, 48dvh, 440px) !important;
+    min-height: 300px !important;
+    max-height: 440px !important;
+    overflow: hidden !important;
+  }
+  body .app .app-scroll-area .lesson-visuals > .lesson-memory > .memory-panel {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: hidden !important;
+  }
+  body .app .app-scroll-area .lesson-visuals .memory-scroll {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior: contain !important;
+  }
+
+  body .app .app-scroll-area .lesson-layout > .lesson-main {
+    display: flex !important;
+    order: 1 !important;
+    flex: 0 0 auto !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    gap: 9px !important;
+    padding: 0 0 10px !important;
+  }
+  body .app .app-scroll-area .lesson-main > #mentorPanel {
+    display: grid !important;
+    position: relative !important;
+    top: auto !important;
+    order: 0 !important;
+    flex: 0 0 auto !important;
+    grid-template-columns: 76px minmax(0, 1fr) !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 112px !important;
+    padding: 8px 10px !important;
+    gap: 9px !important;
+  }
+  body .app .app-scroll-area #mentorPanel .mentor-visual {
+    position: relative !important;
+    display: flex !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 88px !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  body .app .app-scroll-area #mentorPanel .mentor-avatar,
+  body .app .app-scroll-area #mentorPanel .mentor-avatar.is-speaking {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 76px !important;
+    height: 92px !important;
+    max-width: 100% !important;
+    max-height: 96px !important;
+    object-fit: contain !important;
+    transform: none !important;
+  }
+  body .app .app-scroll-area #mentorPanel .mentor-message-wrap {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    transform: none !important;
+    min-width: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  body .app .app-scroll-area #mentorPanel .mentor-message {
+    display: block !important;
+    max-height: none !important;
+    overflow: visible !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+
+  body .app .app-scroll-area .lesson-main > .explanation {
+    display: grid !important;
+    order: 1 !important;
+    flex: 0 0 auto !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 11px 12px !important;
+    gap: 0 !important;
+  }
+  body .app .app-scroll-area .lesson-main > .explanation .explain-side { display: none !important; }
+  body .app .app-scroll-area .lesson-main > .console-card { display: block !important; order: 2 !important; flex: 0 0 auto !important; }
+  body .app .app-scroll-area .lesson-main > .voice-panel { display: block !important; order: 3 !important; flex: 0 0 auto !important; }
+  body .app .app-scroll-area .lesson-main > #quizSection:not([hidden]) { display: block !important; order: 4 !important; flex: 0 0 auto !important; }
+  body .app .app-scroll-area .lesson-main > #quizSection[hidden] { display: none !important; }
+  body .app .app-scroll-area .lesson-main > .bottom-grid { display: grid !important; order: 5 !important; flex: 0 0 auto !important; grid-template-columns: minmax(0, 1fr) !important; }
+  body .app .app-scroll-area .lesson-main > .footer-note { display: block !important; order: 6 !important; flex: 0 0 auto !important; }
+
+  body .app .player-dock .control-panel {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    height: auto !important;
+    max-height: none !important;
+    gap: 6px !important;
+  }
+  body .app .player-dock .control-panel .control-buttons { display: grid !important; grid-template-columns: repeat(4, 44px) !important; gap: 4px !important; flex: 0 0 auto !important; }
+  body .app .player-dock .control-panel .control-buttons > .control-btn { width:44px !important; min-width:44px !important; max-width:44px !important; height:44px !important; min-height:44px !important; max-height:44px !important; padding:0 !important; }
+  body .app .player-dock .control-panel .timeline { flex: 1 1 115px !important; min-width: 110px !important; margin: 0 !important; }
+  body .app .player-dock .control-panel .timeline input { width:100% !important; }
+  body .app .player-dock .control-panel .settings { display: flex !important; }
+  body .app .player-dock .control-panel .voice-quick-actions { display: flex !important; }
 }
 
-/* Touch devices: prevent delayed/double-tap zoom on the transport controls. */
-@media (pointer: coarse) {
-  #playBtn, #restartBtn, #prevBtn, #nextBtn {
-    touch-action: manipulation !important;
-    -webkit-tap-highlight-color: transparent !important;
-    user-select: none !important;
-    -webkit-user-select: none !important;
-    pointer-events: auto !important;
-  }
-  #playBtn .play-control-icon { pointer-events: none !important; }
+/* Compact landscape phone: keep the header and scroll the lesson rather than clipping it. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+  body .app .app-scroll-area > .topline { flex-basis: 30px !important; min-height: 30px !important; }
+  body .app .app-scroll-area .lesson-visuals > .code-panel { height: 205px !important; min-height: 205px !important; }
+  body .app .app-scroll-area .lesson-visuals > .lesson-memory { height: 300px !important; min-height: 300px !important; }
+  body .app .app-scroll-area #mentorPanel { min-height: 96px !important; grid-template-columns: 64px minmax(0, 1fr) !important; }
+  body .app .app-scroll-area #mentorPanel .mentor-visual { min-height: 76px !important; }
+  body .app .app-scroll-area #mentorPanel .mentor-avatar,
+  body .app .app-scroll-area #mentorPanel .mentor-avatar.is-speaking { width:64px !important; height:76px !important; }
+  body .app .app-scroll-area .lesson-main > .explanation .explain-main { padding:9px 11px !important; }
 }
 
 /* Final override: tablets in landscape must stay two-column even below 900 CSS px.
    This is intentionally last so generic phone rules cannot stack the workspace. */
-@media (pointer: coarse) and (min-width: 650px) and (max-width: 1200px) and (orientation: landscape) and (min-height: 440px) and (max-height: 850px) {
+@media (pointer: coarse) and (min-width: 650px) and (max-width: 1200px) and (orientation: landscape) and (min-height: 520px) and (max-height: 850px) {
   html, body {
     width: 100% !important;
     height: 100% !important;
@@ -202,6 +399,8 @@
     padding: 2px 4px !important;
     margin: 0 0 4px !important;
   }
+  body .app .app-scroll-area > .topline .top-actions { display:flex !important; align-items:center !important; gap:6px !important; }
+  body .app .app-scroll-area > .topline #langBtn { display:inline-flex !important; visibility:visible !important; }
   body .app .app-scroll-area > .hero {
     display: none !important;
   }

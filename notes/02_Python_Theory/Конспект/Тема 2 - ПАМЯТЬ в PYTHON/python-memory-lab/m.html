@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Прототип: телефон</title>
+<style>
+:root{--bg:#0a0f1e;--fg:#eef2ff;--box:#131c34;--mute:#93a0c0;--line:#2b3a63}
+body.light{--bg:#eef2fa;--fg:#14213d;--box:#fff;--mute:#5a6785;--line:#c3d2ea}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,sans-serif}
+#app{display:grid;height:100dvh;padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom);gap:6px;grid-template:"top" auto "code" auto "mem" minmax(0,1fr) "sheet" auto "nav" auto / minmax(0,1fr)}
+header{grid-area:top;display:flex;justify-content:space-between;align-items:center;padding-top:6px}
+a{color:inherit}
+#code{grid-area:code;margin:0;padding:6px 0;background:#111a30;color:#dbe4ff;border-radius:12px;font:13px/1.55 monospace;overflow:hidden}
+#code div{white-space:pre;padding:0 8px;overflow:hidden;text-overflow:ellipsis;min-height:1.55em}
+#code .now{background:#ffd43b33;box-shadow:inset 3px 0 #ffd43b}
+#mem{grid-area:mem;overflow:auto;background:var(--box);border-radius:12px;padding:8px}
+.obj{border:2px solid var(--c);border-radius:10px;padding:6px 8px;margin-bottom:6px}
+.obj.changed{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.name{display:inline-block;background:var(--c);color:#0a0f1e;font:700 13px monospace;border-radius:6px;padding:1px 7px;margin:0 4px 4px 0}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin:2px 4px 0 0;font:13px monospace}
+.chip.ref{border:2px solid var(--c);font-weight:700}
+small{color:var(--mute)}
+button{font:inherit;color:inherit;background:var(--box);border:1px solid var(--line);border-radius:14px;touch-action:manipulation}
+#all{width:100%;padding:8px}
+#sheet{grid-area:sheet;background:var(--box);border-radius:14px;padding:8px 10px;max-height:26dvh;overflow:auto;border:1px solid var(--line)}
+#sheet.open{max-height:60dvh}
+#sheet h2{font-size:16px;margin:0 0 4px}
+#sheet p{margin:4px 0}
+#tip{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+#tip img{width:48px;height:48px;border-radius:10px}
+#more{float:right;padding:2px 10px}
+nav{grid-area:nav;display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;padding-bottom:6px}
+nav button{height:56px;font-size:22px}
+#next{background:#ffd43b;color:#14213d;border:0;font-weight:700}
+@media (orientation:landscape){#app{grid-template:"top top" auto "code mem" minmax(0,1fr) "sheet mem" auto "nav mem" auto / 1fr 1fr}#sheet{max-height:28dvh}nav button{height:44px}#code{overflow:auto}}
+</style></head><body>
+<div id="app">
+<header><a href="index.html">← Темы</a><b id="count"></b><a href="lesson.html?id=copy">Полная версия</a></header>
+<pre id="code"></pre>
+<main id="mem"></main>
+<section id="sheet"><button id="more" type="button">Подробнее ▲</button><h2 id="title"></h2><p id="desc"></p><p><b id="take"></b></p><div id="tip"><img id="face" alt=""><span id="msg"></span></div></section>
+<nav><button id="prev" type="button" aria-label="Назад">←</button><button id="next" type="button">Далее →</button><button id="restart" type="button" aria-label="Сначала">↺</button></nav>
+</div>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id);
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  document.body.classList.toggle('light', get('theme') === 'light');
+  const helena = get('mentor') === 'helena';
+  const L = await (await fetch('lessons/copy.json')).json();
+  const COLORS = ['#5aa9e6', '#ffd43b', '#5fd39a', '#f08bb4', '#b794f6', '#ff9f5a', '#6fe0e0'];
+  const color = id => COLORS[L.OBJECTS.indexOf(id) % COLORS.length];
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let i = 0, all = false;
+  function draw() {
+    const s = L.steps[i], st = s.state, before = i ? L.steps[i - 1].state : st;
+    $('count').textContent = `Шаг ${i + 1} / ${L.steps.length}`;
+    // окно кода: две строки до текущей и две после
+    const from = Math.max(0, Math.min(s.line - 3, L.CODE.length - 5));
+    const full = matchMedia('(orientation:landscape)').matches;
+    $('code').innerHTML = L.CODE.map((c, n) => full || (n >= from && n < from + 5) ? `<div class="${n + 1 === s.line ? 'now' : ''}">${String(n + 1).padStart(2)}  ${esc(c)}</div>` : '').join('');
+    // объекты шага: изменившиеся, их соседи по ссылкам и те, на кого сменилось имя
+    const changed = Object.keys(st.heap).filter(id => JSON.stringify(st.heap[id]) !== JSON.stringify(before.heap[id]));
+    const focus = new Set(changed);
+    Object.entries(st.globals).forEach(([n, id]) => { if (before.globals[n] !== id) focus.add(id); });
+    Object.entries(st.heap).forEach(([id, items]) => items.forEach(x => {
+      if (x.ref && focus.has(x.ref)) focus.add(id);
+    }));
+    [...focus].forEach(id => st.heap[id].forEach(x => x.ref && focus.add(x.ref)));
+    const ids = Object.keys(st.heap);
+    const shown = all || !focus.size ? ids : ids.filter(id => focus.has(id));
+    shown.sort((a, b) => Object.values(st.globals).includes(b) - Object.values(st.globals).includes(a));
+    // пути вида original[0] для вложенных списков
+    const paths = id => Object.entries(st.globals).flatMap(([n, g]) => st.heap[g].map((x, k) => x.ref === id ? `${n}[${k}]` : '').filter(Boolean)).join(', ');
+    $('mem').innerHTML = (shown.map(id => {
+      const names = Object.keys(st.globals).filter(n => st.globals[n] === id);
+      return `<div class="obj${changed.includes(id) ? ' changed' : ''}" style="--c:${color(id)}">${names.map(n => `<span class="name">${n}</span>`).join('')}<small>${L.OBJECT_IDS[id]} ${paths(id)}</small><br>${st.heap[id].map(x => x.ref ? `<span class="chip ref" style="--c:${color(x.ref)}">→ ${L.OBJECT_IDS[x.ref]}</span>` : `<span class="chip">'${esc(x)}'</span>`).join('')}</div>`;
+    }).join('') || '<small>Объектов пока нет.</small>')
+      + (st.output.length ? `<div class="obj" style="--c:var(--line)"><small>Консоль</small><br>${st.output.map(esc).join('<br>')}</div>` : '')
+      + (ids.length > shown.length || (all && ids.length) ? `<button id="all" type="button">${all ? 'Только этот шаг' : `Вся схема (ещё ${ids.length - shown.length})`}</button>` : '');
+    if ($('all')) $('all').onclick = () => { all = !all; draw(); };
+    $('title').textContent = s.title; $('desc').textContent = s.description; $('take').textContent = s.takeaway;
+    const msg = L.MENTOR_MESSAGES[i];
+    $('msg').textContent = helena ? msg.replace('Джей Питерс', 'Хелена Скай') : msg;
+    $('face').src = `assets/mentors/${helena ? 'helena' : 'jay'}_idle.webp`;
+    $('prev').disabled = !i;
+    $('next').textContent = i === L.steps.length - 1 ? 'Задания →' : 'Далее →';
+    $('sheet').scrollTop = 0;
+  }
+  const go = n => { if (n >= 0 && n < L.steps.length) { i = n; all = false; draw(); } };
+  $('next').onclick = () => i === L.steps.length - 1 ? location.href = 'lesson.html?id=copy' : go(i + 1);
+  $('prev').onclick = () => go(i - 1);
+  $('restart').onclick = () => go(0);
+  $('more').onclick = () => { const o = $('sheet').classList.toggle('open'); $('more').textContent = o ? 'Свернуть ▼' : 'Подробнее ▲'; };
+  // свайп влево и вправо листает шаги
+  let x0, y0;
+  addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) go(i + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  addEventListener('resize', draw);
+  draw();
+})();
+</script>
+</body></html>

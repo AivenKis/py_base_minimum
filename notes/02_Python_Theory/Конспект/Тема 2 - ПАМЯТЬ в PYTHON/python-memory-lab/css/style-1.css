@@ -1751,3 +1751,167 @@ body.light .control-btn.step-nav-btn:disabled { opacity:.38; }
 @media (prefers-reduced-motion:reduce) {
   .control-btn.step-nav-btn, .step-nav-icon { transition:none !important; }
 }
+
+/* Unified Python-glass transport controls: icon-only playback, restart, and navigation. */
+.control-buttons .control-btn.restart-btn,
+.control-buttons .control-btn.primary.play-control,
+.control-buttons .control-btn.step-nav-btn {
+  position:relative;
+  isolation:isolate;
+  display:grid !important;
+  place-items:center;
+  flex:0 0 48px !important;
+  width:48px !important;
+  min-width:48px !important;
+  max-width:48px !important;
+  height:48px !important;
+  min-height:48px !important;
+  max-height:48px !important;
+  padding:0 !important;
+  border-radius:50% !important;
+  box-sizing:border-box;
+}
+
+/* Play/Pause has no visible text label; its accessible state remains in title and aria-label. */
+.control-buttons .control-btn.primary.play-control {
+  justify-content:center;
+  gap:0 !important;
+  border:1px solid rgba(210,232,255,.62) !important;
+  background:transparent !important;
+  box-shadow:0 4px 16px rgba(62,125,205,.14) !important;
+  overflow:visible;
+}
+.control-buttons .play-control-label { display:none !important; }
+.control-buttons .play-control-icon {
+  width:46px !important;
+  height:46px !important;
+  flex:0 0 46px !important;
+  border-radius:50%;
+  background-size:cover;
+}
+.control-buttons .control-btn.primary.play-control:hover:not(:disabled) {
+  border-color:rgba(98,229,208,.72) !important;
+  transform:translateY(-1px) scale(1.035);
+  box-shadow:0 7px 22px rgba(69,142,225,.22),0 0 0 3px rgba(98,229,208,.08) !important;
+}
+.control-buttons .control-btn.primary.play-control:active:not(:disabled) { transform:scale(.94); }
+body.light .control-buttons .control-btn.primary.play-control {
+  border-color:rgba(255,255,255,.98) !important;
+  box-shadow:0 5px 16px rgba(91,129,181,.18) !important;
+}
+body.light .control-buttons .control-btn.primary.play-control:hover:not(:disabled) {
+  border-color:#fff !important;
+  box-shadow:0 7px 22px rgba(91,129,181,.23),0 0 0 3px rgba(55,118,171,.08) !important;
+}
+
+/* Restart uses the same frosted glass surface as the step arrows. */
+.control-buttons .control-btn.restart-btn {
+  color:#e4f8ff !important;
+  border:1px solid rgba(210,232,255,.58) !important;
+  background:
+    radial-gradient(ellipse at 32% 22%, rgba(255,255,255,.62), transparent 36%),
+    radial-gradient(ellipse at 68% 78%, rgba(118,156,255,.20), transparent 52%),
+    linear-gradient(145deg, rgba(176,224,255,.23), rgba(128,151,226,.13) 58%, rgba(255,255,255,.08)) !important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.72),inset 0 -5px 12px rgba(73,116,190,.12),0 5px 18px rgba(69,126,207,.17),0 0 0 1px rgba(255,255,255,.06) !important;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, filter .18s ease;
+}
+.control-buttons .restart-btn::before {
+  content:""; position:absolute; z-index:-1; inset:4px;
+  border:1px solid rgba(255,255,255,.27); border-radius:50%;
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.22); pointer-events:none;
+}
+.control-buttons .restart-btn::after {
+  content:""; position:absolute; z-index:-1; width:48%; height:24%; top:9%; left:23%;
+  border-radius:50%; background:rgba(255,255,255,.20); filter:blur(6px); pointer-events:none;
+}
+.restart-icon {
+  display:block; width:21px; height:21px; fill:none; stroke:currentColor;
+  stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;
+  filter:drop-shadow(0 1px 2px rgba(27,76,145,.35));
+  transition:transform .25s ease;
+}
+.control-buttons .restart-btn:hover:not(:disabled) {
+  border-color:rgba(220,244,255,.9) !important; filter:brightness(1.09);
+  transform:translateY(-1px) scale(1.035);
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.8),0 7px 23px rgba(69,142,225,.25),0 0 0 3px rgba(98,229,208,.08) !important;
+}
+.control-buttons .restart-btn:hover:not(:disabled) .restart-icon { transform:rotate(-35deg); }
+.control-buttons .restart-btn:active:not(:disabled) { transform:scale(.94); }
+body.light .control-buttons .restart-btn {
+  color:#375879 !important;
+  border-color:rgba(255,255,255,.98) !important;
+  background:radial-gradient(ellipse at 32% 22%, #fff, transparent 38%),radial-gradient(ellipse at 70% 78%,rgba(126,174,230,.22),transparent 55%),linear-gradient(145deg,rgba(255,255,255,.98),rgba(226,239,255,.82) 58%,rgba(249,252,255,.96)) !important;
+  box-shadow:inset 0 1px 3px #fff,inset 0 -5px 12px rgba(100,145,204,.10),0 5px 17px rgba(91,129,181,.16),0 0 0 1px rgba(255,255,255,.7) !important;
+}
+body.light .control-buttons .restart-btn::before { border-color:rgba(255,255,255,.9); }
+body.light .control-buttons .restart-btn::after { background:rgba(255,255,255,.72); }
+
+/* Small language switch with a blue/yellow Python mark, matching the glass controls. */
+.lang-switch-btn {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-width:62px;
+  height:36px;
+  padding:4px 9px !important;
+  border:1px solid rgba(130,190,245,.5) !important;
+  border-radius:999px !important;
+  color:#e8f4ff !important;
+  background:radial-gradient(ellipse at 25% 15%,rgba(255,255,255,.22),transparent 45%),linear-gradient(145deg,rgba(55,118,171,.28),rgba(255,212,59,.11)) !important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.32),0 4px 14px rgba(35,91,150,.16),0 0 0 1px rgba(255,255,255,.035);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  font:800 11px/1 var(--sans);
+  letter-spacing:.08em;
+  cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,filter .18s ease;
+}
+.lang-python-mark { display:block; width:19px; height:19px; flex:none; filter:drop-shadow(0 1px 2px rgba(0,0,0,.18)); }
+.lang-python-mark .python-blue { fill:#3776ab; }
+.lang-python-mark .python-yellow { fill:#ffd43b; }
+.lang-python-mark .python-dot { fill:#fff; }
+.lang-switch-code { min-width:14px; text-align:center; }
+.lang-switch-btn:hover { transform:translateY(-1px); border-color:rgba(98,229,208,.75) !important; box-shadow:inset 0 1px 3px rgba(255,255,255,.45),0 7px 18px rgba(55,118,171,.22),0 0 0 3px rgba(98,229,208,.07); }
+.lang-switch-btn:active { transform:scale(.96); }
+.lang-switch-btn:focus-visible { outline:3px solid rgba(98,229,208,.72); outline-offset:3px; }
+body.light .lang-switch-btn {
+  color:#29435f !important;
+  border-color:rgba(255,255,255,.98) !important;
+  background:radial-gradient(ellipse at 25% 15%,#fff,transparent 45%),linear-gradient(145deg,rgba(224,240,255,.96),rgba(255,245,196,.72)) !important;
+  box-shadow:inset 0 1px 3px #fff,0 4px 14px rgba(91,129,181,.15),0 0 0 1px rgba(255,255,255,.72);
+}
+body.light .lang-switch-btn:hover { border-color:#fff !important; box-shadow:inset 0 1px 3px #fff,0 7px 18px rgba(91,129,181,.22),0 0 0 3px rgba(55,118,171,.08); }
+
+@media (max-width:900px) {
+  .control-buttons .control-btn.restart-btn,
+  .control-buttons .control-btn.primary.play-control,
+  .control-buttons .control-btn.step-nav-btn { flex-basis:44px !important; width:44px !important; min-width:44px !important; max-width:44px !important; height:44px !important; min-height:44px !important; max-height:44px !important; }
+  .control-buttons .play-control-icon { width:42px !important; height:42px !important; flex-basis:42px !important; }
+  .restart-icon { width:19px; height:19px; }
+  .step-nav-icon { width:19px; height:19px; }
+}
+@media (max-width:520px) {
+  .control-buttons .control-btn.restart-btn,
+  .control-buttons .control-btn.primary.play-control,
+  .control-buttons .control-btn.step-nav-btn { flex-basis:40px !important; width:40px !important; min-width:40px !important; max-width:40px !important; height:40px !important; min-height:40px !important; max-height:40px !important; }
+  .control-buttons .play-control-icon { width:38px !important; height:38px !important; flex-basis:38px !important; }
+  .restart-icon,.step-nav-icon { width:18px; height:18px; }
+  .lang-switch-btn { min-width:54px; height:32px; padding:3px 7px !important; gap:4px; font-size:10px; }
+  .lang-python-mark { width:17px; height:17px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .restart-btn,.restart-icon,.lang-switch-btn { transition:none !important; }
+}
+
+/* Keep all four transport buttons on one equal-size grid on compact layouts. */
+@media (max-width:620px) {
+  .control-buttons { grid-template-columns:repeat(4,44px) !important; justify-content:start; }
+  .control-panel.voice-pinned .control-buttons { grid-template-columns:repeat(4,44px) !important; }
+}
+@media (max-width:520px) {
+  .control-buttons { grid-template-columns:repeat(4,40px) !important; }
+  .control-panel.voice-pinned .control-buttons { grid-template-columns:repeat(4,40px) !important; }
+}

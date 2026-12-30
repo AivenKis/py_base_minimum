@@ -115,8 +115,7 @@
 
     function updatePlayButton() {
       const button = $('playBtn');
-      const label = $('playBtnLabel');
-      if (!button || !label) return;
+      if (!button) return;
 
       const isRunning = playbackMode !== null && !playbackPaused;
       const isPaused = playbackMode !== null && playbackPaused;
@@ -131,7 +130,7 @@
       button.setAttribute('aria-label', text);
       button.title = text;
       button.setAttribute('aria-pressed', String(isRunning));
-      label.textContent = text;
+      // Видимая подпись удалена: состояние передаётся через иконку и доступные aria/title.
     }
 
     function clearVoiceAdvanceTimer(preserveRemaining = false) {

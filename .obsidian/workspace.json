@@ -203,6 +203,10 @@
   },
   "active": "0f9c9999dde7a920",
   "lastOpenFiles": [
+    "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python-memory-lab/assets/ui/play-circle-light.webp",
+    "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python-memory-lab/assets/ui/play-circle-dark.webp",
+    "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python-memory-lab/assets/ui/pause-circle-light.webp",
+    "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python-memory-lab/assets/ui/pause-circle-dark.webp",
     "notes/02_Python_Theory/Конспект/Тема 3 -  Shallow Copy и Deep Copy/Тема 3 -  Shallow Copy и Deep Copy.md",
     "notes/02_Python_Theory/Lessons/lesson_1.py",
     "notes/02_Python_Theory/Конспект/Тема 3 -  Shallow Copy и Deep Copy",
@@ -244,9 +248,6 @@
     "notes/02_Python_Theory/Конспект/img.png",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/4. Pytest.md",
     "Вложения/6. Pytest - monkeypatch, как обмануть input().png",
-    "Вложения/5.1 Pytest - параметризация в тестах.png",
-    "Вложения/Pytest - программа курса.png",
-    "notes/05_Tools_for_testing_automation_on_Python/Pytest/2. Организация файлов в проекте.md",
-    "Вложения/03 - Зачем мы вызываем функцию через name = greet_user(...).png"
+    "notes/05_Tools_for_testing_automation_on_Python/Pytest/2. Организация файлов в проекте.md"
   ]
 }

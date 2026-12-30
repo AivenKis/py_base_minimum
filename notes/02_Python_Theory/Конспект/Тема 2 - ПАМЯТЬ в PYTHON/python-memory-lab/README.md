@@ -24,3 +24,12 @@
 - Play/Pause/Resume is an icon-only glass button, equal in size to the Back/Next arrows.
 - Restart uses a matching glass circular control.
 - The RU/EN language switch includes a blue/yellow Python mark and adapts to both themes.
+
+
+## Последнее обновление: круглая кнопка Play/Pause
+
+- Удалён дополнительный фон и рамка у кнопки Play/Pause.
+- Оставлена только круглая стеклянная иконка с прозрачными углами.
+- Диаметр кнопки совпадает с Restart и стрелками: 48 px на desktop, 44 px на компактных экранах, 40 px на узких экранах; на сенсорных устройствах все четыре кнопки выравниваются до 48 px.
+- Подготовлены отдельные ассеты для светлой/тёмной темы и состояний Play/Pause.
+- Service Worker обновлён до `memory-lab-playglass4`.

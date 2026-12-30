@@ -1915,3 +1915,94 @@ body.light .lang-switch-btn:hover { border-color:#fff !important; box-shadow:ins
   .control-buttons { grid-template-columns:repeat(4,40px) !important; }
   .control-panel.voice-pinned .control-buttons { grid-template-columns:repeat(4,40px) !important; }
 }
+
+
+/* Play control: keep only the circular glass icon, with no rectangular or extra button backdrop. */
+.control-buttons .control-btn.primary.play-control {
+  display:grid !important;
+  place-items:center !important;
+  flex:0 0 48px !important;
+  width:48px !important;
+  min-width:48px !important;
+  max-width:48px !important;
+  height:48px !important;
+  min-height:48px !important;
+  max-height:48px !important;
+  padding:0 !important;
+  gap:0 !important;
+  border:0 !important;
+  border-radius:50% !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  overflow:visible !important;
+  transform:none;
+}
+.control-buttons .control-btn.primary.play-control:hover:not(:disabled) {
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  transform:translateY(-1px) scale(1.04);
+}
+.control-buttons .control-btn.primary.play-control:active:not(:disabled) {
+  background:transparent !important;
+  box-shadow:none !important;
+  transform:scale(.94);
+}
+.control-buttons .control-btn.primary.play-control:focus-visible {
+  outline:2px solid rgba(98,229,208,.72);
+  outline-offset:3px;
+}
+.control-buttons .play-control-icon {
+  display:block !important;
+  flex:0 0 48px !important;
+  width:48px !important;
+  height:48px !important;
+  border:0 !important;
+  border-radius:50% !important;
+  background-color:transparent !important;
+  background-image:url("../assets/ui/play-circle-dark.webp") !important;
+  background-position:center !important;
+  background-repeat:no-repeat !important;
+  background-size:100% 100% !important;
+  box-shadow:none !important;
+  filter:drop-shadow(0 2px 5px rgba(49,104,181,.12));
+  transition:transform .18s ease,filter .18s ease;
+}
+#playBtn[data-state="pause"] .play-control-icon {
+  background-image:url("../assets/ui/pause-circle-dark.webp") !important;
+}
+.control-buttons .control-btn.primary.play-control:hover:not(:disabled) .play-control-icon {
+  filter:brightness(1.06) drop-shadow(0 3px 7px rgba(49,104,181,.18));
+}
+body.light .control-buttons .control-btn.primary.play-control,
+body.light .control-buttons .control-btn.primary.play-control:hover:not(:disabled),
+body.light .control-buttons .control-btn.primary.play-control:active:not(:disabled) {
+  border:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+body.light .control-buttons .play-control-icon {
+  background-image:url("../assets/ui/play-circle-light.webp") !important;
+  filter:drop-shadow(0 2px 5px rgba(91,129,181,.14));
+}
+body.light #playBtn[data-state="pause"] .play-control-icon {
+  background-image:url("../assets/ui/pause-circle-light.webp") !important;
+}
+@media (max-width:900px) {
+  .control-buttons .control-btn.primary.play-control {
+    flex-basis:44px !important; width:44px !important; min-width:44px !important; max-width:44px !important;
+    height:44px !important; min-height:44px !important; max-height:44px !important;
+  }
+  .control-buttons .play-control-icon { flex-basis:44px !important; width:44px !important; height:44px !important; }
+}
+@media (max-width:520px) {
+  .control-buttons .control-btn.primary.play-control {
+    flex-basis:40px !important; width:40px !important; min-width:40px !important; max-width:40px !important;
+    height:40px !important; min-height:40px !important; max-height:40px !important;
+  }
+  .control-buttons .play-control-icon { flex-basis:40px !important; width:40px !important; height:40px !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .control-buttons .control-btn.primary.play-control,
+  .control-buttons .play-control-icon { transition:none !important; }
+}

@@ -7,7 +7,7 @@
 body.light{--bg:#eef2fa;--fg:#14213d;--box:#fff;--mute:#5a6785;--line:#c3d2ea}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,sans-serif}
-#app{display:grid;height:100dvh;padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom);gap:6px;grid-template:"top" auto "code" auto "mem" minmax(0,1fr) "sheet" auto "nav" auto / minmax(0,1fr)}
+#app{display:grid;position:fixed;top:0;left:0;right:0;height:var(--h,100svh);padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom);gap:6px;grid-template:"top" auto "code" auto "mem" minmax(0,1fr) "sheet" auto "nav" auto / minmax(0,1fr)}
 header{grid-area:top;display:flex;justify-content:space-between;align-items:center;padding-top:6px}
 a{color:inherit}
 #code{grid-area:code;margin:0;padding:6px 0;background:#111a30;color:#dbe4ff;border-radius:12px;font:13px/1.55 monospace;overflow:hidden}
@@ -28,6 +28,11 @@ button{font:inherit;color:inherit;background:var(--box);border:1px solid var(--l
 #sheet p{margin:4px 0}
 #tip{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
 #tip img{width:48px;height:48px;border-radius:10px}
+#practice{position:fixed;inset:0;height:var(--h,100svh);overflow:auto;background:var(--bg);padding:12px}
+#practice[hidden]{display:none}
+#practice pre{background:#111a30;color:#dbe4ff;padding:10px;border-radius:10px;overflow:auto}
+#practice button,#practice input{min-height:48px;padding:8px 12px;margin:0 0 8px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--box);border:1px solid var(--line);border-radius:12px}
+#practice .ok{border:2px solid #2eae6e}#practice .no{border:2px solid #e0762f}
 #more{float:right;padding:2px 10px}
 nav{grid-area:nav;display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;padding-bottom:6px}
 nav button{height:56px;font-size:22px}
@@ -35,19 +40,24 @@ nav button{height:56px;font-size:22px}
 @media (orientation:landscape){#app{grid-template:"top top" auto "code mem" minmax(0,1fr) "sheet mem" auto "nav mem" auto / 1fr 1fr}#sheet{max-height:28dvh}nav button{height:44px}#code{overflow:auto}}
 </style></head><body>
 <div id="app">
-<header><a href="index.html">← Темы</a><b id="count"></b><a href="lesson.html?id=copy">Полная версия</a></header>
+<header><a href="index.html">← Темы</a><b id="count"></b><a id="full">Полная версия</a></header>
 <pre id="code"></pre>
 <main id="mem"></main>
 <section id="sheet"><button id="more" type="button">Подробнее ▲</button><h2 id="title"></h2><p id="desc"></p><p><b id="take"></b></p><div id="tip"><img id="face" alt=""><span id="msg"></span></div></section>
 <nav><button id="prev" type="button" aria-label="Назад">←</button><button id="next" type="button">Далее →</button><button id="restart" type="button" aria-label="Сначала">↺</button></nav>
 </div>
+<div id="practice" hidden></div>
 <script>
 (async () => {
   const $ = id => document.getElementById(id);
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   document.body.classList.toggle('light', get('theme') === 'light');
   const helena = get('mentor') === 'helena';
-  const L = await (await fetch('lessons/copy.json')).json();
+  const fit = () => document.documentElement.style.setProperty('--h', (window.visualViewport ? visualViewport.height : innerHeight) + 'px');
+  fit(); addEventListener('resize', fit); addEventListener('load', fit); addEventListener('pageshow', fit); window.visualViewport?.addEventListener('resize', fit); setTimeout(fit, 400);
+  const ID = (new URLSearchParams(location.search).get('id') || 'memory').replace(/[^a-z0-9-]/gi, '');
+  const L = await (await fetch(`lessons/${ID}.json`)).json();
+  $('full').href = `lesson.html?id=${ID}&full=1`;
   const COLORS = ['#5aa9e6', '#ffd43b', '#5fd39a', '#f08bb4', '#b794f6', '#ff9f5a', '#6fe0e0'];
   const color = id => COLORS[L.OBJECTS.indexOf(id) % COLORS.length];
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -63,18 +73,22 @@ nav button{height:56px;font-size:22px}
     const changed = Object.keys(st.heap).filter(id => JSON.stringify(st.heap[id]) !== JSON.stringify(before.heap[id]));
     const focus = new Set(changed);
     Object.entries(st.globals).forEach(([n, id]) => { if (before.globals[n] !== id) focus.add(id); });
-    Object.entries(st.heap).forEach(([id, items]) => items.forEach(x => {
+    if (st.local) focus.add(st.local.target);
+    Object.entries(st.heap).forEach(([id, v]) => Array.isArray(v) && v.forEach(x => {
       if (x.ref && focus.has(x.ref)) focus.add(id);
     }));
-    [...focus].forEach(id => st.heap[id].forEach(x => x.ref && focus.add(x.ref)));
+    [...focus].forEach(id => Array.isArray(st.heap[id]) && st.heap[id].forEach(x => x.ref && focus.add(x.ref)));
     const ids = Object.keys(st.heap);
     const shown = all || !focus.size ? ids : ids.filter(id => focus.has(id));
     shown.sort((a, b) => Object.values(st.globals).includes(b) - Object.values(st.globals).includes(a));
     // пути вида original[0] для вложенных списков
-    const paths = id => Object.entries(st.globals).flatMap(([n, g]) => st.heap[g].map((x, k) => x.ref === id ? `${n}[${k}]` : '').filter(Boolean)).join(', ');
-    $('mem').innerHTML = (shown.map(id => {
+    const paths = id => Object.entries(st.globals).flatMap(([n, g]) => (Array.isArray(st.heap[g]) ? st.heap[g] : []).map((x, k) => x.ref === id ? `${n}[${k}]` : '').filter(Boolean)).join(', ');
+    const chips = v => Array.isArray(v) ? v.map(x => x && x.ref ? `<span class="chip ref" style="--c:${color(x.ref)}">→ ${L.OBJECT_IDS[x.ref]}</span>` : `<span class="chip">'${esc(x)}'</span>`).join('')
+      : `<span class="chip">${esc(v.type === 'str' ? `'${v.value}'` : v.type === 'tuple' ? `(${v.value.join(', ')})` : `${v.name}()`)}</span>`;
+    const frame = st.local ? `<div class="obj changed" style="--c:${color(st.local.target)}"><small>Стек: вызов ${esc(st.local.fn)}()</small><br><span class="name">${st.local.name || 'items'}</span><span class="chip ref" style="--c:${color(st.local.target)}">→ ${L.OBJECT_IDS[st.local.target]}</span></div>` : '';
+    $('mem').innerHTML = frame + (shown.map(id => {
       const names = Object.keys(st.globals).filter(n => st.globals[n] === id);
-      return `<div class="obj${changed.includes(id) ? ' changed' : ''}" style="--c:${color(id)}">${names.map(n => `<span class="name">${n}</span>`).join('')}<small>${L.OBJECT_IDS[id]} ${paths(id)}</small><br>${st.heap[id].map(x => x.ref ? `<span class="chip ref" style="--c:${color(x.ref)}">→ ${L.OBJECT_IDS[x.ref]}</span>` : `<span class="chip">'${esc(x)}'</span>`).join('')}</div>`;
+      return `<div class="obj${changed.includes(id) ? ' changed' : ''}" style="--c:${color(id)}">${names.map(n => `<span class="name">${n}</span>`).join('')}<small>${L.OBJECT_IDS[id]} ${paths(id)}</small><br>${chips(st.heap[id])}</div>`;
     }).join('') || '<small>Объектов пока нет.</small>')
       + (st.output.length ? `<div class="obj" style="--c:var(--line)"><small>Консоль</small><br>${st.output.map(esc).join('<br>')}</div>` : '')
       + (ids.length > shown.length || (all && ids.length) ? `<button id="all" type="button">${all ? 'Только этот шаг' : `Вся схема (ещё ${ids.length - shown.length})`}</button>` : '');
@@ -85,17 +99,43 @@ nav button{height:56px;font-size:22px}
     $('face').src = `assets/mentors/${helena ? 'helena' : 'jay'}_idle.webp`;
     $('prev').disabled = !i;
     $('next').textContent = i === L.steps.length - 1 ? 'Задания →' : 'Далее →';
+    $('sheet').classList.toggle('open', !ids.length);
     $('sheet').scrollTop = 0;
   }
   const go = n => { if (n >= 0 && n < L.steps.length) { i = n; all = false; draw(); } };
-  $('next').onclick = () => i === L.steps.length - 1 ? location.href = 'lesson.html?id=copy' : go(i + 1);
+  $('next').onclick = () => i === L.steps.length - 1 ? practice() : go(i + 1);
   $('prev').onclick = () => go(i - 1);
   $('restart').onclick = () => go(0);
   $('more').onclick = () => { const o = $('sheet').classList.toggle('open'); $('more').textContent = o ? 'Свернуть ▼' : 'Подробнее ▲'; };
+  function practice() {
+    const box = $('practice'), add = (tag, text, parent = box) => { const n = document.createElement(tag); n.textContent = text; parent.append(n); return n; };
+    box.hidden = false;
+    if (box.firstChild) return;
+    const back = add('button', '← Вернуться к уроку'); back.onclick = () => box.hidden = true;
+    add('h2', 'Что выведет код?');
+    const norm = s => s.replace(/["“”‘’«»]/g, "'").replace(/\s+/g, '');
+    (L.exercises || []).forEach(x => {
+      add('pre', x.code); const input = add('input', ''); input.placeholder = 'Твой ответ'; input.autocapitalize = 'off'; input.spellcheck = false;
+      const check = add('button', 'Проверить'), out = add('p', '');
+      check.onclick = () => { if (!input.value.trim()) return; const ok = norm(input.value) === norm(x.output); input.className = ok ? 'ok' : 'no'; out.textContent = `${ok ? '✓ Верно.' : '✗ Правильный вывод: ' + x.output + '.'} ${x.explanation}`; };
+    });
+    add('h2', 'Викторина');
+    const score = add('p', ''); let right = 0, done = 0;
+    L.QUIZ_QUESTIONS.forEach((q, n) => {
+      const card = add('div', ''); add('h3', `${n + 1}. ${q.question}`, card);
+      const buttons = q.options.map(o => add('button', o, card)), why = add('p', '', card);
+      buttons.forEach((b, k) => b.onclick = () => {
+        if (why.textContent) return;
+        done++; if (k === q.answer) right++;
+        b.className = k === q.answer ? 'ok' : 'no'; buttons[q.answer].className = 'ok';
+        why.textContent = q.explanation; score.textContent = `Верно: ${right} из ${done}`;
+      });
+    });
+  }
   // свайп влево и вправо листает шаги
   let x0, y0;
-  addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-  addEventListener('touchend', e => {
+  $('app').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  $('app').addEventListener('touchend', e => {
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
     if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) go(i + (dx < 0 ? 1 : -1));
   }, { passive: true });

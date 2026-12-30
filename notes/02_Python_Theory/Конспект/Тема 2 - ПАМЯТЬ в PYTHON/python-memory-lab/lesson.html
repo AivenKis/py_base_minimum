@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="ru">
 <head>
+<script>
+// телефон открывает мобильный экран; «Полная версия» отменяет это до закрытия вкладки
+(() => {
+  const q = new URLSearchParams(location.search);
+  let full = false, lang = 'ru';
+  try { if (q.has('full')) sessionStorage.setItem('full', '1'); full = !!sessionStorage.getItem('full'); lang = localStorage.getItem('lang') || 'ru'; } catch (e) { full = q.has('full'); }
+  if (!full && lang !== 'en' && matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 600)
+    location.replace('m.html?id=' + encodeURIComponent(q.get('id') || 'memory'));
+})();
+</script>
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090d18">

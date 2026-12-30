@@ -12,5 +12,12 @@
   "text": "str, tuple и list: мутация, перепривязка и копии",
   "title_en": "Mutable and immutable types",
   "text_en": "str, tuple and list: mutation, rebinding and copies"
+ },
+ {
+  "id": "copy",
+  "title": "Shallow Copy и Deep Copy",
+  "text": "Присваивание, поверхностная и глубокая копия, вложенные объекты",
+  "title_en": "Shallow and deep copy",
+  "text_en": "Only in Russian for now"
  }
 ]

@@ -7,6 +7,7 @@
       let count = 0;
       for (const value of Object.values(snapshot.globals)) if (value === objectId) count++;
       if (snapshot.local && snapshot.local.target === objectId) count++;
+      for (const v of Object.values(snapshot.heap)) if (Array.isArray(v)) count += v.filter(i => i && i.ref === objectId).length;
       return count;
     }
     let lastMemoryFocus = null;
@@ -50,7 +51,7 @@
         const refs = countRefs(snapshot, id);
         if (Array.isArray(value)) {
           const oldLength = Array.isArray(oldValue) ? oldValue.length : 0;
-          node.innerHTML = `<div class="object-top"><span>${OBJECT_IDS[id]}</span><span class="object-tag">list · mutable</span></div><div class="object-items">${value.map((item, index) => `<span class="item-chip${index >= oldLength && oldValue ? ' new' : ''}">'${escapeHTML(item)}'</span>`).join('')}</div><div class="ref-count">ссылок в схеме: ${refs}</div>`;
+          node.innerHTML = `<div class="object-top"><span>${OBJECT_IDS[id]}</span><span class="object-tag">list · mutable</span></div><div class="object-items">${value.map((item, index) => `<span class="item-chip${index >= oldLength && oldValue ? ' new' : ''}"${item && item.ref ? ` data-ref="${item.ref}">→ ${OBJECT_IDS[item.ref]}` : `>'${escapeHTML(item)}'`}</span>`).join('')}</div><div class="ref-count">ссылок в схеме: ${refs}</div>`;
         } else if (value.type) {
           const shown = value.type === 'str' ? `'${value.value}'` : `(${value.value.join(', ')})`;
           node.innerHTML = `<div class="object-top"><span>${OBJECT_IDS[id]}</span><span class="object-tag">${value.type} · immutable</span></div><div class="object-items"><span class="item-chip">${escapeHTML(shown)}</span></div><div class="ref-count">ссылок в схеме: ${refs}</div>`;
@@ -156,6 +157,23 @@
       const svg = $('arrowLayer');
       const group = $('arrowPaths');
       group.innerHTML = '';
+      // ссылки из элементов списка на вложенные объекты
+      requestAnimationFrame(() => {
+        const base = canvas.getBoundingClientRect();
+        group.querySelectorAll('.nested-arrow').forEach(e => e.remove());
+        canvas.querySelectorAll('[data-ref]').forEach(chip => {
+          const to = $(`heap-${chip.dataset.ref}`); if (!to) return;
+          const a = chip.getBoundingClientRect(), b = to.getBoundingClientRect();
+          const x1 = a.left + a.width / 2 - base.left + canvas.scrollLeft, y1 = a.bottom - base.top + canvas.scrollTop;
+          const x2 = b.left + b.width * .75 - base.left + canvas.scrollLeft, y2 = (b.top > a.bottom ? b.top : b.bottom) - base.top + canvas.scrollTop;
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('class', 'nested-arrow');
+          path.setAttribute('d', `M ${x1} ${y1} Q ${(x1 + x2) / 2 + 40} ${(y1 + y2) / 2} ${x2} ${y2}`);
+          path.setAttribute('style', 'fill:none;stroke:#7c4dbe;stroke-width:2.5');
+          path.setAttribute('marker-end', 'url(#arrowCyan)');
+          group.append(path);
+        });
+      });
       const rect = canvas.getBoundingClientRect();
       const mobile = window.matchMedia('(max-width: 900px)').matches;
       svg.setAttribute('viewBox', `0 0 ${canvas.scrollWidth} ${canvas.scrollHeight}`);

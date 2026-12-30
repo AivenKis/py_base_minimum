@@ -56,7 +56,7 @@ fetch('lessons/index.json').then(r => r.json()).then(list => {
     const p = document.createElement('div'); p.textContent = window.LANG === 'en' && t.text_en || t.text;
     a.append(h, p); box.append(a);
   }
-}).catch(() => box.textContent = 'Не удалось загрузить список тем.');
+}).catch(() => { box.textContent = ['content:', 'file:', 'filesystem:'].includes(location.protocol) ? 'Открой проект через HTTP/HTTPS: браузер не разрешает читать JSON-файлы напрямую из загрузок.' : 'Не удалось загрузить список тем. Проверь подключение и доступность lessons/index.json.'; });
 </script>
 <script src="js/i18n.js"></script>
 <script src="js/pwa.js"></script>

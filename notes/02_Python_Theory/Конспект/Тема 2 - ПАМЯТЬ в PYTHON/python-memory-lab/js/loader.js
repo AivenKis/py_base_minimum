@@ -29,6 +29,20 @@
       const s = document.createElement('script'); s.src = src; s.async = false; document.body.append(s);
     }
   } catch (e) {
-    document.body.insertAdjacentHTML('afterbegin', '<p role="alert" style="padding:16px">Не удалось загрузить урок. <a href="index.html">К списку тем</a></p>');
+    const openedAsLocalFile = ['file:', 'content:', 'filesystem:'].includes(location.protocol);
+    const message = openedAsLocalFile
+      ? 'Урок открыт как локальный файл. Браузер блокирует загрузку JSON и запуск модулей. Открой проект через локальный HTTP-сервер или опубликованный HTTPS-адрес.'
+      : 'Не удалось загрузить данные урока. Проверь подключение и доступность файла lessons/' + id + '.json.';
+    const alert = document.createElement('div');
+    alert.setAttribute('role', 'alert');
+    alert.style.cssText = 'position:relative;z-index:5000;margin:12px;padding:14px 16px;border:1px solid #d69a48;border-radius:12px;background:#fff2d8;color:#57370a;font:600 14px/1.5 system-ui,sans-serif';
+    alert.textContent = message;
+    const link = document.createElement('a');
+    link.href = 'index.html';
+    link.textContent = 'К списку тем';
+    link.style.cssText = 'display:inline-block;margin-left:10px;color:#175d9a';
+    alert.appendChild(link);
+    document.body.prepend(alert);
+    console.error('Lesson loader failed:', e);
   }
 })();

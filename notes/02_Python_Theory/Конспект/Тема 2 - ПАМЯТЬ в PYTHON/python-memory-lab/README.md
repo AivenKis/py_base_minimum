@@ -51,3 +51,20 @@ When switching RU/EN, the current step and quiz progress are saved and restored.
 - Every control is 48×48 px with a uniform 4 px gap and centered contents.
 - Mobile/tablet rules are unchanged.
 - CSS cache key and Service Worker namespace updated to `playglass7` / `memory-lab-playglass7`.
+
+
+## Исправление адаптации Android-планшетов (Lenovo Xiaoxin Pad)
+- Для альбомного планшетного viewport 901–1200 CSS px используется компактная двухколоночная рабочая область: наставник и объяснение слева, код и карта памяти справа.
+- Для портретной ориентации сохраняется прокрутка страницы; код и карта памяти остаются вместе в верхней рабочей зоне.
+- Для сенсорного Play добавлена обработка Pointer Events с защитой от повторного синтетического click.
+- Если Android сообщает о поддержке Speech Synthesis, но фактически не может воспроизвести голос, урок продолжает шаги без озвучки вместо остановки.
+- При открытии HTML напрямую из файлового менеджера показывается понятное сообщение о необходимости HTTP/HTTPS, поскольку загрузка JSON через file/content URI блокируется браузером.
+- Service Worker cache namespace: memory-lab-tablet-fix1.
+
+
+### Планшеты Android: Lenovo Xiaoxin Pad (landscape)
+- Планшетный двухколоночный режим применяется к сенсорным landscape-экранам шириной 650–1200 CSS px и высотой 440–850 CSS px. Это учитывает масштабирование Android (например, физические 1920×1200 могут отображаться браузеру примерно как 960×600 CSS px).
+- Портретные телефоны и планшеты сохраняют вертикальную прокрутку; альбомные телефоны с коротким viewport не попадают в планшетный режим.
+- Play обрабатывает `pointerup` для touch/pen и подавляет только дублирующий синтетический `click`. Проверка выполнена через touch-эмуляцию Chromium на нескольких планшетных и телефонных viewport.
+- Если Web Speech API объявлен доступным, но Android не запускает ни `onstart`, ни `onerror`, watchdog переключает урок на бесшумное пошаговое воспроизведение.
+- Service Worker cache namespace: `memory-lab-tablet-fix2`; CSS cache key: `padfix2`.

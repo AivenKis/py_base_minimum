@@ -183,6 +183,26 @@
       }, silentTickRemaining);
     }
 
+    function fallbackNarrationToSteps(message) {
+      if (playbackMode !== 'narration' || !voicePlaybackActive) return;
+      if (activeStepSpeech && activeStepSpeech.gapTimer !== null) clearTimeout(activeStepSpeech.gapTimer);
+      if (activeStepSpeech && activeStepSpeech.startWatchdog !== null) clearTimeout(activeStepSpeech.startWatchdog);
+      activeStepSpeech = null;
+      if (speechSupported) window.speechSynthesis.cancel();
+      $('autoSpeakSteps').checked = false;
+      voicePlaybackActive = false;
+      playbackPaused = false;
+      playbackMode = 'steps';
+      voiceAdvancePending = false;
+      voiceAdvanceRemaining = 0;
+      clearVoiceAdvanceTimer(false);
+      $('mentorAvatar').classList.remove('is-speaking');
+      $('mentorPanel').classList.remove('is-speaking');
+      updatePlayButton();
+      setVoiceStatus(`${message} Продолжаю урок без озвучки.`, false);
+      scheduleSilentTick(Number($('speedSelect').value));
+    }
+
     function pausePlayback() {
       if (playbackMode === null || playbackPaused) return;
       playbackPaused = true;
@@ -201,6 +221,10 @@
           if (queue.gapTimer !== null) {
             clearTimeout(queue.gapTimer);
             queue.gapTimer = null;
+          }
+          if (queue.startWatchdog !== null) {
+            clearTimeout(queue.startWatchdog);
+            queue.startWatchdog = null;
           }
           if (queue.utterance) {
             queue.utteranceToken = (queue.utteranceToken || 0) + 1;
@@ -299,7 +323,32 @@
     $('restartBtn').addEventListener('click', () => { stopPlayback(); go(0); });
     $('prevBtn').addEventListener('click', () => { stopPlayback(); go(current - 1); });
     $('nextBtn').addEventListener('click', () => { stopPlayback(); go(current + 1); });
-    $('playBtn').addEventListener('click', startPlayback);
+    // Touch-first tablets: use pointerup directly and suppress the synthetic click
+    // that some Android WebViews dispatch immediately afterwards. Mouse/keyboard
+    // activation continues to use the normal click event.
+    const playButton = $('playBtn');
+    let lastTouchPlayAt = 0;
+    if (playButton && 'PointerEvent' in window) {
+      playButton.addEventListener('pointerup', event => {
+        if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+        event.preventDefault();
+        lastTouchPlayAt = Date.now();
+        startPlayback();
+      }, { passive: false });
+    } else if (playButton && 'ontouchend' in window) {
+      playButton.addEventListener('touchend', event => {
+        event.preventDefault();
+        lastTouchPlayAt = Date.now();
+        startPlayback();
+      }, { passive: false });
+    }
+    playButton.addEventListener('click', event => {
+      if (Date.now() - lastTouchPlayAt < 800) {
+        event.preventDefault();
+        return;
+      }
+      startPlayback();
+    });
     $('stepRange').addEventListener('input', event => { stopPlayback(); go(Number(event.target.value)); });
     $('speedSelect').addEventListener('change', () => {
       if (playbackMode === 'steps') {
@@ -383,6 +432,9 @@
       if (activeStepSpeech && activeStepSpeech.gapTimer !== null) {
         clearTimeout(activeStepSpeech.gapTimer);
       }
+      if (activeStepSpeech && activeStepSpeech.startWatchdog !== null) {
+        clearTimeout(activeStepSpeech.startWatchdog);
+      }
       activeStepSpeech = null;
       if (speechSupported) window.speechSynthesis.cancel();
       $('mentorAvatar').classList.remove('is-speaking');
@@ -398,9 +450,8 @@
     function speakMentorComment(text) {
       if (window.SUPPRESS_MENTOR_TRANSITION || !speechSupported) return;
       const runId = ++speechRunId;
-      if (activeStepSpeech && activeStepSpeech.gapTimer !== null) {
-        clearTimeout(activeStepSpeech.gapTimer);
-      }
+      if (activeStepSpeech && activeStepSpeech.gapTimer !== null) clearTimeout(activeStepSpeech.gapTimer);
+      if (activeStepSpeech && activeStepSpeech.startWatchdog !== null) clearTimeout(activeStepSpeech.startWatchdog);
       activeStepSpeech = null;
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(window.mentorText(text));
@@ -527,6 +578,7 @@
 
       utterance.onstart = () => {
         if (queue !== activeStepSpeech || queue.runId !== speechRunId || token !== queue.utteranceToken) return;
+        if (queue.startWatchdog !== null) { clearTimeout(queue.startWatchdog); queue.startWatchdog = null; }
         queue.startedAt = Date.now();
         $('mentorAvatar').classList.add('is-speaking');
         $('mentorPanel').classList.add('is-speaking');
@@ -542,6 +594,7 @@
       };
       utterance.onend = () => {
         if (queue !== activeStepSpeech || queue.runId !== speechRunId || token !== queue.utteranceToken) return;
+        if (queue.startWatchdog !== null) { clearTimeout(queue.startWatchdog); queue.startWatchdog = null; }
         queue.queued = false;
         queue.utterance = null;
         queue.offset = 0;
@@ -567,14 +620,23 @@
         // Events from an utterance invalidated during pause/resume are ignored.
         if (queue !== activeStepSpeech || queue.runId !== speechRunId || token !== queue.utteranceToken) return;
         if (event.error === 'canceled' || event.error === 'interrupted') return;
-        activeStepSpeech = null;
-        $('mentorAvatar').classList.remove('is-speaking');
-        $('mentorPanel').classList.remove('is-speaking');
-        setVoiceStatus(`Не удалось завершить озвучку шага (${event.error || 'ошибка синтеза речи'}). Автопереход остановлен.`);
-        if (voicePlaybackActive) stopPlayback();
+        fallbackNarrationToSteps(`Голосовой движок недоступен (${event.error || 'ошибка синтеза'}).`);
       };
 
-      window.speechSynthesis.speak(utterance);
+      // Some Android WebViews expose SpeechSynthesis but never fire onstart/onerror
+      // when no usable voice service is installed. Do not let the Play button hang.
+      if (queue.startWatchdog !== null) clearTimeout(queue.startWatchdog);
+      queue.startWatchdog = setTimeout(() => {
+        if (queue === activeStepSpeech && queue.runId === speechRunId && token === queue.utteranceToken && !queue.startedAt) {
+          fallbackNarrationToSteps('Браузер не смог запустить голосовой движок.');
+        }
+      }, 3500);
+
+      try {
+        window.speechSynthesis.speak(utterance);
+      } catch (error) {
+        fallbackNarrationToSteps('Браузер не смог запустить голосовой движок.');
+      }
     }
 
     function speakCurrentStep(index = current) {
@@ -583,9 +645,8 @@
         return;
       }
       const runId = ++speechRunId;
-      if (activeStepSpeech && activeStepSpeech.gapTimer !== null) {
-        clearTimeout(activeStepSpeech.gapTimer);
-      }
+      if (activeStepSpeech && activeStepSpeech.gapTimer !== null) clearTimeout(activeStepSpeech.gapTimer);
+      if (activeStepSpeech && activeStepSpeech.startWatchdog !== null) clearTimeout(activeStepSpeech.startWatchdog);
       activeStepSpeech = null;
       window.speechSynthesis.cancel();
       const chunks = createSpeechChunks(buildStepSpeech(index));
@@ -598,6 +659,7 @@
         utterance: null,
         utteranceToken: 0,
         gapTimer: null,
+        startWatchdog: null,
         queued: false,
         waiting: false,
         startedAt: 0

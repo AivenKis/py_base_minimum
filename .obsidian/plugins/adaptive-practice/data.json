@@ -689,7 +689,7 @@
         "title": "README",
         "skill": 50,
         "createdAt": 1798582320000,
-        "updatedAt": 1798609490109,
+        "updatedAt": 1798610755353,
         "lastPracticedAt": 0,
         "dueAt": 1798523343960,
         "attempts": 0,
@@ -745,7 +745,7 @@
       "lastReminderAttemptAt": 0,
       "lastPracticeDate": "",
       "streak": 0,
-      "lastScanAt": 1798610649381
+      "lastScanAt": 1798610809383
     },
     "questionFeedback": []
   },

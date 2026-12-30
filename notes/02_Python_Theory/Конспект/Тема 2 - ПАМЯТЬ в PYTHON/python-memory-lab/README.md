@@ -33,3 +33,14 @@
 - Диаметр кнопки совпадает с Restart и стрелками: 48 px на desktop, 44 px на компактных экранах, 40 px на узких экранах; на сенсорных устройствах все четыре кнопки выравниваются до 48 px.
 - Подготовлены отдельные ассеты для светлой/тёмной темы и состояний Play/Pause.
 - Service Worker обновлён до `memory-lab-playglass4`.
+
+
+### Play button visual fix (build 2026-12-30)
+The Play/Pause circle artwork is tightly cropped to transparent bounds and fills the same control box as Restart and the step arrows. The service-worker cache namespace was bumped to `memory-lab-playglass5`; after replacing the project, reload the page once.
+
+
+### Language-switch mentor transition fix (build 2026-12-30)
+Changing RU/EN saves the current lesson state and restores it without triggering the mentor's writing/reaction pose or starting narration. Normal mentor animations remain enabled for genuine step changes after restoration. Service-worker cache namespace: `memory-lab-playglass6`.
+
+### Language switch: silent mentor transition (build 2026-12-30)
+When switching RU/EN, the current step and quiz progress are saved and restored. The restored step updates lesson text and visualization, but does not trigger the mentor writing/reaction animation or automatic speech. Normal mentor animations remain enabled for genuine step changes after restoration. The one-time suppression flag is cleared after the restore completes. Service-worker cache namespace: `memory-lab-playglass6`.

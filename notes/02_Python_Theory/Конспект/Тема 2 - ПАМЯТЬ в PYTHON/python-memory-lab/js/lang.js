@@ -1,5 +1,12 @@
 // выбор языка RU/EN: кнопка на главной и в уроке
 (() => {
+  // When the page is reloaded to change locale, restore the lesson silently:
+  // changing language is a UI update, not a new lesson step.
+  window.SUPPRESS_MENTOR_TRANSITION = false;
+  try {
+    window.SUPPRESS_MENTOR_TRANSITION = sessionStorage.getItem('suppressMentorTransition') === '1';
+    sessionStorage.removeItem('suppressMentorTransition');
+  } catch (e) {}
   try { window.LANG = localStorage.getItem('lang') === 'en' ? 'en' : 'ru'; } catch (e) { window.LANG = 'ru'; }
   document.documentElement.lang = window.LANG;
   const b = document.createElement('button');
@@ -18,7 +25,14 @@
     <span class="lang-switch-code">${targetLabel}</span>`;
   b.setAttribute('aria-label', targetLang === 'ru' ? 'Переключить на русский' : 'Switch to English');
   b.title = targetLang === 'ru' ? 'Русский язык' : 'English';
-  b.onclick = () => { try { localStorage.setItem('lang', targetLang); } catch (e) {} window.saveProgress?.(); location.reload(); };
+  b.onclick = () => {
+    try { localStorage.setItem('lang', targetLang); } catch (e) {}
+    // Save the current step first, then suppress mentor reactions during the
+    // reload and silent state restoration on the other language.
+    window.saveProgress?.();
+    try { sessionStorage.setItem('suppressMentorTransition', '1'); } catch (e) {}
+    location.reload();
+  };
   const place = document.querySelector('#theme, #themeBtn');
   place.before(b);
 })();

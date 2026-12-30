@@ -396,7 +396,7 @@
     }
 
     function speakMentorComment(text) {
-      if (!speechSupported) return;
+      if (window.SUPPRESS_MENTOR_TRANSITION || !speechSupported) return;
       const runId = ++speechRunId;
       if (activeStepSpeech && activeStepSpeech.gapTimer !== null) {
         clearTimeout(activeStepSpeech.gapTimer);

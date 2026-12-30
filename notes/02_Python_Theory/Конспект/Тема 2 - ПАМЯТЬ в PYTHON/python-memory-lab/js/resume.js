@@ -21,7 +21,10 @@
   };
   let data;
   try { data = JSON.parse(sessionStorage.getItem(key)); sessionStorage.removeItem(key); } catch (e) {}
-  if (!data) return;
+  if (!data) {
+    window.SUPPRESS_MENTOR_TRANSITION = false;
+    return;
+  }
   const range = $('stepRange');
   range.value = data.step;
   range.dispatchEvent(new Event('input', { bubbles: true }));
@@ -39,5 +42,7 @@
     const areas = [...document.querySelectorAll('.app-scroll-area, .lesson-main')];
     areas.forEach((e, i) => e.scrollTop = data.scroll[i]);
     scrollTo(0, data.scroll[areas.length]);
+    // From this point onward normal step animations are enabled again.
+    window.SUPPRESS_MENTOR_TRANSITION = false;
   }, 700);
 })();

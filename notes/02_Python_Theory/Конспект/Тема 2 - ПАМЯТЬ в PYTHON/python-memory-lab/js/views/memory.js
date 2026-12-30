@@ -202,6 +202,12 @@
 
     function reactMentor(message, mood = 'neutral', shouldSpeak = false) {
       $('mentorMessage').textContent = message;
+      if (window.SUPPRESS_MENTOR_TRANSITION) {
+        const panel = $('mentorPanel');
+        panel.classList.remove('is-reacting', 'is-writing', 'is-speaking', 'reaction-good', 'reaction-try');
+        $('mentorAvatar').dataset.pose = 'idle';
+        return;
+      }
       const panel = $('mentorPanel');
       panel.classList.remove('is-reacting', 'reaction-good', 'reaction-try');
       if (mood === 'good') panel.classList.add('reaction-good');
@@ -219,6 +225,9 @@
     }
 
     function updateMentor(index, announce = true) {
+      // A language reload restores the saved step, but must not look like the
+      // learner executed that step again. Keep the mentor in the idle pose.
+      if (window.SUPPRESS_MENTOR_TRANSITION) announce = false;
       const message = MENTOR_MESSAGES[index] || MENTOR_MESSAGES[MENTOR_MESSAGES.length - 1];
       $('mentorMessage').textContent = message;
       $('mentorStepTag').textContent = `Шаг ${index + 1} / ${steps.length}`;

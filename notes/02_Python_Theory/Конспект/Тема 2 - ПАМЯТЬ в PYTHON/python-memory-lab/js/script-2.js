@@ -13,6 +13,16 @@ document.querySelectorAll('.m-pick button').forEach(b=>b.onclick=()=>{window.men
 if(window.speechSynthesis&&speechSynthesis.speaking)document.getElementById('playBtn').click();apply()});
 new MutationObserver(l=>l.forEach(m=>m.type==='characterData'?fix(m.target):m.addedNodes.forEach(fix))).observe(document.body,{childList:true,subtree:true,characterData:true});
 let t;const panel=document.getElementById('mentorPanel');
-new MutationObserver(()=>{panel.classList.add('is-writing');clearTimeout(t);const msg=document.getElementById('mentorMessage');msg.classList.remove('m-reveal');void msg.offsetWidth;msg.classList.add('m-reveal');t=setTimeout(()=>panel.classList.remove('is-writing'),2600)}).observe(document.getElementById('mentorStepTag'),{childList:true,characterData:true,subtree:true});
+new MutationObserver(()=>{
+  if(window.SUPPRESS_MENTOR_TRANSITION){
+    panel.classList.remove('is-writing','is-reacting','is-speaking','reaction-good','reaction-try');
+    const avatar=document.getElementById('mentorAvatar');
+    if(avatar) avatar.dataset.pose='idle';
+    const msg=document.getElementById('mentorMessage');
+    if(msg) msg.classList.remove('m-reveal');
+    return;
+  }
+  panel.classList.add('is-writing');clearTimeout(t);const msg=document.getElementById('mentorMessage');msg.classList.remove('m-reveal');void msg.offsetWidth;msg.classList.add('m-reveal');t=setTimeout(()=>panel.classList.remove('is-writing'),2600)
+}).observe(document.getElementById('mentorStepTag'),{childList:true,characterData:true,subtree:true});
 apply();
 })();

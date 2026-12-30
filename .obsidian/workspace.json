@@ -11,17 +11,14 @@
             "id": "ee291c10700932a4",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "split-diff-view",
               "state": {
-                "file": "notes/02_Python_Theory/Конспект/Тема 3 -  Shallow Copy и Deep Copy/Тема 3 -  Shallow Copy и Deep Copy.md",
-                "mode": "source",
-                "source": false,
-                "backlinks": null,
-                "propertiesDisplay": null,
-                "inlineTitle": null
+                "aFile": ".obsidian/plugins/adaptive-practice/practice-index.json",
+                "bFile": ".obsidian/plugins/adaptive-practice/practice-index.json",
+                "aRef": ""
               },
-              "icon": "lucide-file",
-              "title": "Тема 3 -  Shallow Copy и Deep Copy"
+              "icon": "diff",
+              "title": "Diff: practice-index.json  (Working Tree)"
             }
           }
         ]
@@ -208,8 +205,8 @@
   },
   "active": "ee291c10700932a4",
   "lastOpenFiles": [
-    "notes/02_Python_Theory/Lessons/lesson_1.py",
     "notes/02_Python_Theory/Конспект/Тема 3 -  Shallow Copy и Deep Copy/Тема 3 -  Shallow Copy и Deep Copy.md",
+    "notes/02_Python_Theory/Lessons/lesson_1.py",
     "notes/02_Python_Theory/Конспект/Тема 3 -  Shallow Copy и Deep Copy",
     "notes/02_Python_Theory/Lessons/lesson_2.py",
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python-memory-lab/index.html",
@@ -221,7 +218,6 @@
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/Память Python_ мутация и перепривязка.html.crdownload",
     "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python_memory_lab.html",
     "notes/02_Python_Theory/Конспект/Тема 1 - ТИПЫ ДАННЫХ в PYTHON/Тема 1 — Типы данных в Python - изменяемые и неизменяемые объекты, ссылки в памяти названия.md",
-    "notes/02_Python_Theory/Конспект/Тема 1 - ТИПЫ ДАННЫХ в PYTHON",
     "notes/02_Python_Theory/Конспект/План обучения.md",
     "notes/02_Python_Theory/Конспект/ПАМЯТЬ.md",
     "notes/05_Tools_for_testing_automation_on_Python/Pytest/1. Введение.md",

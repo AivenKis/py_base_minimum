@@ -1,0 +1,264 @@
+{
+ "steps": [
+  {
+   "title": "The program has not started",
+   "description": "Memory is empty for now. Names, objects and the function's local scope will appear as the code runs.",
+   "takeaway": "A variable name is not the object, only a reference to it.",
+   "focus": "The whole map",
+   "focusDetail": "Compare the memory map with the explanation.",
+   "stage": "Setup"
+  },
+  {
+   "title": "Defining add_element()",
+   "description": "Python creates a function object and binds the global name add_element to it. The body does not run yet.",
+   "takeaway": "Even a function is an object.",
+   "focus": "add_element \u2192 FUNC\u00b701",
+   "focusDetail": "Compare the memory map with the explanation.",
+   "stage": "Setup"
+  },
+  {
+   "title": "Defining replace_element()",
+   "description": "A second function object is created. Neither append() nor the assignment inside it has run.",
+   "takeaway": "Defining and calling a function are different events.",
+   "focus": "replace_element \u2192 FUNC\u00b702",
+   "focusDetail": "Compare the memory map with the explanation.",
+   "stage": "Setup"
+  },
+  {
+   "title": "Creating first_list",
+   "description": "Python first creates the list [\"Java\"], then binds first_list to it.",
+   "takeaway": "The object appears first, then the name is bound.",
+   "focus": "first_list \u2192 LIST\u00b701",
+   "focusDetail": "Compare the memory map with the explanation.",
+   "stage": "Mutation"
+  },
+  {
+   "title": "Creating second_list",
+   "description": "Another separate list [\"JavaScript\"] is created. It is not connected to first_list.",
+   "takeaway": "Same type does not mean same object.",
+   "focus": "second_list \u2192 LIST\u00b702",
+   "focusDetail": "Compare the memory map with the explanation.",
+   "stage": "Mutation"
+  },
+  {
+   "title": "Calling add_element(first_list)",
+   "description": "The parameter items receives a reference to the same object as first_list. The list is not copied.",
+   "takeaway": "Passing a list to a function does not copy it.",
+   "focus": "first_list and items \u2192 LIST\u00b701",
+   "focusDetail": "Compare the memory map with the explanation.",
+   "stage": "Mutation"
+  },
+  {
+   "title": "Running items.append(\"Python\")",
+   "description": "append() adds an element to LIST\u00b701 itself, so the change is visible through both names.",
+   "takeaway": "Mutation changes the object, and every reference sees it.",
+   "focus": "LIST\u00b701 changed",
+   "focusDetail": "Compare the memory map with the explanation.",
+   "stage": "Mutation"
+  },
+  {
+   "title": "add_element() has finished",
+   "description": "There is no return, so the call gives None. The name items disappears, but the list stays because first_list refers to it.",
+   "takeaway": "Ending a function removes its local name, not an object still in use.",
+   "focus": "first_list \u2192 LIST\u00b701",
+   "focusDetail": "Compare the memory map with the explanation.",
+   "stage": "Mutation"
+  },
+  {
+   "title": "Calling replace_element(second_list)",
+   "description": "Now items refers to [\"JavaScript\"], the same LIST\u00b702 as second_list.",
+   "takeaway": "A parameter is a new local name for the passed object.",
+   "focus": "second_list and items \u2192 LIST\u00b702",
+   "focusDetail": "Compare the memory map with the explanation.",
+   "stage": "Rebinding"
+  },
+  {
+   "title": "Running items = [\"Selenium\", \"Pytest\"]",
+   "description": "The key moment: a new object LIST\u00b703 is created and items is rebound to it. LIST\u00b702 does not change.",
+   "takeaway": "Rebinding moves the local name, not the content of the old object.",
+   "focus": "items \u2192 LIST\u00b703",
+   "focusDetail": "Compare the memory map with the explanation.",
+   "stage": "Rebinding"
+  },
+  {
+   "title": "Running items.append(\"QA\")",
+   "description": "items now points to LIST\u00b703, so append() changes that list. LIST\u00b702 is untouched.",
+   "takeaway": "After rebinding, mutation affects the new object.",
+   "focus": "LIST\u00b703 changed",
+   "focusDetail": "Compare the memory map with the explanation.",
+   "stage": "Rebinding"
+  },
+  {
+   "title": "Running return items",
+   "description": "The function returns a reference to LIST\u00b703, not a copy.",
+   "takeaway": "return passes a reference to the object.",
+   "focus": "LIST\u00b703 is returned",
+   "focusDetail": "Compare the memory map with the explanation.",
+   "stage": "Rebinding"
+  },
+  {
+   "title": "Saving into result",
+   "description": "The returned reference is bound to result. items disappears, but LIST\u00b703 stays alive.",
+   "takeaway": "The object outlives the function because result refers to it.",
+   "focus": "result \u2192 LIST\u00b703",
+   "focusDetail": "Compare the memory map with the explanation.",
+   "stage": "Rebinding"
+  },
+  {
+   "title": "Printing first_list",
+   "description": "first_list shows [\"Java\", \"Python\"], the effect of the mutation in add_element().",
+   "takeaway": "A change to a shared object is visible outside the function.",
+   "focus": "first_list = [\"Java\", \"Python\"]",
+   "focusDetail": "Compare the memory map with the explanation.",
+   "stage": "Results"
+  },
+  {
+   "title": "Printing second_list",
+   "description": "second_list still shows [\"JavaScript\"]. Only the local name items was rebound.",
+   "takeaway": "Rebinding a local name does not affect other names.",
+   "focus": "second_list = [\"JavaScript\"]",
+   "focusDetail": "Compare the memory map with the explanation.",
+   "stage": "Results"
+  },
+  {
+   "title": "Printing result",
+   "description": "result shows [\"Selenium\", \"Pytest\", \"QA\"]: a new list created, changed and returned by the function.",
+   "takeaway": "first_list was mutated, second_list stayed, result got a new list.",
+   "focus": "result = [\"Selenium\", \"Pytest\", \"QA\"]",
+   "focusDetail": "Compare the memory map with the explanation.",
+   "stage": "Results"
+  }
+ ],
+ "MENTOR_MESSAGES": [
+  "Hi! I'm Jay Peters, your Python guide. Press Play or step through, and I will tell you what to watch.",
+  "def creates a function object and binds a name to it. The body does not run yet.",
+  "A second function appeared. No lists or local variables exist yet.",
+  "First the list [\"Java\"] is created, then first_list refers to it. The name is a label, the object is the box.",
+  "Now there is a second, independent list.",
+  "Look at the arrows: items and first_list point to one object. The function got a reference, not a copy.",
+  "Here is a mutation! append adds to the existing object, so both names see it.",
+  "The function is over and items is gone, but first_list still holds the list.",
+  "Second call. At first items and second_list lead to the same list.",
+  "The most important moment! Assignment creates a new list and redirects only the local name items.",
+  "Now append changes the new object, not the original one.",
+  "return passes out a reference to the new object. Nothing is copied.",
+  "result keeps the returned reference, so the new list stays available.",
+  "First result: Java and Python together. That is the trace of the mutation.",
+  "second_list did not change. We moved items, not the original list.",
+  "result holds the new list made inside the function and returned.",
+  "Remember: mutation changes an object, rebinding changes which object a name points to."
+ ],
+ "QUIZ_QUESTIONS": [
+  {
+   "question": "What will first_list contain after add_element(first_list)?",
+   "options": [
+    "['Java']",
+    "['Java', 'Python']",
+    "['Python']",
+    "['JavaScript', 'Python']"
+   ],
+   "answer": 1,
+   "explanation": "items and first_list refer to one list, and append changes it."
+  },
+  {
+   "question": "What does items receive in add_element(first_list)?",
+   "options": [
+    "An independent copy",
+    "Only the name first_list",
+    "A reference to the same list",
+    "A new empty list"
+   ],
+   "answer": 2,
+   "explanation": "Python does not copy the list."
+  },
+  {
+   "question": "What does items.append(\"Python\") do?",
+   "options": [
+    "Creates a new list",
+    "Changes the existing list",
+    "Renames first_list",
+    "Returns a copy"
+   ],
+   "answer": 1,
+   "explanation": "append() is a mutation."
+  },
+  {
+   "question": "Which object does items point to at first in replace_element(second_list)?",
+   "options": [
+    "['Java']",
+    "['JavaScript']",
+    "['Selenium', 'Pytest']",
+    "An empty list"
+   ],
+   "answer": 1,
+   "explanation": "Rebinding has not happened yet."
+  },
+  {
+   "question": "What happens after items = [\"Selenium\", \"Pytest\"]?",
+   "options": [
+    "second_list changes",
+    "A new object is created and items refers to it",
+    "The lists are merged",
+    "second_list is deleted"
+   ],
+   "answer": 1,
+   "explanation": "Only the local name moves."
+  },
+  {
+   "question": "What stays in second_list after replace_element(second_list)?",
+   "options": [
+    "['JavaScript']",
+    "['JavaScript', 'QA']",
+    "['Selenium', 'Pytest']",
+    "['Selenium', 'Pytest', 'QA']"
+   ],
+   "answer": 0,
+   "explanation": "append(\"QA\") changed the new list only."
+  },
+  {
+   "question": "What does return items give back?",
+   "options": [
+    "A copy",
+    "The text items",
+    "A reference to the new list",
+    "The original list"
+   ],
+   "answer": 2,
+   "explanation": "return does not copy."
+  },
+  {
+   "question": "What will result refer to?",
+   "options": [
+    "['Java']",
+    "['JavaScript']",
+    "['Java', 'Python']",
+    "['Selenium', 'Pytest', 'QA']"
+   ],
+   "answer": 3,
+   "explanation": "result gets the returned reference."
+  }
+ ],
+ "explanations": [
+  "b = a does not copy. append changed the only list, so a sees 3.",
+  "b = [9] rebinds only b.",
+  "append changed the shared list; x was then moved to a new one.",
+  "Assignment inside the function does not change nums. Without return the result is None."
+ ],
+ "cards": [
+  [
+   "Object mutation",
+   "<code>items.append(\"Python\")</code> changes the existing list. All names referring to it see the update."
+  ],
+  [
+   "Rebinding a name",
+   "<code>items = [...]</code> creates a new list for the local name. <code>second_list</code> stays on the old object."
+  ],
+  [
+   "Returning a result",
+   "<code>return items</code> returns a reference to the new list, and <code>result</code> keeps it."
+  ]
+ ],
+ "texts": {
+  "\u0420\u0430\u0437\u0431\u0435\u0440\u0451\u043c \u043d\u0430 \u0436\u0438\u0432\u043e\u0439 \u0441\u0445\u0435\u043c\u0435": "See why a change to a list inside a function is visible outside, while rebinding a local name is not."
+ }
+}

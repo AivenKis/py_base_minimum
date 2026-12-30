@@ -7,7 +7,7 @@
   b.textContent = window.LANG === 'en' ? 'RU' : 'EN';
   b.setAttribute('aria-label', window.LANG === 'en' ? 'Переключить на русский' : 'Switch to English');
   b.style.cssText = 'font:700 13px system-ui;padding:8px 14px;border-radius:99px;border:2px solid #3776ab;background:transparent;color:inherit;cursor:pointer';
-  b.onclick = () => { try { localStorage.setItem('lang', window.LANG === 'en' ? 'ru' : 'en'); } catch (e) {} location.reload(); };
+  b.onclick = () => { try { localStorage.setItem('lang', window.LANG === 'en' ? 'ru' : 'en'); } catch (e) {} window.saveProgress?.(); location.reload(); };
   const place = document.querySelector('#theme, #themeBtn');
   place.before(b);
 })();

@@ -4,7 +4,7 @@
   "title": "Память в Python",
   "text": "Переменные, ссылки, изменяемые объекты и стек вызовов",
   "title_en": "Memory in Python",
-  "text_en": "Lesson text is not translated yet: opens in Russian"
+  "text_en": "Variables, references, mutable objects and the call stack"
  },
  {
   "id": "mutability",

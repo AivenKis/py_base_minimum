@@ -725,7 +725,7 @@
         "title": "Тема 3 - Shallow Copy и Deep Copy",
         "skill": 50,
         "createdAt": 1798537087145,
-        "updatedAt": 1798539555112,
+        "updatedAt": 1798603820159,
         "lastPracticedAt": 0,
         "dueAt": 1798537117153,
         "attempts": 0,
@@ -745,7 +745,7 @@
       "lastReminderAttemptAt": 0,
       "lastPracticeDate": "",
       "streak": 0,
-      "lastScanAt": 1798603688485
+      "lastScanAt": 1798603850178
     },
     "questionFeedback": []
   },

@@ -57,3 +57,9 @@
  body .app .control-panel .timeline{flex:1 1 140px;min-width:0!important;margin:0!important;padding:0 10px!important}
  body .app .control-panel .timeline input{width:100%;margin:0}
 }
+/* крупные зоны нажатия на сенсорных экранах */
+@media (pointer:coarse){
+ body .app .control-panel .control-buttons .control-btn{min-width:52px!important;min-height:52px!important;font-size:18px}
+ body .app .control-panel .control-buttons{gap:12px!important}
+ body .app .player-dock .control-panel button{min-height:48px!important;min-width:52px!important;touch-action:manipulation}
+}

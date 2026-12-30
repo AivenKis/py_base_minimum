@@ -1,7 +1,7 @@
 // перевод интерфейса: строки движка заменяются на лету
 (() => {
   if (window.LANG !== 'en') return;
-  const D = `▶ Играть|▶ Play
+  const D = `Играть|Play\nПродолжить|Resume\nПауза|Pause\n▶ Играть|▶ Play
 Скорость|Speed
 0.75× · медленно|0.75× · slow
 1× · обычно|1× · normal

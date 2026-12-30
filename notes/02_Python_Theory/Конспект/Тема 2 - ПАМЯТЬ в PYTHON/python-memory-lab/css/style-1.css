@@ -1485,3 +1485,134 @@ body.light .local-frame.step-focus {
 :is(.is-writing,.is-speaking) .mentor-avatar .m-hand{animation:m-scribble 1.8s ease-in-out infinite}
 @keyframes m-scribble{0%,100%{transform:translate(0,0)}12%{transform:translate(2px,-2px)}24%{transform:translate(3px,1px)}36%{transform:translate(5px,-1px)}48%{transform:translate(6px,2px)}60%{transform:translate(8px,0)}72%,82%{transform:translate(8px,0)}}
 @media (prefers-reduced-motion:reduce){.mentor-panel .mentor-avatar .m-hand{animation:none!important}}
+
+
+/* Glass play button: visual is based on the learner-provided reference image. */
+.control-btn.primary.play-control {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:flex-start;
+  gap:8px;
+  min-width:132px;
+  min-height:56px;
+  height:56px;
+  padding:3px 12px 3px 3px;
+  border:1px solid transparent !important;
+  border-radius:999px;
+  background:transparent !important;
+  color:#dcecff;
+  box-shadow:none !important;
+  font-weight:800;
+  transition:transform .16s ease, background .16s ease, border-color .16s ease;
+}
+.control-btn.primary.play-control:hover {
+  background:rgba(255,255,255,.055) !important;
+  border-color:var(--line) !important;
+  transform:translateY(-1px);
+}
+.control-btn.primary.play-control:active {
+  transform:scale(.97);
+}
+.play-control-icon {
+  display:block;
+  flex:0 0 50px;
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  background-image:url("../assets/ui/play-button-dark.webp");
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:cover;
+  box-shadow:0 5px 18px rgba(55,111,189,.16);
+  transition:transform .2s ease, filter .2s ease;
+}
+#playBtn[data-state="pause"] .play-control-icon {
+  background-image:url("../assets/ui/pause-button-dark.webp");
+}
+.play-control-label {
+  display:inline-block;
+  color:#dcecff;
+  font-size:12px;
+  line-height:1.15;
+  font-weight:850;
+  white-space:nowrap;
+}
+body.light .control-btn.primary.play-control {
+  color:#29435f;
+  background:transparent !important;
+  border-color:transparent !important;
+}
+body.light .control-btn.primary.play-control:hover {
+  background:rgba(72,113,171,.07) !important;
+  border-color:#d7e2f0 !important;
+}
+body.light .play-control-icon {
+  background-image:url("../assets/ui/play-button-light.webp");
+  box-shadow:0 5px 18px rgba(83,126,185,.18);
+}
+body.light #playBtn[data-state="pause"] .play-control-icon {
+  background-image:url("../assets/ui/pause-button-light.webp");
+}
+body.light .play-control-label { color:#29435f; }
+
+.control-panel.voice-pinned .control-btn.primary.play-control {
+  min-width:124px !important;
+  min-height:52px !important;
+  height:52px !important;
+  padding:2px 8px 2px 2px !important;
+  gap:6px;
+}
+.control-panel.voice-pinned .play-control-icon {
+  flex-basis:46px;
+  width:46px;
+  height:46px;
+}
+.control-panel.voice-pinned .play-control-label { font-size:11px; }
+
+@media (max-width:900px) {
+  .control-panel.voice-pinned .control-btn.primary.play-control {
+    min-width:76px !important;
+    min-height:42px !important;
+    height:42px !important;
+    padding:2px 4px 2px 2px !important;
+    gap:4px;
+  }
+  .control-panel.voice-pinned .play-control-icon {
+    flex-basis:34px;
+    width:34px;
+    height:34px;
+  }
+  .control-panel.voice-pinned .play-control-label { font-size:9px; }
+}
+@media (max-width:520px) {
+  .control-btn.primary.play-control {
+    min-width:104px;
+    min-height:48px;
+    height:48px;
+    padding:2px 7px 2px 2px;
+    gap:5px;
+  }
+  .play-control-icon {
+    flex-basis:42px;
+    width:42px;
+    height:42px;
+  }
+  .play-control-label { font-size:10px; }
+  .control-panel.voice-pinned .control-btn.primary.play-control {
+    min-width:72px !important;
+    min-height:40px !important;
+    height:40px !important;
+    padding:2px 3px 2px 2px !important;
+    gap:3px;
+  }
+  .control-panel.voice-pinned .play-control-icon {
+    flex-basis:32px;
+    width:32px;
+    height:32px;
+  }
+  .control-panel.voice-pinned .play-control-label { font-size:8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .control-btn.primary.play-control,
+  .play-control-icon { transition:none !important; }
+}

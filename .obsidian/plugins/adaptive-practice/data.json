@@ -688,8 +688,8 @@
         "path": "notes/02_Python_Theory/Конспект/Тема 2 - ПАМЯТЬ в PYTHON/python-memory-lab/README.md",
         "title": "README",
         "skill": 50,
-        "createdAt": 1798230900000,
-        "updatedAt": 1798604207783,
+        "createdAt": 1798581358000,
+        "updatedAt": 1798606739519,
         "lastPracticedAt": 0,
         "dueAt": 1798523343960,
         "attempts": 0,
@@ -745,7 +745,7 @@
       "lastReminderAttemptAt": 0,
       "lastPracticeDate": "",
       "streak": 0,
-      "lastScanAt": 1798604263451
+      "lastScanAt": 1798606760145
     },
     "questionFeedback": []
   },

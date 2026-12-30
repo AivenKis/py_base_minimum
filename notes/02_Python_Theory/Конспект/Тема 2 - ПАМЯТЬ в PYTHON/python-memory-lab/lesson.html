@@ -62,7 +62,11 @@
       <div class="control-buttons">
         <button class="control-btn" id="restartBtn" type="button" title="Сначала" aria-label="Сначала">↺</button>
         <button class="control-btn" id="prevBtn" type="button" title="Назад" aria-label="Назад">←</button>
-        <button class="control-btn primary" id="playBtn" type="button">▶ Играть</button>
+        <button class="control-btn primary play-control" id="playBtn" type="button"
+                data-state="idle" aria-label="Играть" title="Играть">
+          <span class="play-control-icon" aria-hidden="true"></span>
+          <span class="play-control-label" id="playBtnLabel">Играть</span>
+        </button>
         <button class="control-btn" id="nextBtn" type="button" title="Вперёд" aria-label="Вперёд">→</button>
       </div>
       <div class="timeline">

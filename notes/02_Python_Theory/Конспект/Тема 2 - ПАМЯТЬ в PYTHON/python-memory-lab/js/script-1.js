@@ -114,7 +114,24 @@
     let voiceAdvancePending = false;
 
     function updatePlayButton() {
-      $('playBtn').textContent = playbackPaused ? '▶ Продолжить' : 'Ⅱ Пауза';
+      const button = $('playBtn');
+      const label = $('playBtnLabel');
+      if (!button || !label) return;
+
+      const isRunning = playbackMode !== null && !playbackPaused;
+      const isPaused = playbackMode !== null && playbackPaused;
+      const state = isRunning ? 'pause' : 'play';
+      const text = isPaused
+        ? (window.LANG === 'en' ? 'Resume' : 'Продолжить')
+        : isRunning
+          ? (window.LANG === 'en' ? 'Pause' : 'Пауза')
+          : (window.LANG === 'en' ? 'Play' : 'Играть');
+
+      button.dataset.state = state;
+      button.setAttribute('aria-label', text);
+      button.title = text;
+      button.setAttribute('aria-pressed', String(isRunning));
+      label.textContent = text;
     }
 
     function clearVoiceAdvanceTimer(preserveRemaining = false) {
@@ -244,7 +261,7 @@
       voiceAdvancePending = false;
       voiceAdvanceRemaining = 0;
       clearVoiceAdvanceTimer(false);
-      $('playBtn').textContent = '▶ Играть';
+      updatePlayButton();
     }
 
     function startPlayback() {
